@@ -149,6 +149,33 @@ npm run build-storybook  # storybook-static/ に公開用のファイルを作�
 - 書体は Google Fonts から読み込む（`.storybook/preview-head.html`）。
 - Docs 用の CSS（`.storybook/docs.css`）も Stylelint の対象。アンバーは文字に使わない。
 
+#### コンポーネントのストーリーと args 表
+
+ストーリー（`stories/**/*.stories.tsx`）を書くと、Storybook がコンポーネントの props の型を読んで、Docs の args 表（props・型・既定値・説明）と Controls を自動で作ります。
+
+- コンポーネントの props の型は `export` しておく（例: `export type ButtonProps = ...`）。
+- props の説明は、型の各項目の上に JSDoc（`/** ... */`）で書く。args 表の Description に出る。
+- ユニオン型（`"primary" | "secondary"` など）は選択肢になる。
+- ストーリーの meta は次の形にする。`component` を指定すると、そのコンポーネントの props が読まれる。
+
+```tsx
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "./Button";
+
+const meta = {
+  title: "Components/Button",
+  component: Button,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = { args: { children: "ボタン" } };
+```
+
+型を読むために、Storybook は TypeScript の compiler API を使います。TypeScript 7.0 にはそれが無いので、TypeScript 6 を別名で並べて入れています（`package.json` の `@typescript/native` = TypeScript 7、`typescript` = TypeScript 6）。`npm run typecheck` の `tsc` は TypeScript 7 のままです。エディター（VS Code など）は、既定では `typescript` という名前のパッケージ（TypeScript 6）の言語サービスを使うので、エディターでも TypeScript 7 を使いたいときは、エディター側で TypeScript のバージョンを選びます。
+
 #### GitHub Pages への公開
 
 `main` への push で、GitHub Actions（`.github/workflows/storybook.yml`）が `npm run check` と Storybook のビルドを行い、GitHub Pages に公開する。初回だけ手動の設定が要る。

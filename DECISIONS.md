@@ -325,3 +325,22 @@
 1. GitHub の Settings → Pages → Source を「GitHub Actions」にする（ユーザーが手で行う。README に手順を書いた）。
 2. 書体を Google Fonts から読み込む方式でよいか（上の1）。
 3. `npm audit` の指摘は変わらず moderate 4件（style-dictionary 経由の glob / minimatch）。Storybook の追加で増えていない。
+
+## 2026-12-10 Storybook の型読み取り（TypeScript 7 の警告）
+
+### 起きたこと
+- Storybook 11 のビルドで「TypeScript 7.0.2 には、Controls と Docs の args 表のために Storybook が使う compiler API が無い」という警告が出ていた。試しに型付きの props（ユニオン型を含む）を持つ仮のコンポーネントとストーリーを作ってビルドすると、args 表と Controls には `args` に書いた `children` しか出なかった。
+
+### 比べた案
+1. `react-docgen`（型チェッカーを使わない解析）を足して、ビルダー側の docgen に切り替える。args 表は出るようになったが、TypeScript 7 の警告は残り、さらに「ビルダー側の docgen は非推奨で Storybook 12 で削除される」という警告が出た（`features.docgenServer: false` を明示したとき）。
+2. Storybook の案内どおり、TypeScript 7 と TypeScript 6 を並べて入れる（`@typescript/native` = `npm:typescript@^7.0.2`、`typescript` = `npm:@typescript/typescript6@^6.0.2`）。Storybook の設定（`.storybook/main.ts`）は変えない。
+3. `typescript` は 7 のまま、`@typescript/typescript6` を足して `typescript.docgenSpecifier` で指定する。警告は消え、args 表も出たが、`node_modules/.bin/tsc` が TypeScript 6 に置き換わり、`npm run typecheck` が TypeScript 6 で動くようになった。
+
+### AI が決めたこと（取り消し可）
+- **案2を採用した。** 警告が出ず、既定のサーバー側 docgen（Storybook 12 以降も残る）が動き、`tsc` は TypeScript 7 のまま（`node_modules/.bin/tsc` → `@typescript/native`）。案1は警告が残り、案3は型検査が TypeScript 6 になるため外した。
+- 確認: 仮のコンポーネント（`variant: "primary" | "secondary" | "ghost"`、`size`、`disabled`、JSDoc 付き）で、Docs の args 表に props・型・既定値・説明が出ること、Controls のラジオで `variant` を変えると表示が変わることをヘッドレスブラウザーで確認した。仮のファイルは削除し、コミットしていない。
+- `package-lock.json` は、依存を変えたので変わった（追加されたのは TypeScript 6 の互換パッケージとその依存だけ）。
+- 注意: エディターの言語サービスは、既定では `typescript` という名前のパッケージ（TypeScript 6）を使う。
+
+### 人の判断待ち
+1. TypeScript 7.1 が正式版になったら、`typescript` を 7.1 に戻して、TypeScript 6 の互換パッケージを外せるか確認する（Storybook は 7.1 以降の API に対応していると案内している）。
