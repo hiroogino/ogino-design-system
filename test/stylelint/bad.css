@@ -1,0 +1,32 @@
+/* Stylelint のルールが違反を検出できるかを確かめるための見本。わざと違反している。
+   npm run test:lint-rules がこのファイルを検査する。lint:css の対象には入らない。 */
+.a {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.b {
+  color: #eda318;
+}
+
+.c {
+  padding: 13px;
+}
+
+.d {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.e {
+  transition: color 0.31s;
+}
+
+.f {
+  background-color: rgb(54 68 86);
+}
+
+@media (min-width: 768px) {
+  .g {
+    margin-top: 0;
+  }
+}

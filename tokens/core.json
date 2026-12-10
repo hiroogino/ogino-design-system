@@ -1,0 +1,581 @@
+{
+  "$description": "core: 全アプリ共通のトークン（確定 2026-12-10。方針1〜8を反映）。余白・文字サイズ・行間・字間・ウェイト・角丸・影・境界線・モーション。モバイルカンプ 102:948 の値を含む。ブレークポイントは Variables に入れない（実装時に決める）。色と書体は themes/ に置く。",
+  "space": {
+    "2": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "モバイル: 数字（Numeral）内の gap（102:990）。4px基準の外れ値（モバイルカンプ 102:948）"
+    },
+    "3": {
+      "$value": "3px",
+      "$type": "dimension",
+      "$description": "モバイル: タグ py 3、Depth ドット間 gap。4px基準の外れ値（モバイルカンプ 102:948）／事例詳細 102:1361"
+    },
+    "4": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "Header Nav Link 内 gap（102:473）、タグ py 4（102:626）"
+    },
+    "6": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "Header Nav Item のアイコンと文字 gap（102:471）。4px基準の外れ値"
+    },
+    "8": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "章ラベルのアイコンと文字 gap（102:579）、タグ px 8（106:849）"
+    },
+    "10": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "Hero Identity のラベルと値 gap（102:505）。4px基準の外れ値"
+    },
+    "12": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$description": "章ラベルと章タイトル gap（102:578）、CTA 内 gap（102:489）"
+    },
+    "14": {
+      "$value": "14px",
+      "$type": "dimension",
+      "$description": "CTA py 14（102:489）。4px基準の外れ値"
+    },
+    "16": {
+      "$value": "16px",
+      "$type": "dimension",
+      "$description": "罫線下の余白 pt 16（102:505）、FAQ Q番号と質問 gap（102:895）"
+    },
+    "18": {
+      "$value": "18px",
+      "$type": "dimension",
+      "$description": "Header py 18（102:463）。4px基準の外れ値"
+    },
+    "20": {
+      "$value": "20px",
+      "$type": "dimension",
+      "$description": "Hero ステートメント内 gap（102:498）、Hero「できること」行 py 20（102:546）"
+    },
+    "22": {
+      "$value": "22px",
+      "$type": "dimension",
+      "$description": "CTA px 22（102:489）、スキル行 py 22（102:684）。4px基準の外れ値"
+    },
+    "24": {
+      "$value": "24px",
+      "$type": "dimension",
+      "$description": "列間 gap（102:504）、リスト行 py 24（102:859、102:894）"
+    },
+    "28": {
+      "$value": "28px",
+      "$type": "dimension",
+      "$description": "事例の行 py 28（102:619）"
+    },
+    "32": {
+      "$value": "32px",
+      "$type": "dimension",
+      "$description": "Header Nav 項目間 gap（102:470）、Hero CTA gap（102:567）"
+    },
+    "40": {
+      "$value": "40px",
+      "$type": "dimension",
+      "$description": "Contact セクション内 gap（102:920）"
+    },
+    "48": {
+      "$value": "48px",
+      "$type": "dimension",
+      "$description": "Hero ステートメントとイラスト gap（102:497）、02 AI 本文 gap（102:813）"
+    },
+    "56": {
+      "$value": "56px",
+      "$type": "dimension",
+      "$description": "Hero Spacer（102:496）。モバイルの Spacer 56 も同じ値"
+    },
+    "64": {
+      "$value": "64px",
+      "$type": "dimension",
+      "$description": "章見出しと本文 gap（各セクション）、左右余白 px 64"
+    },
+    "72": {
+      "$value": "72px",
+      "$type": "dimension",
+      "$description": "Hero 上 pt 72（102:492）、Hero Spacer（102:503、102:566）。モバイル 01〜 の pb 72"
+    },
+    "80": {
+      "$value": "80px",
+      "$type": "dimension",
+      "$description": "モバイル: セクション上下 py 80（01〜06 など、モバイルカンプ 102:948）"
+    },
+    "96": {
+      "$value": "96px",
+      "$type": "dimension",
+      "$description": "Hero Spacer（102:516）"
+    },
+    "112": {
+      "$value": "112px",
+      "$type": "dimension",
+      "$description": "Hero 下 pb 112（102:492）、Hero Spacer（102:540）"
+    },
+    "128": {
+      "$value": "128px",
+      "$type": "dimension",
+      "$description": "01〜06 セクション py 128"
+    },
+    "144": {
+      "$value": "144px",
+      "$type": "dimension",
+      "$description": "Contact 上 pt 144（102:920）"
+    }
+  },
+  "font": {
+    "size": {
+      "9": {
+        "$value": "9px",
+        "$type": "dimension",
+        "$description": "モバイル: Tier タグ「Now · Limited」（102:1082）。モバイルカンプ 102:948"
+      },
+      "10": {
+        "$value": "10px",
+        "$type": "dimension",
+        "$description": "Tier バッジ（102:627 Geist Mono）"
+      },
+      "11": {
+        "$value": "11px",
+        "$type": "dimension",
+        "$description": "ラベル・番号（Geist Mono）"
+      },
+      "12": {
+        "$value": "12px",
+        "$type": "dimension",
+        "$description": "「準備中」（102:883）"
+      },
+      "13": {
+        "$value": "13px",
+        "$type": "dimension",
+        "$description": "小さい本文（102:524 など）"
+      },
+      "14": {
+        "$value": "14px",
+        "$type": "dimension",
+        "$description": "Nav リンク、本文（102:549 など）"
+      },
+      "15": {
+        "$value": "15px",
+        "$type": "dimension",
+        "$description": "ボタン、章リード（102:490、102:583）"
+      },
+      "16": {
+        "$value": "16px",
+        "$type": "dimension",
+        "$description": "課題・対応・結果の小見出し（106:792）"
+      },
+      "17": {
+        "$value": "17px",
+        "$type": "dimension",
+        "$description": "モバイル: 事例・経歴の見出し、Contact 本文（102:1215、102:1326、102:1017）"
+      },
+      "18": {
+        "$value": "18px",
+        "$type": "dimension",
+        "$description": "モバイル: 英語リード（102:974）、事例タイトル（102:1084）"
+      },
+      "20": {
+        "$value": "20px",
+        "$type": "dimension",
+        "$description": "FAQ 質問、記事タイトル（102:897、102:863）"
+      },
+      "22": {
+        "$value": "22px",
+        "$type": "dimension",
+        "$description": "リスト見出し（102:548）"
+      },
+      "24": {
+        "$value": "24px",
+        "$type": "dimension",
+        "$description": "事例タイトル（102:624）、Contact コピー（102:927）"
+      },
+      "26": {
+        "$value": "26px",
+        "$type": "dimension",
+        "$description": "モバイル: AI ツール名（102:1246）"
+      },
+      "28": {
+        "$value": "28px",
+        "$type": "dimension",
+        "$description": "スキル名（102:686）"
+      },
+      "30": {
+        "$value": "30px",
+        "$type": "dimension",
+        "$description": "Hero 英語ステートメント（102:500）"
+      },
+      "32": {
+        "$value": "32px",
+        "$type": "dimension",
+        "$description": "「できること」（102:544）、ツール名（102:818）"
+      },
+      "36": {
+        "$value": "36px",
+        "$type": "dimension",
+        "$description": "Hero Identity の名前（102:507）"
+      },
+      "48": {
+        "$value": "48px",
+        "$type": "dimension",
+        "$description": "モバイル: Hero ステートメント JP（102:968）、章タイトル（102:1047）"
+      },
+      "56": {
+        "$value": "56px",
+        "$type": "dimension",
+        "$description": "数字の「+」（102:522）"
+      },
+      "80": {
+        "$value": "80px",
+        "$type": "dimension",
+        "$description": "モバイル: Hero の大きな数字（102:991）"
+      },
+      "84": {
+        "$value": "84px",
+        "$type": "dimension",
+        "$description": "Hero ステートメント JP（102:499）"
+      },
+      "104": {
+        "$value": "104px",
+        "$type": "dimension",
+        "$description": "章タイトル（102:582）"
+      },
+      "160": {
+        "$value": "160px",
+        "$type": "dimension",
+        "$description": "Hero の大きな数字（102:521、102:528）"
+      },
+      "200": {
+        "$value": "200px",
+        "$type": "dimension",
+        "$description": "Contact「Let's talk.」（102:925）"
+      }
+    },
+    "weight": {
+      "extralight": {
+        "$value": 200,
+        "$type": "fontWeight",
+        "$description": "Geist ExtraLight。大きな数字（102:521）、Contact「Let's talk.」（102:925）"
+      },
+      "light": {
+        "$value": 300,
+        "$type": "fontWeight",
+        "$description": "Geist Light。モバイルの英語リード・AI ツール名（102:974、102:1246）"
+      },
+      "regular": {
+        "$value": 400,
+        "$type": "fontWeight",
+        "$description": "本文、ラベル、Nav リンク"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "ボタン、リスト見出し、FAQ 質問。Geist Mono Medium は事例詳細の Tier ラベル（102:1367）"
+      },
+      "bold": {
+        "$value": 700,
+        "$type": "fontWeight",
+        "$description": "章タイトル、Hero ステートメント"
+      }
+    },
+    "lineHeight": {
+      "display-tight": {
+        "$value": 0.9,
+        "$type": "number",
+        "$description": "Contact「Let's talk.」（102:925）"
+      },
+      "none": {
+        "$value": 1,
+        "$type": "number",
+        "$description": "Hero の大きな数字（102:521 leading-none）"
+      },
+      "chapter": {
+        "$value": 1.1,
+        "$type": "number",
+        "$description": "章タイトル（102:582）"
+      },
+      "tool": {
+        "$value": 1.2,
+        "$type": "number",
+        "$description": "ツール名（102:818）"
+      },
+      "hero": {
+        "$value": 1.22,
+        "$type": "number",
+        "$description": "Hero ステートメント JP（102:499）"
+      },
+      "skill": {
+        "$value": 1.3,
+        "$type": "number",
+        "$description": "スキル名・「できること」（102:686、102:544）"
+      },
+      "lead-en": {
+        "$value": 1.35,
+        "$type": "number",
+        "$description": "Hero 英語ステートメント（102:500）"
+      },
+      "base": {
+        "$value": 1.4,
+        "$type": "number",
+        "$description": "ラベル、リスト見出し、事例タイトルなど（最多）"
+      },
+      "faq": {
+        "$value": 1.5,
+        "$type": "number",
+        "$description": "FAQ 質問（102:897）、AI 実践見出し（102:835）"
+      },
+      "body": {
+        "$value": 1.6,
+        "$type": "number",
+        "$description": "数字の説明（102:524）、記事タイトル（102:863）"
+      },
+      "body-list": {
+        "$value": 1.65,
+        "$type": "number",
+        "$description": "Hero「できること」説明（102:549）"
+      },
+      "body-tier": {
+        "$value": 1.7,
+        "$type": "number",
+        "$description": "公開段階の説明（102:595）"
+      },
+      "body-note": {
+        "$value": 1.75,
+        "$type": "number",
+        "$description": "ツール説明、経歴ノート（102:820、102:797）"
+      },
+      "body-practice": {
+        "$value": 1.8,
+        "$type": "number",
+        "$description": "AI 実践の説明（102:836）"
+      },
+      "lead": {
+        "$value": 1.85,
+        "$type": "number",
+        "$description": "章リード、FAQ 回答（102:583、102:901）"
+      },
+      "auto": {
+        "$value": "normal",
+        "$type": "other",
+        "$description": "Figma の Auto 行間（leading-[normal]）。ボタン、Nav など。DTCG に該当する型がないため other"
+      },
+      "hero-mobile": {
+        "$value": 1.25,
+        "$type": "number",
+        "$description": "モバイル: Hero ステートメント JP 48px（102:968）"
+      },
+      "vertical-note": {
+        "$value": 1.28,
+        "$type": "number",
+        "$description": "モバイル: 縦書き風の注記 11px（102:971）"
+      },
+      "display-tight-mobile": {
+        "$value": 0.92,
+        "$type": "number",
+        "$description": "モバイル: Contact「Let's talk.」104px（102:1325）"
+      },
+      "chapter-mobile": {
+        "$value": 1.15,
+        "$type": "number",
+        "$description": "モバイル: 章タイトル 48px（102:1047、102:1243）"
+      },
+      "list-mobile": {
+        "$value": 1.45,
+        "$type": "number",
+        "$description": "モバイル: 経歴・事例の見出し 17px（102:1215）"
+      },
+      "faq-mobile": {
+        "$value": 1.55,
+        "$type": "number",
+        "$description": "モバイル: FAQ 質問 16px（102:1306）"
+      }
+    },
+    "letterSpacing": {
+      "tight-display": {
+        "$value": "-0.06em",
+        "$type": "dimension",
+        "$description": "-9.6px/160px（102:521）、-12px/200px（102:925）"
+      },
+      "tight": {
+        "$value": "-0.01em",
+        "$type": "dimension",
+        "$description": "-1.04px/104px（102:582）、-0.84px/84px（102:499）、-0.3px/30px（102:500）"
+      },
+      "normal": {
+        "$value": "0em",
+        "$type": "dimension",
+        "$description": "字間指定なし"
+      },
+      "case": {
+        "$value": "0.01em",
+        "$type": "dimension",
+        "$description": "0.24px/24px 事例タイトル（102:624）"
+      },
+      "mono-tight": {
+        "$value": "0.02em",
+        "$type": "dimension",
+        "$description": "0.22px/11px タグ、記事メタ（106:863、102:858）"
+      },
+      "mono-wide": {
+        "$value": "0.06em",
+        "$type": "dimension",
+        "$description": "0.66px/11px、0.6px/10px ラベル（102:494、102:627）"
+      },
+      "tight-numeral-mobile": {
+        "$value": "-0.04em",
+        "$type": "dimension",
+        "$description": "モバイル: Hero の大きな数字 80px（-3.2px、102:991）"
+      },
+      "tight-contact-mobile": {
+        "$value": "-0.05em",
+        "$type": "dimension",
+        "$description": "モバイル: Contact「Let's talk.」104px（-5.2px、102:1325）"
+      },
+      "lead-en-mobile": {
+        "$value": "-0.005em",
+        "$type": "dimension",
+        "$description": "モバイル: 英語リード 18px（-0.09px、102:974）"
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$value": "0px",
+      "$type": "dimension",
+      "$description": "角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角"
+    }
+  },
+  "shadow": {
+    "none": {
+      "$value": "none",
+      "$type": "other",
+      "$description": "影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録"
+    }
+  },
+  "border": {
+    "width": {
+      "default": {
+        "$value": "1px",
+        "$type": "dimension",
+        "$description": "セクション区切り・リスト罫線・タグ枠"
+      },
+      "icon-stroke": {
+        "$value": "1.5px",
+        "$type": "dimension",
+        "$description": "Lucide アイコンの stroke-width"
+      },
+      "focus": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "focus-visible のリングの太さ。外側リング（outline）。確定 2026-12-10（人が承認、AI の案）。色は color.border.focus。カンプ v3.1 には focus 状態の指定がない"
+      }
+    },
+    "offset": {
+      "focus": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "focus-visible のリングと要素の間の隙間。CSS の outline-offset: 2px に相当。リングの太さは border.width.focus（2px）。2026-12-10 リーダー（AI）判断、取り消し可"
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "hover": {
+        "$value": "200ms",
+        "$type": "duration",
+        "$description": "実装メモ 121:789 --duration-hover: 0.2s。Nav ホバーも 0.2s に統一（方針6。プロトタイプは約0.16s）。行ホバーも 0.2s"
+      },
+      "hover-slow": {
+        "$value": "250ms",
+        "$type": "duration",
+        "$description": "実装メモ 121:789 --duration-hover-slow: 0.25s。FAQ 開閉・スクロール 0.25s"
+      },
+      "count-up-min": {
+        "$value": "600ms",
+        "$type": "duration",
+        "$description": "実装メモ 121:789 カウントアップ 0.6〜0.8s の下限"
+      },
+      "count-up-max": {
+        "$value": "800ms",
+        "$type": "duration",
+        "$description": "実装メモ 121:789 カウントアップ 0.6〜0.8s の上限"
+      }
+    },
+    "easing": {
+      "out": {
+        "$value": [
+          0,
+          0,
+          0.58,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "実装メモ 121:789 --ease-out: ease-out。CSS キーワード ease-out を cubic-bezier に置き換えた値"
+      },
+      "emphasis": {
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$type": "cubicBezier",
+        "$description": "実装メモ 121:789 --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1)。カウントアップ"
+      }
+    },
+    "distance": {
+      "hover-max": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "実装メモ 121:789「移動量は 2px まで」"
+      }
+    },
+    "opacity": {
+      "dimmed": {
+        "$value": 0.7,
+        "$type": "number",
+        "$description": "実装メモ 121:789 リスト行ホバー時、ホバー中以外の行の不透明度 0.7（0.6 にはしない）"
+      }
+    }
+  },
+  "breakpoint": {
+    "$description": "Variables には入れない（方針8）。切り替え幅は Figma に書かれていない。モバイルカンプ 102:948（390幅）は存在する。値は実装のときに決める。"
+  },
+  "size": {
+    "canvas": {
+      "desktop": {
+        "$value": "1440px",
+        "$type": "dimension",
+        "$description": "102:462"
+      },
+      "mobile": {
+        "$value": "390px",
+        "$type": "dimension",
+        "$description": "102:948（参考）"
+      }
+    },
+    "gutter": {
+      "desktop": {
+        "$value": "{space.64}",
+        "$type": "dimension",
+        "$description": "各セクション px 64"
+      },
+      "mobile": {
+        "$value": "{space.20}",
+        "$type": "dimension",
+        "$description": "102:949 など（参考）"
+      }
+    },
+    "container": {
+      "desktop": {
+        "$value": "1312px",
+        "$type": "dimension",
+        "$description": "1440 − 64×2"
+      }
+    }
+  }
+}

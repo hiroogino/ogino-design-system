@@ -1,0 +1,294 @@
+# DECISIONS — 個人デザインシステム 判断の記録
+
+このファイルは「AIが行ったこと」と「人の判断」を分けて記録する。事例ページや Zenn の記事に使う。
+
+---
+
+## 2026-12-10 トークン草案の抽出（最初の成果物）
+
+### 人の判断（決定済み）
+
+2026-12-10、ユーザーの判断として次が決まった（PM の提案をユーザーが承認したものを含む）。
+
+| # | 決定 | 区分 |
+|---|---|---|
+| H-1 | デザインシステムのコード分担: **土台（Style Dictionary の設定、Storybook の環境、生成スクリプト）は AI**、**コンポーネントはユーザー**が書く | ユーザーの判断 |
+| H-2 | **SOLALU GALLERY もデザインシステムの対象にする**。独自の theme を当てる | ユーザーの判断 |
+| H-3 | **Figma Variables は新しい Figma ファイルに作る**（ポートフォリオのカンプのファイルには作らない） | ユーザーの判断 |
+| H-4 | **トークンは core と theme の2層にする**。core＝全アプリ共通（余白スケール、文字サイズの段階、行間、角丸、影の段階、モーション、ブレークポイント）。theme＝アプリごと（色の primitive と semantic、書体） | PM の提案をユーザーが承認 |
+
+### AI が行ったこと
+
+- Figma は読み取りだけ。Figma への書き込み・変更はしていない。
+- Figma MCP で次を読んだ:
+  - カンプ 102:462「v3.1 / Desktop / Top」を、Header / Hero / 01 Work / 02 AI / 03 Skills / 04 Career / 05 Writing / 06 FAQ / Contact のセクションごとに `get_metadata` と `get_design_context`（disableCodeConnect: true）で読んだ
+  - `get_variable_defs` で既存の Figma Variables（色13個）を確認した
+  - プロトタイプ ページ 112:789 の `get_interaction_context`（570件）を集計し、モーションの時間とイージングを拾った
+  - 実装メモボード 121:789 の「動きのトークン」を読んだ
+  - 比較用に、モバイルカンプ 102:948 と事例詳細 102:1346 も読んだ（今回のトークンには含めず、参考として記録）
+- アイコン・ドットの色は、`get_design_context` が返す SVG を取得して確認した。
+- 区切り線の有無、角丸の有無、重なったドットの見え方は、書き出し画像（comp_v3_1/desktop-top.png）のピクセルで確認した。
+- 抽出した値を、H-4 の2層（core / theme portfolio）に分けて整理した。
+- semantic の色名は、SOLALU 用の theme を後で足せるよう、ブランドに依存しない名前にした（H-2 を受けて）。
+- 出力:
+  - `tokens-draft.md`（core と theme の2層で整理）
+  - `core/tokens.draft.json`（W3C DTCG 形式）
+  - `themes/portfolio/tokens.draft.json`（W3C DTCG 形式、semantic は primitive を参照）
+  - 作業用の中間ファイル: `_src/`（取得したデザイン情報の控え）
+
+### AI が保留したこと（判断していない）
+
+- 値の統合（近い行間、22px と 24px の見出し、余白の外れ値）はしていない。すべてそのまま記録した。
+- トークン名はすべて「案」。確定していない。
+- ブレークポイントの値は Figma に書かれていないため、作っていない（未定義）。
+- 影・角丸は「なし / 0px」として記録した。段階（sm / md など）は作っていない。
+- カンプ・プロトタイプ・メモに書かれていないモーションの案は作っていない。
+- モバイルカンプと事例詳細の値は、トークンに含めていない（参考欄に記録）。
+
+### 人の判断待ち
+
+1. Slate の Figma 変数名（Figma では `accent`＝Slate、`accent-2`＝Amber）を、新しい Figma ファイルでどう付けるか
+2. primitive の名前と番号（明るさ順の仮番号か、Figma 変数名そのままか）
+3. ほぼ同じ行間の統合（本文系 1.6〜1.85、見出し系 1.2〜1.35）
+4. 22px と 24px の見出しをまとめるか
+5. 20px の行間差（FAQ 質問 1.5、記事タイトル 1.6）
+6. 字間の単位（em か px か）
+7. 余白の基準（4px か 8px か）と外れ値（6 / 10 / 14 / 18 / 22）の扱い
+8. Hero の Spacer（56 / 72 / 96 / 112）を余白トークンにするか
+9. ウェイトの置き場所（今回は core。別 theme の書体で違いが出たら theme へ移すか）
+10. モバイルカンプの値を core の段階に足すか。ブレークポイントの値
+11. モーションの時間（Nav ホバー: プロトタイプ約0.16s / 実装メモ 0.2s。カウントアップ 0.6〜0.8s）
+12. 事例詳細の accent-weak #E8EBEE、Geist Mono Medium を portfolio theme に取り込むか
+13. 05 Writing の上端に区切り線がない件（他のセクションにはある）。カンプ v3.1 は確定済みなので記録のみ
+
+---
+
+## 変更履歴
+
+- 2026-12-10: 作成。トークン草案の抽出と、2層構成（core / theme）への整理。
+
+## 2026-12-10 AI出力レビュー基準の採用
+- 人の判断: ユーザーが池田泰延さんの資料（MTDDC Meetup TOKYO 2026）を共有し、チェックリストをDSの「AI出力レビュー基準」にすることを指示した（PM経由）。
+- AIが行ったこと: 下書きのチェックリストを、DSの実装方針とチェックリストにまとめ直した（docs/ai-review-criteria.md）。方針にしたのは、トークンの段階値だけを使うこと、CSSの書き方、ネイティブHTMLを優先すること（<details> でFAQ、<dialog> でモーダル）、Baselineで対応状況を確認すること。Stylelintで検査できる項目はルール化する予定。
+- AIが検証したこと: Amber #EDA318 のコントラストを計算した。白の上は約2.13:1（WCAG 1.4.11 の3:1未満）、Slate #364456 の上は約4.65:1（3:1以上）。PMの指摘と一致した。
+- 人の判断: 「白い背景の上のAmberは装飾だけ、意味のあるアイコンはSlateの背景の上」という使い方のルールを足す。確定（2026-12-10、ユーザーが承認）。
+
+## 2026-12-10 トークン方針の確定
+- 人の判断: ユーザーが方針案1〜8を提案どおりに承認した。確定（2026-12-10）。
+  1. 見た目が変わる統合はしない（22px/24pxの見出し、近い行間もカンプの値のまま残す）
+  2. 余白は4px基準で、6/10/14/18/22も段階として残す
+  3. Heroのスペーサー（56/72/96/112）も余白トークンにする
+  4. 字間の単位はem。ウェイトはcoreに置く
+  5. 生の値の名前は amber/slate/gray（明るさ順の番号）。accent.fill=Amber、brand.primary=Slate（今のFigmaの名前のねじれは新しいファイルで直す）
+  6. Navのホバーは0.2sに統一する
+  7. #E8EBEE と Geist Mono Medium を portfolio theme に入れる
+  8. モバイルカンプの値をcoreに足す。ブレークポイントはVariablesには入れず、実装のときに決める
+
+## 2026-12-10 Figma Variables作成
+- 作成物: 新しい Figma Design ファイル「Ogino Design System」 https://www.figma.com/design/w9lHfjVDuxudNalrysP1ol （file_key `w9lHfjVDuxudNalrysP1ol`）。プランはアカウントにある1つだけ（チーム「hirooのチーム」、Pro）を使用。カンプのファイル `YIHARvsrxvLOVKP6eDidPh` には書き込んでいない（このファイルの作業中、そのファイルへの呼び出しはしていない）。
+- 入力: `tokens-draft.md`、`core/tokens.draft.json`、`themes/portfolio/tokens.draft.json`、このファイルの「トークン方針の確定」（方針1〜8）。
+
+### AI が行ったこと
+- コレクションを3つ作った（変数は計138個）:
+  - `primitive`（モード Default）: 色の primitive 12個（white、gray 8、slate 2、amber 1）。ピッカーに出ないよう scopes を空にし、公開対象外にした。
+  - `core`（モード Default）: 101個。余白25、文字サイズ25、ウェイト5、行間21、字間9、角丸1、線の太さ2、モーションの時間4・イージング2・移動量1・不透明度1、サイズ5（canvas 2、gutter 2、container 1）。
+  - `theme`（モード portfolio）: 25個。semantic の色21（primitive へのエイリアス）、書体の family 3、Geist Mono Medium 用の style 1。後から SOLALU などのモードを足せる構造。
+- 方針1〜8の反映:
+  1. 統合なし。値はカンプのまま。
+  2. 余白は 6 / 10 / 14 / 18 / 22 も段階として残した。
+  3. Hero スペーサー 56 / 72 / 96 / 112 も `space/*` に含めた。
+  4. 字間は em を基準に JSON に持ち、Figma では %値（em×100）で持つ。ウェイトは core。
+  5. primitive は amber / slate / gray（明るさ順の番号）。semantic は `color/accent/fill`→Amber、`color/brand/primary`→Slate など。旧カンプの `accent`＝Slate / `accent-2`＝Amber のねじれは解消した。
+  6. Nav ホバーは 0.2s（`motion/duration/hover`）に統一。
+  7. `#E8EBEE` を `slate/100` ＋ `color/bg/accent-weak` に、Geist Mono Medium を `font/style/mono-strong`（Medium）に入れた。
+  8. モバイルカンプ 102:948 の値を core に足した（下記）。ブレークポイントは入れていない。
+- モバイルカンプ（102:948）から足した値（カンプの保存済み読み取り結果 `_src/mobile.txt` から集計。今回は Figma のカンプを再読込していない）:
+  - 余白: 2、3、80
+  - 文字サイズ: 9、17、18、26、48、80
+  - 行間: hero-mobile 1.25、vertical-note 1.28、display-tight-mobile 0.92、chapter-mobile 1.15、list-mobile 1.45、faq-mobile 1.55
+  - 字間: tight-numeral-mobile -0.04em、tight-contact-mobile -0.05em、lead-en-mobile -0.005em
+  - 色・角丸・線・影はデスクトップと同じ値のみで、新しい値なし
+- AI が自動で決めた変数名: 上記モバイルの行間・字間の名前（`*-mobile` など）、`color/brand/primary`（JSON になかったので方針5に合わせて足した）、`font/style/mono-strong`、`size/gutter/*` を余白への参照（エイリアス）にしたこと。primitive の `white` は番号なしの名前にした。
+- JSON も合わせて直した（方針優先）: モバイルの値、`slate.100`、`color.bg.accent-weak`、`color.brand.primary`、`typography.label-mono-strong` の追加。Amber の説明に使い方のルールを追加。`size.gutter` を余白への参照に変更。直す前のファイルは `_src/*.before-figma.json` に残してある。
+- 各変数に用途と出典（カンプのノードID）を説明欄に書いた。Amber の変数（primitive `amber/500`、`color/bg/accent`、`color/accent/fill`、`color/accent/line`、`color/accent/icon`）の説明には「文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う」を入れた。Amber の semantic 色に TEXT_FILL スコープは付けていない（検証済み）。
+- WEB のコード構文を全変数に設定した（例 `var(--space-16)`、`var(--color-bg-default)`、primitive は `var(--color-primitive-gray-50)`）。名前は JSON のパスを kebab-case にしたもので、Style Dictionary の出力と揃える想定。
+- 確認: 全変数を読み直し、数（138）、エイリアスの解決（unresolved 0）、説明欄の空なし、コード構文の空なし、ALL_SCOPES なしを確認した。
+- 見本ページ「Foundations」を1ページ作った（色、文字サイズの段階、余白の段階。色・余白は変数にバインド）。スクリーンショットは `_src/figma_specimen_*.png`。
+
+### Figma の制約による変換・省略
+- 行間・字間: Figma の変数はバインドすると px 扱いになる（テスト済み）。em や無単位の値を持てないため、%の数値で保持した（行間 1.4→140、字間 0.06em→6）。変換規則は各変数の説明欄に書いた。誤って px で適用されないよう scopes は空にした。
+- 時間: 秒の number（0.2 など）。説明欄に「秒（s）」と書いた。Figma には TIMING / EASING の型もあり、作成できることを確認したが、方針どおり number / string にした。
+- イージング: CSS の文字列（`cubic-bezier(0, 0, 0.58, 1)`）の string 変数。
+- 不透明度 0.7: Figma の不透明度の変数は%なので 70 にした（OPACITY スコープ）。
+- 省略: `font/lineHeight/auto`（normal、Figma の Auto 行間）、影（`shadow/none`）、ブレークポイント。変数にできる値がないため。
+- 文字ロール（typography）はテキストスタイルにしていない（今回の範囲外）。JSON にだけある。
+
+### 人の判断待ち
+1. モーション変数を Figma ネイティブの TIMING / EASING 型にするか（今は number / string）。Style Dictionary への書き出しと相性を見てから決める。
+2. 行間・字間の%保持でよいか。Figma に直接バインドしたい場合は px 換算が必要になる（フォントサイズごとに値が変わるため、変数にはしにくい）。
+3. モバイルの行間・字間の変数名（`*-mobile`）が適切か。
+4. Amber の `color/accent/icon` に付けた SHAPE_FILL / STROKE_COLOR のスコープでよいか。
+5. 文字ロールを Figma のテキストスタイルにするか（次の段階）。
+6. ファイルの置き場所（今は Drafts）。プロジェクトへの移動、共有の設定。
+7. トークン JSON のファイル名から `.draft` を外す時期（Style Dictionary の設定を作るとき）。
+
+## 2026-12-10 トークン生成の土台
+
+新しいリポジトリ `hiroogino/design-system`（公開予定）の中身として、トークンを生成して検査する仕組みをローカルで作った。作業フォルダーは `/workspace/design-system-repo/`（git init とコミットまで。push はしていない）。コンポーネントは作っていない（ユーザーが書く）。
+
+### 人の判断（これまでに決定済み）
+- 土台（Style Dictionary の設定、生成スクリプト）は AI が書く（H-1）。
+- core と theme の2層。別の theme は JSON を足すだけで増やせる構造にする（H-4、PM の補足）。
+- 方針案1〜8とアンバーの使い方ルール（確定 2026-12-10）。トークンの値はこれに沿ってそのまま使う。
+
+### AI が行ったこと
+- `.draft` を外して移した: `tokens/core.json`、`tokens/themes/portfolio.json`。値は変えていない。生成した CSS の204個の値を元の JSON と照合して一致を確認した（`npm test`）。
+- Style Dictionary v5.8.0 の生成スクリプトを書いた（`scripts/build-tokens.mjs`）。
+  - 出力: `build/css/core.css`、`build/css/theme-portfolio.css`、`build/ts/tokens.ts`。
+  - theme は、core を `include` として読み込んで参照を解決する。theme が core を参照しても、CSS には値ではなく `var(--font-size-84)` のような参照が残る。
+  - テーマを足すときは `tokens/themes/` に JSON を置くだけ（仮のテーマを置いて生成されることを確認したあと、削除した）。
+- Stylelint 18.2.0 の設定を書いた（`stylelint.config.mjs`）。`docs/ai-review-criteria.md` の CSS の項目のうち、機械で検査できるものをルールにした。ルールが実際に違反を検出するかを、わざと違反した見本（`test/stylelint/bad.css`）で確かめる検査も付けた。
+- README.md（日本語）、LICENSE（MIT）、`.gitignore`、`.gitattributes`（改行を LF にそろえる。Windows と Mac で生成物の差が出ないように）を作った。
+- `docs/ai-review-criteria.md` と `DECISIONS.md` をリポジトリにコピーした。リポジトリ側の `ai-review-criteria.md` だけ、「原本: refs/…」の2行を「原本は著作権の都合で含めない」に変えた（原本の PDF は公開リポジトリに入れないため）。
+- 使ったバージョン: Node.js 24.22.1、npm 11.21.1、style-dictionary 5.8.0、stylelint 18.2.0、stylelint-config-standard 41.1.0、stylelint-declaration-strict-value 1.13.0、typescript 7.0.2。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. **`build/` をコミットする。** 静的 HTML のサイトは、CSS のファイルをコピーするか `<link>` で読み込むだけで使いたい。`npm install` や生成をしなくてよい形にするため。Next.js のアプリも、GitHub から入れるだけで CSS が使える想定（組み込みは未検証。下の7）。デメリットは、トークンを直したときに `build/` も一緒にコミットしないと食い違うこと。`npm run build:tokens` で毎回同じ結果になるように、生成物には日時を入れていない。ボックスでは、名前が `build` のフォルダーがリセットで消えることがある。ソースは `tokens/` と `scripts/` にあり、`build/` は再生成できる（コミット済みなので `git checkout -- build` でも戻せる）。
+2. **typography（複合トークン）は自前の前処理で個別の変数に分けた。** Style Dictionary 標準の展開（expand）は、fontFamily の参照を値に展開してしまい、`--typography-*-font-family` が `var(--font-family-jp)` にならなかった。参照が残るようにして、テーマが書体を差し替えたときに文字ロールも追従するようにした。
+3. **px は rem に変換しない。** カンプの値のまま出す（Style Dictionary の css 用の標準の組み合わせは rem に変換するため、使っていない）。
+4. **色は大文字の hex（`#EDA318`）のまま出す。** 標準の変換は小文字にするため、自前の変換にした。
+5. **theme の CSS のセレクターは `:where(:root), [data-theme="<名前>"]`。** どちらにも効く。`:where(:root)` は詳細度が 0 なので、複数テーマを使うページでは `[data-theme]` の方が必ず勝つ。
+6. **`shadow.none` と `line-height.auto` は、JSON の型が `other` のまま CSS では `none` / `normal` になる。**
+7. **TypeScript は `coreValues` / `coreVars` / `themeValues` / `themeVars` を出す。** `*Values` は生の値、`*Vars` は `var(--…)`。スタイルには生の値ではなく `*Vars` を使う想定（レビュー基準の「生の値を書かない」に合わせた）。
+8. **npm を使う（pnpm は使わない）。** Node.js に付いていて、Mac・Windows のどちらでも追加のインストールが要らないため。`package-lock.json` をコミットした。
+9. **Stylelint の厳しさ。** 余白、文字、角丸、線、モーションのプロパティと、色のプロパティに、生の値を書くと違反になる。0 とキーワード（`auto`、`none` など）は許可。`calc()` / `clamp()` / `min()` / `max()` は `var(--…)` を含むときだけ許可。`rgb(from var(--…) r g b / 50%)`（相対色）と `color-mix()` は許可。`transition` / `animation` の省略形に直接書いた時間（`0.31s`）は禁止。限界: `calc()` の中の生の数値は検出できない。ブレークポイントは変数にできないので、`@media (width >= 768px)` の数値は書ける。ネスト記法と `scroll()` / `view()` は機械で検査できないので、人のレビューに残した。
+10. **LICENSE は MIT を提案として置いた。** 著作権者の表記は GitHub のハンドル `hiroogino`（実名は使っていない）。
+11. **コミットの作者は `hiroogino` と GitHub の noreply メール。** 実名は使っていない。
+
+### 人の判断待ち
+1. リポジトリ `hiroogino/design-system` の作成（ユーザーが手で行う）と、公開するかどうかの最終確認。
+2. ライセンスを MIT にしてよいか。
+3. `build/` をコミットする方針でよいか（上の1）。
+4. 書体のフォールバック（`'IBM Plex Sans JP'` の次に `sans-serif` を足すかなど）。「値は変えない」を守って、JSON の値のままにしている。Web フォントを読み込むまでの見え方に関わるので、アプリへ適用するときに決める。
+5. ブレークポイントの値（未定義のまま）。
+6. jsDelivr（CDN）で静的 HTML のサイトに配るか、ファイルをコピーする運用にするか。タグ（`v0.1.0` など）を打つ時期。
+7. Next.js のアプリへの組み込み手順（`transpilePackages` など）は、実際のアプリで未検証。最初に適用するアプリで確かめて README を直す。
+8. `npm audit` の指摘（moderate 4件。style-dictionary が使う glob / minimatch の古い版）。生成時にだけ動く開発用ツールで、入力は自分の JSON だけなので、影響は小さいと見ている。style-dictionary の次の版で直るか確認する。
+9. 以前の「人の判断待ち 7」（`.draft` を外す時期）は、今回外した。
+
+## 2026-12-10 Figmaコンポーネント
+
+対象: Figma「Ogino Design System」（w9lHfjVDuxudNalrysP1ol）の新ページ「Components」（7:41）。カンプ v3.1（YIHARvsrxvLOVKP6eDidPh）は読み取りのみで、書き込んでいない。作業ファイルと台帳: `_src/components/`（state.json、diff.md、スクリーンショット）。
+
+### AI が行ったこと
+- 文字スタイル38個を作った（display / heading / body / lead / caption / label）。サイズと書体は変数に結んだ。行間と字間は変数が % でスコープ無しのため、値を直接入れ、対応する変数名を説明欄に書いた。
+- Lucide アイコン19個（lucide-static 1.83.0）をコンポーネントにした（Icons 7:42）。
+- コンポーネント: Button 8:2（Default / Hover / Focus-visible）、TextLink 8:27、Tag 8:37、ChapterLabel 8:45、ChapterHeading 8:58、NavItem 10:21（Default / Hover / Active）、HeaderNav 10:55、StatCounter 10:135、SkillBar 10:148、WorkCard 11:109（Default / Open）と CAR Column 11:105、FaqAccordion 11:168（Closed / Open）、Footer 12:137、CtaFooter 12:147。確認用の組み立て: Preview 12:185。
+- 色・余白・角丸・線幅はすべて変数に結んだ（監査で未結合なし）。角丸0、影なし。各コンポーネントの説明欄に目的と使う HTML 要素を書いた。
+- 個人名は「サイト名」のダミーに置き換えた。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. 意味の色が無い箇所はプリミティブに結んだ: Button Hover の塗り gray/900、SkillBar の track gray/200・Practice gray/800・Learning gray/300。
+2. バリアント間で文字が同期する問題を避けるため、Tag / TextLink / ChapterLabel / StatCounter / SkillBar / WorkCard にはテキストプロパティを付けず、直接上書きで編集する形にした。
+3. 線は INSIDE（カンプと最大約1px差）。
+
+### 人の判断待ち
+1. Button Hover（v3.1 に無いため v2/CTA hover 49:465 を借用）でよいか。
+2. Focus-visible の提案（外側2px リング、color/border/strong）と、新しく足した変数 `border/width/focus = 2`（VariableID:7:2）を採用するか。tokens 側にはまだ入れていない。
+3. NavItem Active の見た目（今は Hover と同じ仮置き。下線はラベル幅、カンプ hover は固定 48px）。
+4. カンプがアンバーのルールとぶつかる箇所（カンプのまま）: FAQ Open の chevron-up（白地に Amber）、WorkCard Open の arrow-right（#F5F5F3 地に Amber）、Nav hover の下線（白地に Amber、装飾）。
+5. FAQ のアイコン: カンプは chevron、実装メモ 121:789 とプロトタイプは plus の45°回転。どちらにするか。
+6. 意味の色（例: 中立のバー・塗りの hover 用）を theme に足すか（上の1）。
+
+### カンプとの見比べ（全コンポーネント、2026-12-10 続き）
+- やり方: カンプ v3.1 の該当ノードを等倍で撮り、DS のコンポーネントと重ねてピクセル差分を取り、拡大して目でも確認した（サイズ、余白、文字、色、線、アイコン）。カンプは読み取りのみ。詳細は `_src/components/diff.md`、画像は `_src/components/compare/`。
+- **AI が直したこと（カンプの値の写し間違い）**
+  1. CtaFooter の CTA ボタンの左の mail アイコン: Slate（color/icon/default）→ Ink（color/text/on-accent）。カンプ 102:930 は Ink。
+  2. TextLink Underline の chevron-down: Slate（color/icon/default）→ Ink（color/text/primary）。カンプ 102:573 は Ink。
+- **確認済み・一致**: Button Default、TextLink External-Inverse、Tag（Tag / Tier / Badge）、ChapterHeading、ChapterLabel（Default / Inverse）、NavItem Default、StatCounter、SkillBar、WorkCard（Default / Open）と中の CAR Column、FaqAccordion（Open、Closed の形）、Footer、HeaderNav（次のずれを除く）。
+- **残っている違い（直していない）**
+  - ブランド名と © 行はダミー「サイト名」（個人情報を載せないため）。ヘッダーではダミーの幅が狭いので、ナビ全体が左に 2px ずれる。
+  - FaqAccordion Closed の文言は Q/01 のもの。カンプの閉じた項目 Q2 とは文言が違う（形は一致）。
+  - CAR Column 単体は幅 400px（カンプの列 410.67px）。WorkCard の中では FILL で 410.67px になり一致。
+- 判断待ちの6点は触っていない。
+
+## 2026-12-10 Figmaコンポーネントの判断待ち6点の確定
+
+誰が決めたか: ユーザー本人（PM 経由で承認が届いた）。AI が案を出し、人が承認した。AI が勝手に決めたものはない。
+
+### 人が決めたこと（すべて AI の案を承認）
+1. **Button Hover**: カンプ v2/CTA の hover（塗り gray/900）をそのまま採用。
+2. **Focus-visible**: 外側 2px のリング。`border/width/focus = 2px` を確定。リングの色は Slate（#364456）で、theme の意味の色 `color/border/focus`（→ slate/700）に結ぶ。
+3. **NavItem Active**: Hover と同じ見た目。現在のページの項目には `aria-current="page"` を付ける（説明欄に記載）。
+4. **アンバーのルールの例外（承認済みの装飾）**: カンプのまま使う3か所は、FAQ Open の chevron-up、WorkCard Open の arrow-right、Nav の hover/active の下線。コンポーネントの説明欄、この DECISIONS.md、`docs/ai-review-criteria.md` に記録した。例外はこの3か所だけで、広げない。
+5. **FAQ のアイコン**: カンプどおり chevron（閉＝chevron-down、開＝chevron-up）。DS のコンポーネントは変更なし。カンプ側の実装メモとプロトタイプを chevron に合わせて直すことを、ユーザーが明示的に許可した（範囲はこの2か所だけ）。
+6. **中立の意味の色を4つ足す**: ボタン hover の塗り、スキルバーのトラック・Practice・Learning のバー。プリミティブへの直結をやめる。
+
+### AI が行ったこと
+- **Figma（Ogino Design System）**
+  - theme に変数5つを追加: `color/border/focus` → slate/700（VariableID:22:2、STROKE_COLOR）、`color/bg/action-hover` → gray/900（22:3）、`color/bar/track` → gray/200（22:4）、`color/bar/practice` → gray/800（22:5）、`color/bar/learning` → gray/300（22:6）。スコープは用途に合わせて限定し、WEB のコード構文（`var(--color-…)`）を付けた。
+  - `border/width/focus`（7:2）の説明を「確定」に更新。
+  - 結び直し: Button Hover 8:11 の塗り → `color/bg/action-hover`。Button Focus-visible 8:19 の外側リング → `color/border/focus`（太さは `border/width/focus`、位置は OUTSIDE のまま）。SkillBar の Bar Track（10:155 / 10:165 / 10:174）→ `color/bar/track`、Practice のバー 10:166 → `color/bar/practice`、Learning のバー 10:175 → `color/bar/learning`。Components ページに、プリミティブの色へ結んだままの箇所は残っていない。
+  - 説明欄を更新: Button 8:2（Hover と Focus-visible の確定、outline の書き方）、NavItem 10:21（Active ＝ Hover、`aria-current="page"`、下線の例外）、SkillBar 10:148、WorkCard 11:109・FaqAccordion 11:168（承認済みの例外、FAQ のアイコンの確定）。
+- **カンプのファイル（許可された範囲だけ）**: 実装メモ 121:789 の 121:795 の文「展開時は 45deg 回転して × になります」→「展開時は chevron-down から chevron-up に切り替わります」。プロトタイプ 113:789 の FAQ アイコン `proto/Plus`（115:880）を `proto/Chevron` に改名し、4つの状態（Default 115:868、Hover 115:872、Open 115:876、OpenHover 117:1276）の中身を plus から、デスクトップ 102:462 の FAQ と同じ chevron-down（閉、Slate）／chevron-up（開、Amber）のインスタンスに差し替えた（サイズ 20×20、線の色と太さもデスクトップと同じ）。状態の切り替えのインタラクション（Smart Animate 0.2s）は残してある。デスクトップ 102:462 とモバイル 102:948 は触っていない（子の数が変わっていないことを確認）。
+- **トークン**（`tokens/` と `/workspace/design-system` の下書きの両方）: `border.width.focus` = 2px、`color.border.focus` → `{color.primitive.slate.700}`、`color.bg.action-hover` → gray.900、`color.bar.track` → gray.200、`color.bar.practice` → gray.800、`color.bar.learning` → gray.300。`npm run check`（build:tokens、lint:css、typecheck、test）が通った（210個の値が JSON と一致）。`build/` も一緒にコミットした。
+- ドキュメント: `docs/ai-review-criteria.md`（2つのコピー）にアンバーの例外を追記。`/workspace/handoff/portfolio.md`（30行目、「+アイコンが回転」）と `/workspace/design-system/tokens-draft.md`（175行目の「45deg 回転」、184行目の表の `proto/Plus`）を chevron に直した。`DECISIONS.md` の過去の記録（判断待ちの項目）は履歴なので残している。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. 新しい4色の名前: `color/bg/action-hover`、`color/bar/track`、`color/bar/practice`、`color/bar/learning`。ブランド名を含めず、既存の `color/<グループ>/<役割>` の形に合わせた。`practice` / `learning` はスキルバーの区分の名前。
+2. Focus-visible のリングは、カンプの図形と同じく外側（OUTSIDE、outline-offset 0 に相当）。
+
+### 新しく気づいたこと（人の判断待ち）
+1. ~~**Slate の背景の上のフォーカスリングが見えない。**~~ → **決定済み（下の「Slate の背景のフォーカスリングの確定」）**。 `color/border/focus` は Slate #364456 で、Slate の背景（`color/bg/inverse`）と同じ色になる。CtaFooter の Button、TextLink External-Inverse、Footer のリンクが該当する。決定どおり Slate のまま実装しているが、Slate の背景の上だけ別の色（例: gray/100 の `color/border/focus-inverse`）にするか、決めてほしい。
+2. プロトタイプの chevron の切り替わり（Smart Animate）は、静止画で形と色を確認しただけで、再生した見え方は未確認。
+
+## 2026-12-10 Slate の背景のフォーカスリングの確定
+
+誰が決めたか: ユーザー本人（PM 経由）。AI が案Aを出し、人が承認した。
+
+### 人が決めたこと
+- **Slate の背景の上では、フォーカスリングを Amber にする（案A）。** Amber は Slate の上で約4.65:1で、3:1を満たす。Slate の上の線なので、Amber のルール（Slate の背景の上の Amber は可）にも合う。
+- **それ以外の背景では、リングは Slate のまま**（`color/border/focus`）。
+
+### AI が行ったこと
+- **Figma（Ogino Design System）**
+  - theme に `color/border/focus-inverse` → amber/500（VariableID:24:454、スコープ STROKE_COLOR、WEB 構文 `var(--color-border-focus-inverse)`）を追加。
+  - Button 8:2 に `State=Focus-visible-Inverse`（24:455）を追加。外側 2px のリング、太さ `border/width/focus`（7:2）、色 `color/border/focus-inverse`。
+  - TextLink 8:27 に `Type=External-Inverse-Focus-visible`（24:459）を追加。同じリング。
+  - Footer 12:137 をコンポーネントセット（24:477）にし、`State=Default`（12:137）と `State=Focus-visible`（24:466）にした。Focus-visible では、最初のリンク「01 事例」（複製側）をフレーム 24:476 で包み、同じリングを付けた。包んだことで大きさは変わっていない（フッター 1312×36 のまま）。リングが親の Footer Nav（24:468）の切り抜きで消えていたので、この Focus-visible の側だけ切り抜きを外した（Default 側は変えていない）。
+  - 確認用のフレーム「Focus on Slate (review)」（25:458、Slate の背景）に、3つの状態のインスタンス（25:459、25:465、25:470）を置いた。
+  - 説明欄を更新: Button 8:2、TextLink 8:27、Footer セット 24:477、Footer Focus-visible 24:466、Button 24:455、TextLink 24:459。
+- **トークン**: `color.border.focus-inverse` → `{color.primitive.amber.500}` を、リポジトリの `tokens/themes/portfolio.json` と `/workspace/design-system/themes/portfolio/tokens.draft.json` に追加。`npm run check` が通った（211個の値が JSON と一致）。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. バリアント名は `State=Focus-visible-Inverse`（Button）、`Type=External-Inverse-Focus-visible`（TextLink）にした。TextLink は既存の軸が `Type` だけなので、軸を増やさずに値を足した。
+2. Footer はバリアントが無かったので、コンポーネントセットにした。既存のインスタンス（CtaFooter の中の Footer など）は `State=Default` のまま。
+3. フッターでは、フォーカスの例として最初のリンク「01 事例」だけにリングを付けた。
+
+### 新しく気づいたこと（人の判断待ち）
+1. ~~**Button の Amber リングが、ボタンの塗り（Amber）と同化して見えない。**~~ → **解決済み（下の「フォーカスリングの隙間の確定」）**。 リングは外側に密着している（outline-offset: 0）ため、Amber のボタンの周りに Amber の線が付いても区別できない。確認用フレーム 25:458 の画像で確認した。TextLink External-Inverse とフッターのリンクは、塗りが無いので問題なく見える。案: リングとボタンの間に Slate の隙間を入れる（`outline-offset: 2px` など）。隙間を入れるかどうか、入れるなら何 px かを決めてほしい。
+
+## 2026-12-10 フォーカスリングの隙間の確定
+
+誰が決めたか: リーダー（AI）の判断。取り消し可。人の承認はまだ。
+
+### 決めたこと
+- **すべてのフォーカスリングで、リングと要素の間に 2px の隙間を入れる**（CSS の `outline-offset: 2px` と同じ）。Slate の背景の上の Amber のボタンでも、Amber のリングとの間に Slate の隙間ができるので、リングが見える。
+- リングの太さは 2px（`border/width/focus`）のまま。色は前回の決定どおり（通常の背景は Slate、Slate の背景は Amber）。
+
+### AI が行ったこと
+- **トークン**: core に `border.offset.focus` = 2px を追加（リポジトリの `tokens/core.json` と `/workspace/design-system/core/tokens.draft.json`）。既存の `border.width.*` と同じ `border/<種類>/<役割>` の形にした。
+- **Figma（Ogino Design System）**
+  - core に変数 `border/offset/focus` = 2（VariableID:26:8、WEB 構文 `var(--border-offset-focus)`）を追加。
+  - フォーカスの4か所で、要素自身の線（外側 2px）をやめ、要素より上下左右 4px 大きい長方形「Focus Ring」を絶対配置し、その内側 2px の線をリングにした。長方形の内側の線は、外側から 2px の幅なので、要素との間に 2px の隙間ができる。
+    - Button `State=Focus-visible` 8:19 → リング 26:9（色 `color/border/focus`）
+    - Button `State=Focus-visible-Inverse` 24:455 → リング 26:10（色 `color/border/focus-inverse`）
+    - TextLink `Type=External-Inverse-Focus-visible` 24:459 → リング 26:11
+    - Footer `State=Focus-visible` 24:466 のリンクの包み 24:476 → リング 26:12
+  - リングの太さは `border/width/focus`、色は各リングの変数に結んだ。隙間の 4px（2＋2）は数値で置いていて、`border/offset/focus` には結んでいない（Figma の位置と大きさは、この変数に結べないため）。
+  - 説明欄を更新: Button 8:2、TextLink 8:27、Footer セット 24:477、Footer Focus-visible 24:466、Button 24:455、TextLink 24:459。
+  - ついでに直したこと: コンポーネントの説明欄で、`<button>` などの HTML タグが `&amp;lt;button&amp;gt;` のように二重・三重にエスケープされていた。Components ページの説明欄（8:2、8:27、10:21、10:148、11:109、11:168、24:477、24:466）を、正しい表記に戻した。
+- 確認: Slate の背景の確認用フレーム 25:458 で、Amber のボタンの周りの Amber リングが、Slate の隙間をはさんではっきり見えることを確認した。TextLink と Footer のリンクも見える。
+
+### 人の判断待ち
+1. この隙間 2px（リーダー判断）でよいか。

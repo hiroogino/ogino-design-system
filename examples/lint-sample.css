@@ -1,0 +1,35 @@
+/* Stylelint のルールを通る書き方の見本。コンポーネントの CSS はこの書き方に合わせる。 */
+.button {
+  display: inline-flex;
+  gap: var(--space-12);
+  padding: var(--space-14) var(--space-22);
+  border-radius: var(--radius-none);
+  background-color: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+  font-family: var(--typography-label-button-font-family);
+  font-size: var(--typography-label-button-font-size);
+  font-weight: var(--typography-label-button-font-weight);
+  transition-duration: var(--motion-duration-hover);
+  transition-timing-function: var(--motion-easing-out);
+
+  /* ネスト記法 */
+  &:hover {
+    translate: 0 calc(var(--motion-distance-hover-max) * -1);
+  }
+
+  &:focus-visible {
+    outline-width: var(--border-width-default);
+    outline-color: var(--color-brand-primary);
+  }
+
+  /* レンジ構文のメディアクエリー */
+  @media (width >= 768px) {
+    padding-inline: var(--space-32);
+  }
+}
+
+.overlay {
+  /* 空白区切りの相対色（トークンの色に透明度を足す） */
+  background-color: rgb(from var(--color-brand-primary) r g b / 50%);
+  margin: 0;
+}

@@ -1,0 +1,405 @@
+{
+  "$description": "theme: portfolio（Amber＆Slate）。確定 2026-12-10（方針5・7を反映）。色（primitive / semantic）と書体。semantic 名はブランドに依存しない名前にし、別 theme（例: SOLALU GALLERY）で同じ名前に別の値を当てられるようにする。",
+  "color": {
+    "primitive": {
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "旧カンプの変数名 bg"
+      },
+      "gray": {
+        "50": {
+          "$value": "#F5F5F3",
+          "$type": "color",
+          "$description": "旧カンプの変数名 surface"
+        },
+        "100": {
+          "$value": "#F2F2F2",
+          "$type": "color",
+          "$description": "旧カンプの変数名 inverse-text"
+        },
+        "200": {
+          "$value": "#EAEAEA",
+          "$type": "color",
+          "$description": "旧カンプの変数名 hairline"
+        },
+        "300": {
+          "$value": "#D6D6D6",
+          "$type": "color",
+          "$description": "旧カンプの変数名 rule"
+        },
+        "400": {
+          "$value": "#B8B8B8",
+          "$type": "color",
+          "$description": "旧カンプの変数名 inverse-muted"
+        },
+        "500": {
+          "$value": "#6E6E6E",
+          "$type": "color",
+          "$description": "旧カンプの変数名 muted"
+        },
+        "800": {
+          "$value": "#3A3A3A",
+          "$type": "color",
+          "$description": "旧カンプの変数名 ink-2"
+        },
+        "900": {
+          "$value": "#111111",
+          "$type": "color",
+          "$description": "旧カンプの変数名 ink / on-accent-2"
+        }
+      },
+      "slate": {
+        "100": {
+          "$value": "#E8EBEE",
+          "$type": "color",
+          "$description": "Slate の薄い色。事例詳細 102:1346「Limited Banner (email OTP)」（102:1360）の背景。旧カンプの変数名 accent-weak"
+        },
+        "700": {
+          "$value": "#364456",
+          "$type": "color",
+          "$description": "Slate。旧カンプの変数名 accent / inverse-bg"
+        }
+      },
+      "amber": {
+        "500": {
+          "$value": "#EDA318",
+          "$type": "color",
+          "$description": "Amber。旧カンプの変数名 accent-2。塗りと線のみ。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+        }
+      }
+    },
+    "brand": {
+      "primary": {
+        "$value": "{color.primitive.slate.700}",
+        "$type": "color",
+        "$description": "ブランドの主色（この theme では Slate）。方針5。用途が決まっている場合は text / icon / bg の semantic を優先する"
+      }
+    },
+    "bg": {
+      "default": {
+        "$value": "{color.primitive.white}",
+        "$type": "color",
+        "$description": "各セクション背景（102:575 など）"
+      },
+      "surface": {
+        "$value": "{color.primitive.gray.50}",
+        "$type": "color",
+        "$description": "開いた事例の背景（106:815）"
+      },
+      "inverse": {
+        "$value": "{color.primitive.slate.700}",
+        "$type": "color",
+        "$description": "Contact＋Footer 背景（102:920）"
+      },
+      "accent": {
+        "$value": "{color.primitive.amber.500}",
+        "$type": "color",
+        "$description": "CTA ボタンの塗り（102:489）。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+      },
+      "accent-weak": {
+        "$value": "{color.primitive.slate.100}",
+        "$type": "color",
+        "$description": "事例詳細の Limited Banner 背景（102:1360）。方針7"
+      },
+      "action-hover": {
+        "$value": "{color.primitive.gray.900}",
+        "$type": "color",
+        "$description": "操作できる塗りボタンのホバー時の塗り（Ink）。Button の Hover（v2/CTA 49:465）。確定 2026-12-10（人が承認、AI の案）"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.primitive.gray.900}",
+        "$type": "color",
+        "$description": "見出し・本文（102:582）"
+      },
+      "secondary": {
+        "$value": "{color.primitive.gray.800}",
+        "$type": "color",
+        "$description": "説明文（102:583）"
+      },
+      "muted": {
+        "$value": "{color.primitive.gray.500}",
+        "$type": "color",
+        "$description": "ラベル・番号（102:494）"
+      },
+      "accent": {
+        "$value": "{color.primitive.slate.700}",
+        "$type": "color",
+        "$description": "章ラベル（102:581）、Hero「仕組み」。この theme では Slate"
+      },
+      "on-accent": {
+        "$value": "{color.primitive.gray.900}",
+        "$type": "color",
+        "$description": "アクセント塗りのボタンの文字（102:490）"
+      },
+      "inverse": {
+        "$value": "{color.primitive.gray.100}",
+        "$type": "color",
+        "$description": "暗い背景の文字（102:925）"
+      },
+      "inverse-muted": {
+        "$value": "{color.primitive.gray.400}",
+        "$type": "color",
+        "$description": "暗い背景の補助文字（102:923、102:939）"
+      }
+    },
+    "border": {
+      "strong": {
+        "$value": "{color.primitive.gray.900}",
+        "$type": "color",
+        "$description": "セクション上端・リスト罫線（102:575、102:619）"
+      },
+      "default": {
+        "$value": "{color.primitive.gray.300}",
+        "$type": "color",
+        "$description": "Hero 数字の上線（102:518）、Tier 枠（102:626）"
+      },
+      "subtle": {
+        "$value": "{color.primitive.gray.200}",
+        "$type": "color",
+        "$description": "Header 下線（102:463）、スキル行下線（102:684）"
+      },
+      "inverse": {
+        "$value": "{color.primitive.gray.400}",
+        "$type": "color",
+        "$description": "Footer 上線（102:938）"
+      },
+      "focus": {
+        "$value": "{color.primitive.slate.700}",
+        "$type": "color",
+        "$description": "focus-visible のリングの色（Slate）。外側リング（border.width.focus、2px）。確定 2026-12-10（人が承認、AI の案）。Slate の背景（color.bg.inverse）の上では背景と同じ色になり見えない（人の判断待ち）"
+      },
+      "focus-inverse": {
+        "$value": "{color.primitive.amber.500}",
+        "$type": "color",
+        "$description": "Slate の背景（color.bg.inverse）の上での focus-visible のリングの色（Amber）。外側リング（border.width.focus、2px）。Slate の上では約4.65:1。Slate の上の線なので Amber のルールに合う。確定 2026-12-10（人が承認、案A、AI の案、PM 経由）。ボタンの塗りも Amber なので、密着したリングはボタンと同化して見えない（リングとボタンの間の隙間 outline-offset が必要か人の判断待ち）"
+      }
+    },
+    "accent": {
+      "fill": {
+        "$value": "{color.primitive.amber.500}",
+        "$type": "color",
+        "$description": "下線マーカー（102:501、102:523）、ブランドマーク（102:467）。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+      },
+      "line": {
+        "$value": "{color.primitive.amber.500}",
+        "$type": "color",
+        "$description": "Nav ホバー下線（I102:473;49:473）。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+      },
+      "icon": {
+        "$value": "{color.primitive.amber.500}",
+        "$type": "color",
+        "$description": "アクティブ状態のアイコン線（102:638、102:898、102:922）、経歴 Now ドット（102:793）。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+      }
+    },
+    "icon": {
+      "default": {
+        "$value": "{color.primitive.slate.700}",
+        "$type": "color",
+        "$description": "通常アイコン（Lucide）、スキルバー塗り（102:688）、フロー図の線（106:823）"
+      }
+    },
+    "bar": {
+      "track": {
+        "$value": "{color.primitive.gray.200}",
+        "$type": "color",
+        "$description": "スキルバーの土台（トラック、102:687 など）。確定 2026-12-10（人が承認、AI の案）"
+      },
+      "practice": {
+        "$value": "{color.primitive.gray.800}",
+        "$type": "color",
+        "$description": "スキルバー Practice 区分のバーの塗り（102:723）。確定 2026-12-10（人が承認、AI の案）"
+      },
+      "learning": {
+        "$value": "{color.primitive.gray.300}",
+        "$type": "color",
+        "$description": "スキルバー Learning 区分のバーの塗り（102:737）。確定 2026-12-10（人が承認、AI の案）"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "jp": {
+        "$value": [
+          "IBM Plex Sans JP"
+        ],
+        "$type": "fontFamily",
+        "$description": "日本語の見出し・本文・ボタン"
+      },
+      "latin": {
+        "$value": [
+          "Geist"
+        ],
+        "$type": "fontFamily",
+        "$description": "英語ステートメント、大きな数字"
+      },
+      "mono": {
+        "$value": [
+          "Geist Mono"
+        ],
+        "$type": "fontFamily",
+        "$description": "ラベル、番号、メタ情報"
+      }
+    }
+  },
+  "typography": {
+    "$description": "ロール別の組み合わせ。サイズ・行間・字間は core ファイル（core/tokens.draft.json）の同名トークンを参照する想定。別ファイルの参照になるため、ここでは core のパス名で書いた（Style Dictionary で両ファイルを読み込めば解決できる見込み。未検証）。",
+    "display-hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "{font.size.84}",
+        "lineHeight": "{font.lineHeight.hero}",
+        "letterSpacing": "{font.letterSpacing.tight}"
+      },
+      "$description": "102:499"
+    },
+    "display-contact": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.latin}",
+        "fontWeight": "{font.weight.extralight}",
+        "fontSize": "{font.size.200}",
+        "lineHeight": "{font.lineHeight.display-tight}",
+        "letterSpacing": "{font.letterSpacing.tight-display}"
+      },
+      "$description": "102:925"
+    },
+    "display-numeral": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.latin}",
+        "fontWeight": "{font.weight.extralight}",
+        "fontSize": "{font.size.160}",
+        "lineHeight": "{font.lineHeight.none}",
+        "letterSpacing": "{font.letterSpacing.tight-display}"
+      },
+      "$description": "102:521、102:528"
+    },
+    "heading-chapter": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "{font.size.104}",
+        "lineHeight": "{font.lineHeight.chapter}",
+        "letterSpacing": "{font.letterSpacing.tight}"
+      },
+      "$description": "102:582"
+    },
+    "heading-subsection": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "{font.size.32}",
+        "lineHeight": "{font.lineHeight.skill}"
+      },
+      "$description": "102:544"
+    },
+    "heading-list": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.medium}",
+        "fontSize": "{font.size.22}",
+        "lineHeight": "{font.lineHeight.base}"
+      },
+      "$description": "102:548"
+    },
+    "heading-case": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.medium}",
+        "fontSize": "{font.size.24}",
+        "lineHeight": "{font.lineHeight.base}",
+        "letterSpacing": "{font.letterSpacing.case}"
+      },
+      "$description": "102:624"
+    },
+    "heading-faq": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.medium}",
+        "fontSize": "{font.size.20}",
+        "lineHeight": "{font.lineHeight.faq}"
+      },
+      "$description": "102:897"
+    },
+    "lead-chapter": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.15}",
+        "lineHeight": "{font.lineHeight.lead}"
+      },
+      "$description": "102:583"
+    },
+    "body-default": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.lineHeight.body-list}"
+      },
+      "$description": "102:549（行間は 1.65 / 1.8 / 1.85 の揺れあり）"
+    },
+    "body-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.lineHeight.body}"
+      },
+      "$description": "102:524（行間は 1.6 / 1.7 / 1.75 の揺れあり）"
+    },
+    "label-button": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.medium}",
+        "fontSize": "{font.size.15}"
+      },
+      "$description": "102:490 行間 auto"
+    },
+    "nav-link": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.14}"
+      },
+      "$description": "I102:473;49:472 行間 auto"
+    },
+    "label-mono": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.lineHeight.base}",
+        "letterSpacing": "{font.letterSpacing.mono-wide}"
+      },
+      "$description": "102:494 英大文字（uppercase）"
+    },
+    "label-mono-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontWeight": "{font.weight.medium}",
+        "fontSize": "{font.size.11}",
+        "lineHeight": "{font.lineHeight.base}",
+        "letterSpacing": "{font.letterSpacing.mono-wide}"
+      },
+      "$description": "事例詳細 102:1367「Tier 2 — Limited」。Geist Mono Medium（方針7）。英大文字（uppercase）"
+    }
+  }
+}
