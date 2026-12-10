@@ -11,16 +11,26 @@
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
     "lint:css": "stylelint \"**/*.css\"",
-    "typecheck": "tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler build/ts/tokens.ts",
+    "typecheck": "tsc -p tsconfig.json",
     "test": "node scripts/check-values.mjs && node scripts/check-lint-rules.mjs",
-    "check": "npm run build:tokens && npm run lint:css && npm run typecheck && npm test"
+    "check": "npm run build:tokens && npm run lint:css && npm run typecheck && npm test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.3",
     "style-dictionary": "^5.8.0",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-declaration-strict-value": "^1.13.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
   },
   "exports": {
     "./css/core.css": "./build/css/core.css",

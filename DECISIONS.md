@@ -292,3 +292,36 @@
 
 ### 人の判断待ち
 1. この隙間 2px（リーダー判断）でよいか。
+
+## 2026-12-10 Storybook の土台
+
+リポジトリ `hiroogino/ogino-design-system`（公開）に、Storybook の土台を足した。コンポーネントとそのストーリーは作っていない（ユーザーが書く）。
+
+### 人の判断（これまでに決定済み）
+- 土台（Storybook の設定、ビルドのスクリプト）は AI が書き、コンポーネントは人が書く（Q1 = A）。
+- 公開先は GitHub Pages。リポジトリは公開（ユーザー）。
+- AI 出力レビュー基準を Docs ページとして載せる（2026-12-10 の「AI出力レビュー基準の採用」）。
+- アンバーの使い方（文字に使わない。白の上は装飾だけ、Slate の上は意味のあるものにも使える）、フォーカスリング（通常の背景は Slate、Slate の背景は Amber。太さ 2px、隙間 2px）は、上の記録の決定どおり。
+
+### AI が行ったこと
+- Storybook 11.0.3（`@storybook/react-vite`、`@storybook/addon-docs`）、Vite 8.4.2、React 19.3.1 を追加した。TypeScript は 7.0.2 のまま。
+- `.storybook/`: `main.ts`、`preview.ts`（core → theme の順で CSS を読み込み、ツールバーのテーマ切り替えで `<html data-theme>` を書き換える）、`preview-head.html`（書体）、`docs.css`（Docs 用の見た目。Stylelint の対象で、トークンだけを使い、アンバーを文字に使っていない）。
+- Docs ページ（MDX、日本語）5つ: はじめに、Colors、Typography、Spacing・Radius・Motion、AI 出力レビュー基準。
+- トークンの表と見本は `build/ts/tokens.ts` から作る部品（`stories/_blocks/`）で、値を手で書き写していない。コントラスト比もトークンの色から計算する。
+- AI 出力レビュー基準のページは `docs/ai-review-criteria.md` を読み込んで表示するだけ（原本の PDF や、その本文は入れていない）。
+- GitHub Actions（`.github/workflows/storybook.yml`）: `main` への push で `npm ci` → `npm run check` → `npm run build-storybook` → `actions/upload-pages-artifact` → `actions/deploy-pages`。
+- npm スクリプト `storybook`、`build-storybook` を追加し、`typecheck` を `tsconfig.json` を使う形（`tsc -p tsconfig.json`）に変えて、tokens.ts に加えて Storybook の設定と Docs 部品の型も検査するようにした（TypeScript 7 は、ファイルを引数で渡すときに tsconfig.json があるとエラーになるため）。`storybook-static/` を `.gitignore` と Stylelint の対象外に入れた。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. **書体は Google Fonts から読み込む**（`.storybook/preview-head.html`）。トークンの書体の名前（`IBM Plex Sans JP`、`Geist`、`Geist Mono`）とそのまま一致するため。fontsource は、Geist の名前が `Geist Sans` で食い違い、日本語の書体は1ウェイトで250個ほどのファイルに分かれて重いので使わなかった。ウェイトはトークンの文字ロールが使うものだけ（IBM Plex Sans JP: 400・500・700、Geist: 200・400・500、Geist Mono: 400・500）。デメリットは、公開された Docs の閲覧時に Google のサーバーへ接続すること。気になるなら、自前でホストする方式に変える。
+2. **GitHub Pages の `base` は設定しない。** Storybook の出力は相対パスなので、`/ogino-design-system/` の下に置いても動く（サブパスに置いて表示を確認した）。
+3. **型の検査を `tsconfig.json` にまとめた。** Docs 部品の型の誤りも `npm run check` で見つかる。
+4. **コントラスト比の表を Colors に載せた。** アンバーの規則（白の上は 3:1 に届かない、Slate の上は届く）を数字で示すため。計算は WCAG 2.x の式。
+5. **ツールバーのテーマ切り替えは、テーマが `portfolio` だけでも入れた。** テーマを足したとき、`preview.ts` に CSS を1行足せば並ぶ。
+6. **ストーリーは1つも作っていない。** Docs ページだけ。コンポーネントのストーリーは、人がコンポーネントを書くときに足す（`stories/**/*.stories.tsx` が自動で拾われる）。
+7. **GitHub Actions の `actions/*` は、メジャーバージョン（`@v4`、`@v3`）で指定した。** 固定のコミット SHA にはしていない。
+
+### 人の判断待ち
+1. GitHub の Settings → Pages → Source を「GitHub Actions」にする（ユーザーが手で行う。README に手順を書いた）。
+2. 書体を Google Fonts から読み込む方式でよいか（上の1）。
+3. `npm audit` の指摘は変わらず moderate 4件（style-dictionary 経由の glob / minimatch）。Storybook の追加で増えていない。

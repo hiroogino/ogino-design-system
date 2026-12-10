@@ -1,0 +1,44 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { CoreTable, FontFamilyTable, TypographySpecimens } from "./_blocks/docs-blocks";
+
+<Meta title="トークン/Typography" />
+
+# Typography
+
+## 書体
+
+書体は theme のトークンです。この Storybook では Google Fonts から読み込んでいます。
+
+<FontFamilyTable />
+
+- 日本語: IBM Plex Sans JP（400、500、700）
+- 英数字: Geist（200、400、500）
+- 等幅: Geist Mono（400、500）
+
+実際のアプリでの書体の読み込み方（`next/font` か、静的サイトでの `<link>` か）と、フォールバックの書体は、実装するときに決めます。
+
+## 文字ロール
+
+文字ロール（`typography.*`）は、書体・ウェイト・サイズ・行間・字間をひとまとめにしたものです。CSS では `--typography-<ロール名>-font-size` のように、項目ごとの変数として使います。見本は、実際のトークンで表示しています。
+
+<TypographySpecimens />
+
+## 文字サイズ（core）
+
+<CoreTable group="font.size" />
+
+## ウェイト（core）
+
+<CoreTable group="font.weight" />
+
+## 行間（core）
+
+無単位の数値です。
+
+<CoreTable group="font.lineHeight" />
+
+## 字間（core）
+
+`em` 単位です。
+
+<CoreTable group="font.letterSpacing" />

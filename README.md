@@ -5,7 +5,8 @@
 - トークンは [W3C DTCG 形式](https://www.designtokens.org/)の JSON で書く（`tokens/`）。
 - [Style Dictionary](https://styledictionary.com/) で、CSS 変数と TypeScript の定数を生成する（`build/`）。
 - Figma 側の変数: [Ogino Design System](https://www.figma.com/design/w9lHfjVDuxudNalrysP1ol)（core と portfolio の変数を同じ名前で持つ）
-- UI コンポーネントと Storybook は、このあと別の段階で追加する。いまは土台（トークンの生成と検査）だけ。
+- Storybook（React ＋ Vite）で、トークンの一覧と使い方のルールを公開する。公開先: https://hiroogino.github.io/ogino-design-system/ （GitHub Pages を有効にしたあとに見られる。下の「Storybook」）
+- UI コンポーネントは、このあと別の段階で追加する（人が書く）。いまは土台（トークンの生成と検査、Storybook の設定）だけ。
 
 ## 構成
 
@@ -31,6 +32,9 @@ build/                       生成物（コミットしてある。手で編集
   css/theme-portfolio.css
   ts/tokens.ts
 docs/ai-review-criteria.md   AI 出力レビュー基準
+.storybook/                  Storybook の設定（main.ts、preview.ts、書体の読み込み、Docs 用の CSS）
+stories/                     Docs ページ（MDX）と、Docs 用の表示部品（_blocks/）
+.github/workflows/storybook.yml  検査と Storybook のビルド、GitHub Pages への公開
 DECISIONS.md                 判断の記録（AI が行ったことと、人の判断）
 examples/lint-sample.css     Stylelint を通る CSS の書き方の見本
 test/stylelint/bad.css       わざと違反している見本（ルールの検査用）
@@ -124,12 +128,34 @@ Node.js 22 以上（LTS）と npm が必要。Mac でも Windows でも同じコ
 npm install
 npm run build:tokens   # tokens/ の JSON から build/ を生成
 npm run lint:css       # Stylelint で CSS を検査
-npm run typecheck      # build/ts/tokens.ts の型を検査
+npm run typecheck      # tokens.ts、Storybook の設定、Docs 部品の型を検査（tsconfig.json）
 npm test               # 生成値の一致と、Stylelint のルールの検査
 npm run check          # 上のすべてを順に実行
+npm run storybook      # Storybook を起動（http://localhost:6006）
+npm run build-storybook  # storybook-static/ に公開用のファイルを作る
 ```
 
 トークンを変えるときは、`tokens/` の JSON を直して `npm run build:tokens` を実行し、`build/` も一緒にコミットする。`build/` を手で編集しない。
+
+### Storybook
+
+公開 URL: https://hiroogino.github.io/ogino-design-system/ （GitHub Pages を有効にしたあとに見られる）
+
+手元で見るには `npm install` のあと `npm run storybook`。
+
+- Docs ページ（`stories/*.mdx`、日本語）: はじめに、Colors（アンバーの使い方、フォーカスリング、コントラスト比）、Typography、Spacing・Radius・Motion、AI 出力レビュー基準。
+- トークンの表は `build/ts/tokens.ts` から作っている（`stories/_blocks/`）。値を手で書き写していないので、`npm run build:tokens` のあとはそのまま追従する。AI 出力レビュー基準のページは `docs/ai-review-criteria.md` をそのまま表示する。
+- CSS は core、theme の順に `.storybook/preview.ts` で読み込む。ツールバーの「テーマ」で `<html data-theme>` を切り替える（いまはテーマが `portfolio` だけ）。
+- 書体は Google Fonts から読み込む（`.storybook/preview-head.html`）。
+- Docs 用の CSS（`.storybook/docs.css`）も Stylelint の対象。アンバーは文字に使わない。
+
+#### GitHub Pages への公開
+
+`main` への push で、GitHub Actions（`.github/workflows/storybook.yml`）が `npm run check` と Storybook のビルドを行い、GitHub Pages に公開する。初回だけ手動の設定が要る。
+
+1. リポジトリの Settings → Pages を開く。
+2. Build and deployment の Source を **GitHub Actions** にする。
+3. Actions タブで「Storybook」のワークフローを実行する（`main` に push するか、「Run workflow」）。
 
 ### Stylelint のルール
 

@@ -1,0 +1,48 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { CoreTable } from "./_blocks/docs-blocks";
+
+<Meta title="トークン/Spacing・Radius・Motion" />
+
+# Spacing・Radius・Motion
+
+どれも core（全アプリ共通）のトークンです。値は `build/ts/tokens.ts` から作っています。
+
+## 余白
+
+`px` で持っています（`rem` には変換しません）。`margin`、`padding`、`gap`、`inset` などには、この表の値だけを使います。
+
+<CoreTable group="space" preview="space" />
+
+## 角丸
+
+カンプは角丸なしなので、`none` だけです。
+
+<CoreTable group="radius" preview="radius" />
+
+## 影
+
+<CoreTable group="shadow" />
+
+## 線
+
+`border.width.focus` と `border.offset.focus` は、フォーカスリングの太さと隙間です（[Colors](?path=/docs/トークン-colors--docs) を参照）。
+
+<CoreTable group="border.width" />
+
+<CoreTable group="border.offset" />
+
+## モーション
+
+時間は秒です。見本の灰色の帯にマウスを乗せると、その時間と `motion.easing.out` で点が動きます（OS の「視差効果を減らす」を選んでいると動きません）。
+
+<CoreTable group="motion.duration" preview="duration" />
+
+<CoreTable group="motion.easing" />
+
+<CoreTable group="motion.distance" />
+
+<CoreTable group="motion.opacity" />
+
+## サイズ
+
+<CoreTable group="size" />

@@ -1,0 +1,269 @@
+/* Docs ページの見た目。Stylelint の規則はこのファイルにも適用される（生の値は書かず、トークンを使う）。
+   アンバー（--color-accent-*、--color-bg-accent）は文字の色に使わない。 */
+
+/* Docs ページの文字も、トークンの書体（日本語は IBM Plex Sans JP）にする */
+.sbdocs,
+.sbdocs :is(h1, h2, h3, p, li, td, th, a, blockquote) {
+  font-family: var(--font-family-jp);
+}
+
+/* ---- 表 ---- */
+.ds-table-wrap {
+  overflow-x: auto;
+  margin-block: var(--space-16);
+}
+
+.ds-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-13);
+  line-height: var(--font-line-height-body);
+
+  & th,
+  & td {
+    padding: var(--space-8) var(--space-12);
+    border-bottom: var(--border-width-default) solid var(--color-border-default);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  & th {
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+}
+
+.ds-code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ---- 色 ---- */
+.ds-group {
+  margin-block: var(--space-24);
+}
+
+.sbdocs .ds-group-title {
+  margin-block-end: var(--space-12);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--space-16);
+}
+
+.ds-swatch {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ds-swatch-chip {
+  block-size: var(--space-64);
+  background-color: var(--swatch);
+  border-width: var(--border-width-default);
+  border-style: solid;
+  border-color: var(--color-border-default);
+}
+
+.ds-swatch-name {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.ds-swatch-meta {
+  line-height: var(--font-line-height-base);
+}
+
+/* ---- アンバーの使い方 ---- */
+.ds-amber-demo,
+.ds-focus-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-16);
+  margin-block: var(--space-16);
+}
+
+.ds-amber-panel {
+  padding: var(--space-24);
+  border-width: var(--border-width-default);
+  border-style: solid;
+  border-color: var(--color-border-default);
+}
+
+/* Storybook の docs の段落の色に負けないよう、パネルの中では色を引き継ぐ */
+.ds-amber-panel .ds-amber-text {
+  margin: 0;
+  color: inherit;
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-body);
+}
+
+.ds-amber-panel-light {
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+}
+
+.ds-amber-panel-inverse {
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.ds-amber-title {
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-amber-line {
+  margin-block: var(--space-12);
+  block-size: var(--space-4);
+  background-color: var(--color-accent-line);
+}
+
+.ds-amber-caption {
+  margin-block: var(--space-8) 0;
+  font-size: var(--font-size-12);
+  line-height: var(--font-line-height-body);
+}
+
+.ds-amber-panel-light .ds-amber-caption {
+  color: var(--color-text-muted);
+}
+
+.ds-amber-panel-inverse .ds-amber-caption {
+  color: var(--color-text-inverse-muted);
+}
+
+/* ---- フォーカスリング ---- */
+.ds-focus-panel {
+  padding: var(--space-32) var(--space-24);
+}
+
+.ds-focus-panel-light {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.ds-focus-panel-inverse {
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.ds-focus-target {
+  font-family: var(--font-family-jp);
+  display: inline-block;
+  padding: var(--space-12) var(--space-24);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  outline-width: var(--border-width-focus);
+  outline-style: solid;
+  outline-offset: var(--border-offset-focus);
+}
+
+.ds-focus-target-light {
+  background-color: var(--color-bg-default);
+  outline-color: var(--color-border-focus);
+}
+
+/* Amber のボタンの上でもリングが見えるよう、リングと要素の間に隙間を空けている */
+.ds-focus-target-inverse {
+  background-color: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+  outline-color: var(--color-border-focus-inverse);
+}
+
+.ds-focus-caption {
+  margin-block-start: var(--space-24);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+}
+
+/* ---- 文字 ---- */
+.ds-type-list {
+  margin-block: var(--space-16);
+}
+
+.ds-type-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: var(--space-24);
+  align-items: center;
+  padding-block: var(--space-16);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+
+  @media (width <= 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ds-type-name {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.ds-type-spec {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-12);
+  line-height: var(--font-line-height-body);
+  color: var(--color-text-muted);
+}
+
+.ds-type-sample {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* ---- 余白・角丸・モーションの見本 ---- */
+.ds-space-bar {
+  inline-size: var(--size);
+  block-size: var(--space-12);
+  background-color: var(--color-brand-primary);
+}
+
+.ds-radius-box {
+  inline-size: var(--space-48);
+  block-size: var(--space-24);
+  border-radius: var(--radius);
+  border-width: var(--border-width-default);
+  border-style: solid;
+  border-color: var(--color-brand-primary);
+}
+
+.ds-motion-dot {
+  inline-size: var(--space-12);
+  block-size: var(--space-12);
+  background-color: var(--color-brand-primary);
+  transition-property: translate;
+  transition-duration: var(--duration);
+  transition-timing-function: var(--easing);
+}
+
+.ds-motion-track {
+  inline-size: var(--space-96);
+  padding-block: var(--space-4);
+  background-color: var(--color-bg-surface);
+
+  &:hover .ds-motion-dot {
+    translate: calc(var(--space-96) - var(--space-12)) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-motion-dot {
+    transition: none;
+  }
+}

@@ -58,7 +58,7 @@ export default {
   plugins: ["stylelint-declaration-strict-value"],
   // build/ は自動生成（生の値を含むのが正しい）。test/stylelint/ は「違反する」見本で、
   // npm run test:lint-rules が個別に検査する。
-  ignoreFiles: ["build/**", "node_modules/**", "test/stylelint/**"],
+  ignoreFiles: ["build/**", "node_modules/**", "storybook-static/**", "test/stylelint/**"],
   rules: {
     // --- 色 ---
     // カンマ区切りの rgba(0, 0, 0, 0.5) を禁止し、rgb(0 0 0 / 50%) に統一する

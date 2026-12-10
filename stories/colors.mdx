@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { AmberRule, ColorSwatches, ContrastTable, FocusRingDemo } from "./_blocks/docs-blocks";
+
+<Meta title="トークン/Colors" />
+
+# Colors
+
+色は theme（アプリごと）のトークンです。ここは `portfolio` テーマ（Amber ＆ Slate）を表示しています。スウォッチ、名前、値、CSS 変数は `build/ts/tokens.ts` から作っています。
+
+## Semantic（UI ではこちらを使う）
+
+コンポーネントには、primitive ではなく semantic の色を使います。
+
+<ColorSwatches group="semantic" />
+
+## Primitive（semantic の元になる素の色）
+
+<ColorSwatches group="primitive" />
+
+## アンバーの使い方
+
+アンバー `#EDA318` は **塗りと線だけ** に使い、**文字には使いません**。
+
+- 白い背景の上: 装飾だけ。アンバーは白の上で 2.13:1 で、意味のある図形に必要な 3:1 に届きません。
+- Slate `#364456` の背景の上: 意味のあるアイコンや線に使えます（4.65:1）。
+- 文字: どの背景の上でも使いません。Amber の塗りの上の文字は `color.text.on-accent`（黒に近い色）にします。
+
+<AmberRule />
+
+## フォーカスリング
+
+- 太さ `border.width.focus`（2px）、要素との隙間 `border.offset.focus`（2px）。CSS では `outline-width` と `outline-offset` に当てます。
+- 通常の背景の上は Slate（`color.border.focus`）、Slate の背景の上は Amber（`color.border.focus-inverse`）。
+- 隙間を空けるのは、Amber の要素に Amber のリングを付けても、隙間があれば区別できるためです。
+
+<FocusRingDemo />
+
+## コントラスト比
+
+トークンの色から計算しています（WCAG 2.x）。本文は 4.5:1、アイコンやフォーカスリングなどの図形は 3:1 が必要です。
+
+<ContrastTable />

@@ -1,0 +1,61 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="はじめに/Introduction" />
+
+# Ogino Design System
+
+個人のデザインシステムです。ポートフォリオ（デザインカンプ v3.1）の Amber ＆ Slate をもとに、これから作る個人アプリの見た目を揃えるための **デザイントークン** を管理しています。
+
+- トークンは [W3C DTCG 形式](https://www.designtokens.org/) の JSON で書き、[Style Dictionary](https://styledictionary.com/) で CSS 変数と TypeScript の定数を生成します。
+- この Storybook は、トークンの一覧と使い方のルールを見るための場所です。コンポーネントは、作った順に追加していきます（いまは土台だけです）。
+- ソース: [hiroogino/ogino-design-system](https://github.com/hiroogino/ogino-design-system)（MIT）
+
+## 構成は2層
+
+| 層 | 中身 | 生成物 |
+|---|---|---|
+| **core** | 全アプリ共通。余白、文字サイズ、行間、字間、ウェイト、角丸、影、線の太さ、モーション、サイズ | `build/css/core.css` |
+| **theme** | アプリごと。色（primitive と semantic）、書体、文字ロール | `build/css/theme-<名前>.css` |
+
+theme の色は `color.bg.default`、`color.text.primary`、`color.accent.fill` のように、ブランドに依存しない名前（semantic）にしています。別のアプリ用のテーマは、同じ名前に別の値を当てます。いま用意しているテーマは `portfolio`（Amber ＆ Slate）です。
+
+## 使い方
+
+### Next.js のアプリ
+
+GitHub から依存として入れて、ルートのレイアウトで CSS を読み込みます。**core を先に、theme を後に** 読み込みます。
+
+```tsx
+import "@hiroogino/ogino-design-system/css/core.css";
+import "@hiroogino/ogino-design-system/css/theme-portfolio.css";
+```
+
+TypeScript の定数（`var(--…)` の参照）も使えます。
+
+```ts
+import { coreVars, themeVars } from "@hiroogino/ogino-design-system/tokens";
+
+coreVars.space[16]; // "var(--space-16)"
+themeVars.portfolio.color.accent.fill; // "var(--color-accent-fill)"
+```
+
+### 静的 HTML のサイト
+
+CSS 変数のファイルだけを使います。TypeScript は要りません。`build/css/core.css` と `build/css/theme-portfolio.css` をサイトのフォルダーにコピーして、`<link>` で読み込みます。
+
+```html
+<link rel="stylesheet" href="/css/core.css">
+<link rel="stylesheet" href="/css/theme-portfolio.css">
+```
+
+読み込んだあとは、CSS で `var(--space-16)`、`var(--color-bg-accent)` のように使います。
+
+## このサイトの見方
+
+- **トークン** — [Colors](?path=/docs/トークン-colors--docs)、[Typography](?path=/docs/トークン-typography--docs)、[Spacing・Radius・Motion](?path=/docs/トークン-spacing・radius・motion--docs)。表は `build/ts/tokens.ts`（自動生成）から作っているので、トークンを変えて再生成すれば表も変わります。
+- **ガイド** — AI 出力レビュー基準。AI が書いたコードを、人がマージ前に確認するときの基準です。
+- ツールバーの「テーマ」で `<html data-theme>` を切り替えられます（テーマが増えたら並びます）。
+
+## AI と人の分担
+
+土台（トークンの生成、検査、この Storybook の設定）は AI が書き、UI コンポーネントは人が書く方針です。AI が行ったことと人が決めたことは、リポジトリの `DECISIONS.md` に記録しています。
