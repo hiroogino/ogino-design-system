@@ -90,7 +90,10 @@
   --font-letter-spacing-tight-numeral-mobile: -0.04em; /** モバイル: Hero の大きな数字 80px（-3.2px、102:991） */
   --font-letter-spacing-tight-contact-mobile: -0.05em; /** モバイル: Contact「Let's talk.」104px（-5.2px、102:1325） */
   --font-letter-spacing-lead-en-mobile: -0.005em; /** モバイル: 英語リード 18px（-0.09px、102:974） */
+  --radius-2: 2px; /** 角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
+  --radius-4: 4px; /** 角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
   --radius-none: 0px; /** 角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角 */
+  --radius-full: 9999px; /** 角丸の段階（完全な円・カプセル）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
   --shadow-none: none; /** 影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録 */
   --border-width-default: 1px; /** セクション区切り・リスト罫線・タグ枠 */
   --border-width-icon-stroke: 1.5px; /** Lucide アイコンの stroke-width */

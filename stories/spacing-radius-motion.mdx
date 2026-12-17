@@ -15,7 +15,16 @@ import { CoreTable } from "./_blocks/docs-blocks";
 
 ## 角丸
 
-カンプは角丸なしなので、`none` だけです。
+角丸の段階です。`none`（角丸なし）に加えて、2026-12-17 に `2`、`4`、`full`（完全な円・カプセル）を足しました。
+
+core は段階だけを持ち、どの部品にどの段階を使うかはテーマごとに決めます。portfolio テーマでの使い分けは次のとおりです。
+
+| 用途 | theme のトークン | CSS 変数 | 参照する core の段階 |
+|---|---|---|---|
+| タグ | `radius.tag` | `--radius-tag` | `radius.2` |
+| ボタンなどの操作部品 | `radius.control` | `--radius-control` | `radius.4` |
+| 円形のプロフィール写真 | `radius.avatar` | `--radius-avatar` | `radius.full` |
+| 角丸を付けない部品 | （core を直接使う） | `--radius-none` | `radius.none` |
 
 <CoreTable group="radius" preview="radius" />
 

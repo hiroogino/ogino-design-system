@@ -4,9 +4,10 @@
  */
 
 :where(:root), [data-theme="portfolio"] {
-  --font-family-jp: 'IBM Plex Sans JP'; /** 日本語の見出し・本文・ボタン */
+  --font-family-jp: 'IBM Plex Sans JP'; /** 日本語の本文・ボタン（見出しは 2026-12-17 から font.family.serif） */
   --font-family-latin: Geist; /** 英語ステートメント、大きな数字 */
   --font-family-mono: 'Geist Mono'; /** ラベル、番号、メタ情報 */
+  --font-family-serif: 'Noto Serif JP', serif; /** portfolio の見出し（2026-12-17 追加。C+A 明朝） */
   --color-primitive-white: #FFFFFF; /** 旧カンプの変数名 bg */
   --color-primitive-gray-50: #F5F5F3; /** 旧カンプの変数名 surface */
   --color-primitive-gray-100: #F2F2F2; /** 旧カンプの変数名 inverse-text */
@@ -19,6 +20,9 @@
   --color-primitive-slate-100: #E8EBEE; /** Slate の薄い色。事例詳細 102:1346「Limited Banner (email OTP)」（102:1360）の背景。旧カンプの変数名 accent-weak */
   --color-primitive-slate-700: #364456; /** Slate。旧カンプの変数名 accent / inverse-bg */
   --color-primitive-amber-500: #EDA318; /** Amber。旧カンプの変数名 accent-2。塗りと線のみ。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う */
+  --radius-tag: var(--radius-2); /** タグ */
+  --radius-control: var(--radius-4); /** ボタンなどの操作部品 */
+  --radius-avatar: var(--radius-full); /** 円形のプロフィール写真 */
   --color-brand-primary: var(--color-primitive-slate-700); /** ブランドの主色（この theme では Slate）。方針5。用途が決まっている場合は text / icon / bg の semantic を優先する */
   --color-bg-default: var(--color-primitive-white); /** 各セクション背景（102:575 など） */
   --color-bg-surface: var(--color-primitive-gray-50); /** 開いた事例の背景（106:815） */
@@ -46,7 +50,7 @@
   --color-bar-track: var(--color-primitive-gray-200); /** スキルバーの土台（トラック、102:687 など）。確定 2026-12-10（人が承認、AI の案） */
   --color-bar-practice: var(--color-primitive-gray-800); /** スキルバー Practice 区分のバーの塗り（102:723）。確定 2026-12-10（人が承認、AI の案） */
   --color-bar-learning: var(--color-primitive-gray-300); /** スキルバー Learning 区分のバーの塗り（102:737）。確定 2026-12-10（人が承認、AI の案） */
-  --typography-display-hero-font-family: var(--font-family-jp); /** 102:499 */
+  --typography-display-hero-font-family: var(--font-family-serif); /** 102:499 */
   --typography-display-hero-font-weight: var(--font-weight-bold); /** 102:499 */
   --typography-display-hero-font-size: var(--font-size-84); /** 102:499 */
   --typography-display-hero-line-height: var(--font-line-height-hero); /** 102:499 */
@@ -61,25 +65,25 @@
   --typography-display-numeral-font-size: var(--font-size-160); /** 102:521、102:528 */
   --typography-display-numeral-line-height: var(--font-line-height-none); /** 102:521、102:528 */
   --typography-display-numeral-letter-spacing: var(--font-letter-spacing-tight-display); /** 102:521、102:528 */
-  --typography-heading-chapter-font-family: var(--font-family-jp); /** 102:582 */
+  --typography-heading-chapter-font-family: var(--font-family-serif); /** 102:582 */
   --typography-heading-chapter-font-weight: var(--font-weight-bold); /** 102:582 */
   --typography-heading-chapter-font-size: var(--font-size-104); /** 102:582 */
   --typography-heading-chapter-line-height: var(--font-line-height-chapter); /** 102:582 */
   --typography-heading-chapter-letter-spacing: var(--font-letter-spacing-tight); /** 102:582 */
-  --typography-heading-subsection-font-family: var(--font-family-jp); /** 102:544 */
+  --typography-heading-subsection-font-family: var(--font-family-serif); /** 102:544 */
   --typography-heading-subsection-font-weight: var(--font-weight-bold); /** 102:544 */
   --typography-heading-subsection-font-size: var(--font-size-32); /** 102:544 */
   --typography-heading-subsection-line-height: var(--font-line-height-skill); /** 102:544 */
-  --typography-heading-list-font-family: var(--font-family-jp); /** 102:548 */
+  --typography-heading-list-font-family: var(--font-family-serif); /** 102:548 */
   --typography-heading-list-font-weight: var(--font-weight-medium); /** 102:548 */
   --typography-heading-list-font-size: var(--font-size-22); /** 102:548 */
   --typography-heading-list-line-height: var(--font-line-height-base); /** 102:548 */
-  --typography-heading-case-font-family: var(--font-family-jp); /** 102:624 */
+  --typography-heading-case-font-family: var(--font-family-serif); /** 102:624 */
   --typography-heading-case-font-weight: var(--font-weight-medium); /** 102:624 */
   --typography-heading-case-font-size: var(--font-size-24); /** 102:624 */
   --typography-heading-case-line-height: var(--font-line-height-base); /** 102:624 */
   --typography-heading-case-letter-spacing: var(--font-letter-spacing-case); /** 102:624 */
-  --typography-heading-faq-font-family: var(--font-family-jp); /** 102:897 */
+  --typography-heading-faq-font-family: var(--font-family-serif); /** 102:897 */
   --typography-heading-faq-font-weight: var(--font-weight-medium); /** 102:897 */
   --typography-heading-faq-font-size: var(--font-size-20); /** 102:897 */
   --typography-heading-faq-line-height: var(--font-line-height-faq); /** 102:897 */

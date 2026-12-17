@@ -226,7 +226,7 @@
           "IBM Plex Sans JP"
         ],
         "$type": "fontFamily",
-        "$description": "日本語の見出し・本文・ボタン"
+        "$description": "日本語の本文・ボタン（見出しは 2026-12-17 から font.family.serif）"
       },
       "latin": {
         "$value": [
@@ -241,6 +241,14 @@
         ],
         "$type": "fontFamily",
         "$description": "ラベル、番号、メタ情報"
+      },
+      "serif": {
+        "$value": [
+          "Noto Serif JP",
+          "serif"
+        ],
+        "$type": "fontFamily",
+        "$description": "portfolio の見出し（2026-12-17 追加。C+A 明朝）"
       }
     }
   },
@@ -249,7 +257,7 @@
     "display-hero": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.bold}",
         "fontSize": "{font.size.84}",
         "lineHeight": "{font.lineHeight.hero}",
@@ -282,7 +290,7 @@
     "heading-chapter": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.bold}",
         "fontSize": "{font.size.104}",
         "lineHeight": "{font.lineHeight.chapter}",
@@ -293,7 +301,7 @@
     "heading-subsection": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.bold}",
         "fontSize": "{font.size.32}",
         "lineHeight": "{font.lineHeight.skill}"
@@ -303,7 +311,7 @@
     "heading-list": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.medium}",
         "fontSize": "{font.size.22}",
         "lineHeight": "{font.lineHeight.base}"
@@ -313,7 +321,7 @@
     "heading-case": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.medium}",
         "fontSize": "{font.size.24}",
         "lineHeight": "{font.lineHeight.base}",
@@ -324,7 +332,7 @@
     "heading-faq": {
       "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.jp}",
+        "fontFamily": "{font.family.serif}",
         "fontWeight": "{font.weight.medium}",
         "fontSize": "{font.size.20}",
         "lineHeight": "{font.lineHeight.faq}"
@@ -400,6 +408,24 @@
         "letterSpacing": "{font.letterSpacing.mono-wide}"
       },
       "$description": "事例詳細 102:1367「Tier 2 — Limited」。Geist Mono Medium（方針7）。英大文字（uppercase）"
+    }
+  },
+  "radius": {
+    "$description": "portfolio テーマでの角丸の使い分け。core の radius の段階を参照する。別テーマ（例: SOLALU）は同じ名前に別の段階を当てられる。",
+    "tag": {
+      "$value": "{radius.2}",
+      "$type": "dimension",
+      "$description": "タグ"
+    },
+    "control": {
+      "$value": "{radius.4}",
+      "$type": "dimension",
+      "$description": "ボタンなどの操作部品"
+    },
+    "avatar": {
+      "$value": "{radius.full}",
+      "$type": "dimension",
+      "$description": "円形のプロフィール写真"
     }
   }
 }

@@ -23,7 +23,7 @@
 | `stylelint.config.mjs` / `examples/lint-sample.css` | 機械検査のルールと、通る CSS の書き方の見本 |
 | Storybook | https://hiroogino.github.io/ogino-design-system/ （トークン一覧、Colors、Typography、AI 出力レビュー基準） |
 | Figma | [Ogino Design System](https://www.figma.com/design/w9lHfjVDuxudNalrysP1ol)（変数、Components ページ） |
-| デザインの基準 | ポートフォリオのカンプ v3.1（Amber ＆ Slate）。確定済みで、値は変えない |
+| デザインの基準 | ポートフォリオのカンプ v3.1（Amber ＆ Slate）。2026-12-17 に、オーナーが承認した方向「C+A 明朝・SP-3」に合わせて角丸の段階と見出しの書体を更新した（カンプの改訂は別途） |
 
 ## 2. 役割分担と変更ルール
 
@@ -88,12 +88,15 @@
 
 ### 角丸・影
 
-- **角丸なし**（`radius.none`）、**影なし**（`shadow.none`）。
-- 角丸や影を新しく足さない。1辺だけの境界線と角丸を組み合わせたカード装飾もしない。
+- 角丸は core の段階（`radius.none`、`radius.2`、`radius.4`、`radius.full`）だけを使う。**影なし**（`shadow.none`）。
+- portfolio テーマでは、用途ごとの角丸を theme の `radius.*` で決める。タグは `radius.tag`、ボタンなどの操作部品は `radius.control`、円形のプロフィール写真は `radius.avatar`。それ以外で角丸を付けない部品は core の `radius.none` を使う。
+- 段階にない角丸や、影を新しく足さない。1辺だけの境界線と角丸を組み合わせたカード装飾もしない。
+- 2026-12-17、オーナーが承認した方向「C+A 明朝・SP-3」に合わせて、角丸の段階を足した（`DECISIONS.md` を参照）。
 
 ### 書体・文字
 
-- 書体は3種類。日本語の見出し・本文・ボタンは `font.family.jp`、英語ステートメントや大きな数字は `font.family.latin`、ラベル・番号・メタ情報は `font.family.mono`。
+- 書体は4種類。日本語の本文・ボタンは `font.family.jp`、英語ステートメントや大きな数字は `font.family.latin`、ラベル・番号・メタ情報は `font.family.mono`、portfolio の見出しは `font.family.serif`（Noto Serif JP。2026-12-17 追加）。
+- 見出しの文字ロール（`display-hero`、`heading-*`）は `font.family.serif` を使う。欧文の大きな表示（`display-contact`、`display-numeral`）は `font.family.latin` のまま。
 - 文字は、できるだけ**文字ロール（`typography.*`）**を使い、書体・ウェイト・サイズ・行間・字間をばらばらに組み合わせない。
 - 日本語に欧文の文字組みを当てない。和文の字間は指定なしか詰めで、字間を広げるのは等幅のラベルだけ。語の途中で改行しない。
 - 文字の色に Amber を使わない。
@@ -122,7 +125,7 @@
 | ウェイト | `--font-weight-*` | `extralight` / `light` / `regular` / `medium` / `bold` |
 | 行間 | `--font-line-height-*` | 用途名で並ぶ（`base`、`body`、`lead`、`chapter` など）。`*-mobile` はモバイル用。`auto` はボタンや Nav など |
 | 字間 | `--font-letter-spacing-*` | 詰める（`tight*`）、指定なし（`normal`）、等幅ラベル用（`mono-*`）など。`*-mobile` はモバイル用 |
-| 角丸 | `--radius-none` | 角丸なし |
+| 角丸 | `--radius-none` / `--radius-2` / `--radius-4` / `--radius-full` | 角丸の段階。`none` は角丸なし、`full` は完全な円・カプセル。どの部品に使うかはテーマ側で決める |
 | 影 | `--shadow-none` | 影なし |
 | 線の太さ | `--border-width-default` / `-icon-stroke` / `-focus` | 区切り線・罫線・タグ枠、アイコンの線、フォーカスリングの太さ |
 | フォーカスの隙間 | `--border-offset-focus` | フォーカスリングと要素の間の隙間 |
@@ -144,7 +147,8 @@
 | アクセント | `--color-accent-fill` / `-line` / `-icon` | Amber。下線マーカーやブランドマーク、線、アクティブ状態のアイコンやドット（4章のルールに従う） |
 | アイコン | `--color-icon-default` | 通常のアイコン |
 | バー | `--color-bar-track` / `-practice` / `-learning` | スキルバーの土台、Practice 区分、Learning 区分 |
-| 書体 | `--font-family-jp` / `-latin` / `-mono` | 日本語、欧文、等幅 |
+| 書体 | `--font-family-jp` / `-latin` / `-mono` / `-serif` | 日本語（本文・ボタン）、欧文、等幅、見出しの明朝（`serif`） |
+| 角丸（用途別） | `--radius-tag` / `--radius-control` / `--radius-avatar` | portfolio テーマでの使い分け。core の段階（`--radius-2` / `--radius-4` / `--radius-full`）を参照する |
 | 文字ロール | `--typography-<ロール>-*` | 下の表 |
 
 ### 文字ロール（`typography.*`）
@@ -203,7 +207,7 @@
 
 - [ ] Amber の使い方（4章）と承認済みの例外3か所を守っている
 - [ ] フォーカスリングの色・太さ・隙間（4章）を守っている
-- [ ] 角丸・影を足していない
+- [ ] 角丸は core の段階と、テーマの用途別トークン（`radius.tag` / `radius.control` / `radius.avatar`）だけを使い、影を足していない
 - [ ] `docs/ai-review-criteria.md` のチェックリスト（デザイン、ライティング、CSS、HTML、JavaScript）をすべて確認した
 
 ### コマンド

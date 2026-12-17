@@ -105,7 +105,10 @@ export const coreValues = {
     },
   },
   radius: {
+    "2": "2px",
+    "4": "4px",
     none: "0px",
+    full: "9999px",
   },
   shadow: {
     none: "none",
@@ -253,7 +256,10 @@ export const coreVars = {
     },
   },
   radius: {
+    "2": "var(--radius-2)",
+    "4": "var(--radius-4)",
     none: "var(--radius-none)",
+    full: "var(--radius-full)",
   },
   shadow: {
     none: "var(--shadow-none)",
@@ -309,7 +315,13 @@ export const themeValues = {
         jp: "'IBM Plex Sans JP'",
         latin: "Geist",
         mono: "'Geist Mono'",
+        serif: "'Noto Serif JP', serif",
       },
+    },
+    radius: {
+      tag: "2px",
+      control: "4px",
+      avatar: "9999px",
     },
     color: {
       primitive: {
@@ -376,7 +388,7 @@ export const themeValues = {
     },
     typography: {
       "display-hero": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 700,
         fontSize: "84px",
         lineHeight: 1.22,
@@ -397,33 +409,33 @@ export const themeValues = {
         letterSpacing: "-0.06em",
       },
       "heading-chapter": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 700,
         fontSize: "104px",
         lineHeight: 1.1,
         letterSpacing: "-0.01em",
       },
       "heading-subsection": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 700,
         fontSize: "32px",
         lineHeight: 1.3,
       },
       "heading-list": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 500,
         fontSize: "22px",
         lineHeight: 1.4,
       },
       "heading-case": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 500,
         fontSize: "24px",
         lineHeight: 1.4,
         letterSpacing: "0.01em",
       },
       "heading-faq": {
-        fontFamily: "'IBM Plex Sans JP'",
+        fontFamily: "'Noto Serif JP', serif",
         fontWeight: 500,
         fontSize: "20px",
         lineHeight: 1.5,
@@ -481,7 +493,13 @@ export const themeVars = {
         jp: "var(--font-family-jp)",
         latin: "var(--font-family-latin)",
         mono: "var(--font-family-mono)",
+        serif: "var(--font-family-serif)",
       },
+    },
+    radius: {
+      tag: "var(--radius-tag)",
+      control: "var(--radius-control)",
+      avatar: "var(--radius-avatar)",
     },
     color: {
       primitive: {

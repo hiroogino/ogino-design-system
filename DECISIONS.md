@@ -344,3 +344,30 @@
 
 ### 人の判断待ち
 1. TypeScript 7.1 が正式版になったら、`typescript` を 7.1 に戻して、TypeScript 6 の互換パッケージを外せるか確認する（Storybook は 7.1 以降の API に対応していると案内している）。
+
+## 2026-12-17 角丸の段階と見出しの明朝体（H-4 の具体化）
+
+### 人が決めたこと
+- 2026-12-17、オーナーがポートフォリオの見た目の方向を「C+A 明朝・SP-3」（C案「読みもの」をベースに、A案「設計図」の罫線と方眼を取り入れ、見出しを明朝体にした案。スマホの方眼はファーストビューだけ）に決め、その後「この案でトークン更新とカンプ改訂を進める」と承認した。
+- 角丸: タグは 2px、ボタンなどの操作部品は 4px、円形のプロフィール写真は full。
+- 見出しの書体: portfolio テーマで Noto Serif JP を使う。本文の IBM Plex Sans JP と等幅の Geist Mono はそのまま。
+
+### AI が行ったこと
+- **H-4（core と theme の2層）の具体化**: 角丸の段階は core に置き、どの部品にどの段階を使うかは theme 側で決める形にした。別テーマ（例: SOLALU）は core の段階から自分で選べる。
+- `tokens/core.json` の `radius` に、`none`（0px）を残したまま `2`（2px）、`4`（4px）、`full`（9999px）を足した。core には部品ごとの使い分けを書いていない。
+- `tokens/themes/portfolio.json`:
+  - `font.family.serif`（`Noto Serif JP`、フォールバック `serif`）を足し、見出しの文字ロール `display-hero`、`heading-chapter`、`heading-subsection`、`heading-list`、`heading-case`、`heading-faq` の書体をこれに変えた。欧文の大きな表示 `display-contact`、`display-numeral` は Geist のまま。
+  - 用途別の角丸 `radius.tag`（`radius.2`）、`radius.control`（`radius.4`）、`radius.avatar`（`radius.full`）を足した。core の `radius.none` と同じパスになる `radius.none` は theme に置けない（参照が循環する）ため、角丸を付けない部品は core の `radius.none` を使う。
+- `DESIGN.md`（角丸・影、書体・文字、トークンの表、チェックリスト、デザインの基準）、`docs/ai-review-criteria.md`、Storybook（`stories/spacing-radius-motion.mdx`、`stories/typography.mdx`、`.storybook/preview-head.html` に Noto Serif JP の読み込みを追加）を更新した。
+- Figma「Ogino Design System」の変数を合わせた。
+- コンポーネントのコードは書いていない（オーナーが書く）。ポートフォリオのカンプには触れていない。
+
+### AI が自動で決めたこと（変えたいときは言ってほしい）
+1. core の角丸の名前は、余白と同じく値の数字（`radius.2`、`radius.4`）にした。
+2. theme の用途別の名前は `tag`、`control`、`avatar` にした。
+3. 見出しの文字ロールのウェイト・サイズ・行間・字間は変えていない。明朝にしたときのサイズは、カンプ改訂と合わせて確認する。
+4. 既存の書体にはフォールバックを足していない（判断待ちのまま）。新しく足した `serif` にだけ `serif` を付けた。
+
+### 人の判断待ち
+1. theme の用途別角丸の名前（`tag` / `control` / `avatar`）でよいか。
+2. 見出しの明朝のウェイト（今は Bold と Medium のまま）とサイズを、カンプ改訂のときに見直すか。

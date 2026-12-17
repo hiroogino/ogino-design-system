@@ -447,6 +447,21 @@
       "$value": "0px",
       "$type": "dimension",
       "$description": "角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角"
+    },
+    "2": {
+      "$value": "2px",
+      "$type": "dimension",
+      "$description": "角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）"
+    },
+    "4": {
+      "$value": "4px",
+      "$type": "dimension",
+      "$description": "角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）"
+    },
+    "full": {
+      "$value": "9999px",
+      "$type": "dimension",
+      "$description": "角丸の段階（完全な円・カプセル）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）"
     }
   },
   "shadow": {
