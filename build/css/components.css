@@ -1,0 +1,121 @@
+/**
+ * 自動生成ファイル。直接編集しない。
+ * 再生成: npm run build:components（元データは src/components 配下の CSS）
+ */
+
+/* src/components/badge/badge.css */
+/* Label / Badge。押せないラベル。値はトークンの CSS 変数だけを使う。 */
+
+.ods-badge {
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-12);
+  border-width: var(--border-width-hairline);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-label);
+  background-color: var(--color-bg-label);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-small-font-family);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+  white-space: nowrap;
+}
+
+.ods-badge__dot {
+  flex-shrink: 0;
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+  border-radius: var(--radius-full);
+  background-color: var(--color-mark-dot);
+}
+
+/* src/components/button/button.css */
+/* Button。Primary / Secondary と、Figma の5状態。値はトークンの CSS 変数だけを使う。 */
+
+.ods-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  padding: var(--space-14) var(--space-22);
+  border-width: var(--type-border-control);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-accent);
+  box-shadow: var(--type-shadow-control);
+  color: var(--color-text-on-accent);
+  font-family: var(--typography-label-button-font-family);
+  font-size: var(--typography-label-button-font-size);
+  font-weight: var(--typography-label-button-font-weight);
+  line-height: var(--font-line-height-base);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color, border-color, box-shadow, translate;
+  transition-duration: var(--motion-duration-hover);
+  transition-timing-function: var(--motion-easing-out);
+
+  &.ods-button--secondary {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-primary);
+  }
+
+  &.ods-button--full {
+    inline-size: 100%;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--color-bg-surface);
+    border-color: var(--color-border-default);
+    box-shadow: var(--shadow-none);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    pointer-events: none;
+    translate: none;
+  }
+
+  &:focus-visible,
+  &.ods-button--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &:hover:not(:disabled, [aria-disabled="true"]),
+  &.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-bg-action-hover);
+    color: var(--color-bg-default);
+  }
+
+  &.ods-button--secondary:hover:not(:disabled, [aria-disabled="true"]),
+  &.ods-button--secondary.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-bg-accent-weak);
+    color: var(--color-text-primary);
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]),
+  &.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
+    translate: 0 var(--motion-distance-hover-max);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  &.ods-button--secondary:active:not(:disabled, [aria-disabled="true"]),
+  &.ods-button--secondary.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-bg-accent-weak);
+    color: var(--color-text-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ods-button {
+    transition: none;
+  }
+}
+

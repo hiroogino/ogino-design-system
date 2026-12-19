@@ -10,14 +10,16 @@
   },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
+    "build:components": "node scripts/build-components.mjs",
     "lint:css": "stylelint \"**/*.css\"",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node scripts/check-values.mjs && node scripts/check-lint-rules.mjs",
-    "check": "npm run build:tokens && npm run lint:css && npm run typecheck && npm test",
+    "check": "npm run build:tokens && npm run build:components && npm run lint:css && npm run typecheck && npm test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/react-vite": "^11.0.3",
     "@types/react": "^19.3.3",
@@ -34,8 +36,10 @@
     "vite": "^8.4.2"
   },
   "exports": {
+    ".": "./src/components/index.ts",
     "./css/core.css": "./build/css/core.css",
     "./css/theme-portfolio.css": "./build/css/theme-portfolio.css",
+    "./css/components.css": "./build/css/components.css",
     "./tokens": "./build/ts/tokens.ts",
     "./css/type-media.css": "./build/css/type-media.css",
     "./css/type-portfolio.css": "./build/css/type-portfolio.css",
@@ -43,9 +47,18 @@
   },
   "files": [
     "build",
+    "src",
     "tokens",
     "docs"
   ],
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hiroogino/ogino-design-system.git"

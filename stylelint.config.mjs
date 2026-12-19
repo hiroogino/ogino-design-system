@@ -76,6 +76,14 @@ export default {
       "/^(transition|animation)$/": [String.raw`/(^|\s)\.?\d+(\.\d+)?m?s(\s|$)/`],
     },
 
+    // 部品クラスは ods- 接頭辞と BEM（ods-button--primary、ods-badge__dot）を許可する
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      {
+        message: (selector) => `Expected class selector "${selector}" to be kebab-case or BEM`,
+      },
+    ],
+
     // --- メディアクエリー ---
     // @media (min-width: 768px) ではなく @media (width >= 768px)
     "media-feature-range-notation": "context",

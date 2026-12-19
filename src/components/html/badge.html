@@ -1,0 +1,20 @@
+<!--
+  Label / Badge の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="media"（または portfolio / tool）を付ける。
+-->
+
+<!-- 通常のラベル -->
+<span class="ods-badge ods-badge--label">サンプルタグ</span>
+
+<!-- 入口ラベル。赤い点は飾りなので aria-hidden="true" -->
+<span class="ods-badge ods-badge--entry">
+  <span class="ods-badge__dot" aria-hidden="true"></span>
+  毎日更新
+</span>
+
+<!-- ベータ版 -->
+<span class="ods-badge ods-badge--beta">ベータ版</span>
+
+<!-- コード例の「例」 -->
+<span class="ods-badge ods-badge--example">例</span>

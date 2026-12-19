@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": [".storybook", "stories", "build/ts"]
+  "include": [".storybook", "stories", "src", "build/ts"]
 }

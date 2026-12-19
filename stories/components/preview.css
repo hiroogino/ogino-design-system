@@ -1,0 +1,79 @@
+/* 部品ストーリーの並べ方。値はトークンの CSS 変数だけを使う。 */
+
+.ods-preview {
+  display: grid;
+  gap: var(--space-24);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+}
+
+.ods-preview-section {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.ods-preview-title {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+}
+
+.ods-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-16);
+}
+
+.ods-preview-item {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
+}
+
+.ods-preview-label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--font-line-height-base);
+}
+
+.ods-preview-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.ods-preview-type {
+  display: grid;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-width: var(--border-width-default);
+  border-style: solid;
+  border-color: var(--color-border-default);
+  background-color: var(--color-bg-default);
+}
+
+.ods-preview-sp {
+  box-sizing: border-box;
+  inline-size: min(100%, var(--size-canvas-mobile));
+  padding: var(--space-20);
+  background-color: var(--color-bg-default);
+}
+
+.ods-preview-stack {
+  display: grid;
+  gap: var(--space-16);
+  justify-items: start;
+}
+
+.ods-preview-sp .ods-preview-stack {
+  justify-items: stretch;
+}
+
+@media (width <= 720px) {
+  .ods-preview-types {
+    grid-template-columns: 1fr;
+  }
+}
