@@ -1,27 +1,35 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
-import { themeNames } from "../build/ts/tokens";
-// core → theme → type の順に読み込む（theme の文字ロールが core の変数を参照するため）
+import { themeNames, typeNames } from "../build/ts/tokens";
+// core → theme → type → components の順に読み込む（theme の文字ロールが core の変数を参照するため）
 import "../build/css/core.css";
 import "../build/css/theme-portfolio.css";
 // タイプ（media / portfolio / tool）。data-product-type を付けた要素にだけ効く
 import "../build/css/type-media.css";
 import "../build/css/type-portfolio.css";
 import "../build/css/type-tool.css";
+import "../build/css/components.css";
 import "./docs.css";
 
 const defaultTheme = themeNames[0];
+const defaultProductType = typeNames.includes("media") ? "media" : typeNames[0];
 
 // テーマの切り替え: <html data-theme="..."> を書き換える。
 // 新しいテーマを tokens/themes/ に足して、その CSS をここで読み込めば、ツールバーに自動で並ぶ。
 document.documentElement.dataset.theme = defaultTheme;
+document.documentElement.dataset.productType = defaultProductType;
 
 const withTheme: Decorator = (Story, context) => {
   document.documentElement.dataset.theme = context.globals.theme ?? defaultTheme;
   return Story();
 };
 
+const withProductType: Decorator = (Story, context) => {
+  document.documentElement.dataset.productType = context.globals.productType ?? defaultProductType;
+  return Story();
+};
+
 const preview: Preview = {
-  decorators: [withTheme],
+  decorators: [withTheme, withProductType],
   globalTypes: {
     theme: {
       description: "テーマ（data-theme）",
@@ -32,10 +40,22 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    productType: {
+      description: "プロダクトタイプ（data-product-type）",
+      toolbar: {
+        title: "タイプ",
+        icon: "component",
+        items: typeNames.map((name) => ({ value: name, title: name })),
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: defaultTheme },
+  initialGlobals: { theme: defaultTheme, productType: defaultProductType },
   parameters: {
     layout: "padded",
+    a11y: {
+      test: "error",
+    },
   },
 };
 

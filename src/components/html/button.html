@@ -1,0 +1,23 @@
+<!--
+  Button の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="media"（または portfolio / tool）を付ける。
+-->
+
+<!-- Primary（button） -->
+<button class="ods-button ods-button--primary" type="button">詳細を見る</button>
+
+<!-- Secondary（button） -->
+<button class="ods-button ods-button--secondary" type="button">一覧へ戻る</button>
+
+<!-- リンクとして使う Primary -->
+<a class="ods-button ods-button--primary" href="/articles/example">詳細を見る</a>
+
+<!-- SP の全幅 -->
+<a class="ods-button ods-button--primary ods-button--full" href="/contact">お問い合わせ</a>
+
+<!-- 無効な button -->
+<button class="ods-button ods-button--primary" type="button" disabled>詳細を見る</button>
+
+<!-- 無効なリンク。href を外し、aria-disabled="true" を付ける -->
+<a class="ods-button ods-button--secondary" aria-disabled="true" tabindex="-1">一覧へ戻る</a>
