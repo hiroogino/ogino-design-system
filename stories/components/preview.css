@@ -27,10 +27,20 @@
   gap: var(--space-16);
 }
 
+.ods-preview-row--cards {
+  align-items: stretch;
+}
+
 .ods-preview-item {
   display: grid;
   gap: var(--space-8);
   justify-items: start;
+}
+
+.ods-preview-item--card {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  justify-items: stretch;
 }
 
 .ods-preview-label {
@@ -60,6 +70,54 @@
   inline-size: min(100%, var(--size-canvas-mobile));
   padding: var(--space-20);
   background-color: var(--color-bg-default);
+}
+
+.ods-preview-sp--hero {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ods-preview-hero-types {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.ods-preview-hero-note {
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-13);
+  line-height: var(--font-line-height-body);
+}
+
+.ods-preview-note {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ods-preview-note-kicker {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-label-mono-font-family);
+  font-size: var(--typography-label-mono-font-size);
+  font-weight: var(--typography-label-mono-font-weight);
+  line-height: var(--typography-label-mono-line-height);
+  letter-spacing: var(--typography-label-mono-letter-spacing);
+}
+
+.ods-preview-note-code {
+  margin: 0;
+  padding: var(--space-12) var(--space-14);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-label);
+  color: var(--color-text-primary);
+  font-family: var(--typography-label-mono-font-family);
+  font-size: var(--typography-label-mono-font-size);
+  font-weight: var(--typography-label-mono-strong-font-weight);
+  line-height: var(--typography-label-mono-line-height);
+  letter-spacing: var(--typography-label-mono-letter-spacing);
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .ods-preview-stack {

@@ -1,0 +1,184 @@
+/* Hero。入口の薄いドット柄。書体と { } の有無は data-product-type で切り替える。値はトークンの CSS 変数だけを使う。 */
+
+.ods-hero {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+  background-color: var(--color-bg-pattern);
+  background-image: radial-gradient(
+    circle,
+    var(--color-pattern-dot) var(--pattern-dot-radius),
+    transparent var(--pattern-dot-radius)
+  );
+  background-size: var(--pattern-dot-gap) var(--pattern-dot-gap);
+  color: var(--color-text-primary);
+}
+
+.ods-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  box-sizing: border-box;
+  padding: var(--space-48) var(--size-gutter-desktop);
+}
+
+.ods-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-hero__title {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--type-font-hero);
+  font-size: var(--typography-display-service-font-size);
+  font-weight: var(--typography-display-service-font-weight);
+  line-height: var(--typography-display-service-line-height);
+  letter-spacing: var(--font-letter-spacing-tight);
+  word-break: normal;
+}
+
+.ods-hero__title-line {
+  word-break: normal;
+}
+
+.ods-hero__brace {
+  color: var(--color-accent-symbol);
+  font-family: var(--font-family-jp);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-hero__brace:first-child {
+  margin-inline-end: var(--space-10);
+}
+
+.ods-hero__brace:last-child {
+  margin-inline-start: var(--space-10);
+}
+
+/* portfolio のキャッチコピーには { } を出さない。showBrackets で上書きできる */
+.ods-hero--brackets .ods-hero__brace {
+  display: inline;
+}
+
+.ods-hero--no-brackets .ods-hero__brace {
+  display: none;
+}
+
+:where([data-product-type="portfolio"]) .ods-hero:not(.ods-hero--brackets) .ods-hero__brace {
+  display: none;
+}
+
+:where([data-product-type="portfolio"]) .ods-hero__title {
+  font-family: var(--typography-display-hero-font-family);
+  font-size: var(--typography-display-hero-font-size);
+  font-weight: var(--typography-display-hero-font-weight);
+  line-height: var(--typography-display-hero-line-height);
+  letter-spacing: var(--typography-display-hero-letter-spacing);
+}
+
+@media (width >= 769px) {
+  :where([data-product-type="portfolio"]) .ods-hero__title {
+    max-inline-size: calc(var(--font-size-84) * 11);
+  }
+}
+
+.ods-hero__lead {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-lead-chapter-font-family);
+  font-size: var(--typography-lead-chapter-font-size);
+  font-weight: var(--typography-lead-chapter-font-weight);
+  line-height: var(--typography-lead-chapter-line-height);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ods-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  max-inline-size: 100%;
+}
+
+.ods-hero__note {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--space-16);
+  border-width: var(--type-border-frame);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-card);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--type-shadow-raised);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+  word-break: normal;
+}
+
+:where([data-product-type="tool"]) .ods-hero__note {
+  border-width: var(--type-border-pane);
+  box-shadow: var(--type-shadow-pane);
+}
+
+@media (width >= 769px) {
+  .ods-hero--has-note .ods-hero__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ods-hero--has-note .ods-hero__copy {
+    flex: 1 1 auto;
+  }
+
+  .ods-hero--has-note .ods-hero__note {
+    flex: 0 1 auto;
+  }
+}
+
+@media (width <= 768px) {
+  .ods-hero__inner {
+    gap: var(--space-20);
+    padding: var(--space-32) var(--size-gutter-mobile);
+  }
+
+  .ods-hero__title {
+    font-size: var(--typography-display-service-mobile-font-size);
+    line-height: var(--typography-display-service-mobile-line-height);
+    letter-spacing: var(--font-letter-spacing-normal);
+  }
+
+  :where([data-product-type="portfolio"]) .ods-hero__title {
+    font-size: var(--font-size-30);
+    line-height: var(--font-line-height-hero-mobile);
+    letter-spacing: var(--font-letter-spacing-tight);
+  }
+
+  .ods-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    inline-size: 100%;
+  }
+
+  .ods-hero__actions .ods-button {
+    inline-size: 100%;
+  }
+}
+
+@media (width <= 375px) {
+  .ods-hero__inner {
+    padding-inline: var(--space-16);
+  }
+}

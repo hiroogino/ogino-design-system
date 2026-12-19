@@ -494,3 +494,24 @@
 
 ### まだ決まっていないこと
 - なし（H-9 の暫定項目は 0 件）。
+
+---
+
+## 2026-12-19 Storybook 第1弾 PR-2（Card / Hero）
+
+対象: Card（`ods-card`）と Hero（`ods-hero`）。Header / Footer は含めない。PR-1 と同じく、共通 CSS が正で React は薄い包み。
+
+### AI が行ったこと
+- `src/components/card/`、`src/components/hero/`、静的 HTML 見本、Storybook のストーリーを追加した。
+- 3タイプの差は props に持たず、`data-product-type` の `--type-*` で切り替える。
+- 作業ツールのカードは、Figma 部品集と `tokens/types/tool.json` に合わせ、`--type-border-pane`（1.5px）と `--type-shadow-pane`（影なし）を使う。
+- Hero の `{ }` は `aria-hidden="true"` の `<span class="ods-hero__brace">` で出す。portfolio では CSS で隠す。`showBrackets` で上書きできる。
+- 明朝は portfolio のキャッチコピーだけ（`--type-font-hero` / `display-hero`）。SP は Figma どおり 30px。
+
+### AI が判断したこと（変えたいときは言ってほしい）
+1. リンクカードの hover は、計画案どおり薄いドット柄の地色（`--color-bg-pattern`）にした。
+2. リンクカードの active は Button と同じく 2px 下げ、影を一段小さくする。portfolio / tool は影なし。
+3. SP（`width <= 768px`）ではカード内側余白を 20px から 16px に詰める。375px では 12px。
+4. Hero の `note` は PC ではコピーの右、SP では下に積む。Figma の線画イラスト見本そのものは部品に含めず、但し書きやコード例を入れる枠にした。
+5. tool の Hero は Figma に無い。置く場合は media と同じゴシック＋`{ }` で表示し、ストーリーに「通常は上部バーが入口」と書いた。
+6. portfolio のキャッチコピーは、`title` 内の改行で Figma どおり「設計と実装のあいだを、」のあとで折り返す。PC では見出し幅を `font.size.84` の11文字分に抑え、「仕組み」が途中で割れないようにした。

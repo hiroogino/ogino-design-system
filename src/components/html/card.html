@@ -1,0 +1,22 @@
+<!--
+  Card の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="media"（または portfolio / tool）を付ける。
+  枠線・影・角丸は data-product-type で切り替わる。作業ツールでは仕切り線のみ・影なし。
+-->
+
+<!-- 静的なカード -->
+<article class="ods-card">
+  <span class="ods-badge ods-badge--label">CSS</span>
+  <h2 class="ods-card__title">余白の段階をそろえる</h2>
+  <p class="ods-card__body">見出しと本文の間隔を、トークンの段階に合わせて読みやすくします。</p>
+  <p class="ods-card__meta">更新 2026-12-19</p>
+</article>
+
+<!-- カード全体をリンクにする。hover / focus-visible / active はリンクのカードだけ -->
+<a class="ods-card ods-card--link" href="/articles/spacing">
+  <span class="ods-badge ods-badge--label">CSS</span>
+  <h2 class="ods-card__title">余白の段階をそろえる</h2>
+  <p class="ods-card__body">見出しと本文の間隔を、トークンの段階に合わせて読みやすくします。</p>
+  <p class="ods-card__meta">更新 2026-12-19</p>
+</a>
