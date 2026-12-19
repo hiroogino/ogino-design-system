@@ -1,0 +1,56 @@
+<!--
+  Hero の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="media"（または portfolio / tool）を付ける。
+  { } は aria-hidden="true" の span で書く。CSS の ::before / ::after は使わない。
+  portfolio では CSS が { } を隠す。media / tool では表示する。
+  tool は通常、大きいヒーローではなく上部バーを入口にする。
+-->
+
+<!-- media: 入口ラベル、{ サービス名 }、リード、ボタン、但し書き -->
+<section class="ods-hero ods-hero--has-note">
+  <div class="ods-hero__inner">
+    <div class="ods-hero__copy">
+      <span class="ods-badge ods-badge--entry">
+        <span class="ods-badge__dot" aria-hidden="true"></span>
+        毎日更新
+      </span>
+      <h1 class="ods-hero__title">
+        <span class="ods-hero__brace" aria-hidden="true">{</span>
+        CSS・HTML Tips
+        <span class="ods-hero__brace" aria-hidden="true">}</span>
+      </h1>
+      <p class="ods-hero__lead">
+        日々のマークアップやCSS設計で迷いやすいポイントを、実例とコード付きで簡潔に整理しています。
+      </p>
+      <div class="ods-hero__actions">
+        <a class="ods-button ods-button--primary" href="/articles">記事一覧を見る</a>
+        <a class="ods-button ods-button--secondary" href="/categories">カテゴリから探す</a>
+      </div>
+    </div>
+    <div class="ods-hero__note">
+      コード例の断片は、本文の説明を補うための短い見本です。
+    </div>
+  </div>
+</section>
+
+<!-- portfolio: 明朝のキャッチコピー。{ } は CSS で隠す -->
+<section class="ods-hero">
+  <div class="ods-hero__inner">
+    <div class="ods-hero__copy">
+      <h1 class="ods-hero__title">
+        <span class="ods-hero__brace" aria-hidden="true">{</span>
+        設計と実装のあいだを、<br>
+        仕組みで整える。
+        <span class="ods-hero__brace" aria-hidden="true">}</span>
+      </h1>
+      <p class="ods-hero__lead">
+        UI設計からデザインシステム、フロントエンド実装までを一貫して整えるポートフォリオです。
+      </p>
+      <div class="ods-hero__actions">
+        <a class="ods-button ods-button--primary" href="/works">制作実績を見る</a>
+        <a class="ods-button ods-button--secondary" href="/contact">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</section>
