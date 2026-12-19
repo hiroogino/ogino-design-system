@@ -36,7 +36,10 @@
   "exports": {
     "./css/core.css": "./build/css/core.css",
     "./css/theme-portfolio.css": "./build/css/theme-portfolio.css",
-    "./tokens": "./build/ts/tokens.ts"
+    "./tokens": "./build/ts/tokens.ts",
+    "./css/type-media.css": "./build/css/type-media.css",
+    "./css/type-portfolio.css": "./build/css/type-portfolio.css",
+    "./css/type-tool.css": "./build/css/type-tool.css"
   },
   "files": [
     "build",

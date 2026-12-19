@@ -1,0 +1,20 @@
+/**
+ * 自動生成ファイル。直接編集しない。
+ * 再生成: npm run build:tokens（元データは tokens/ の JSON）
+ */
+
+[data-product-type="portfolio"] {
+  --type-border-frame: var(--border-width-hairline); /** カード・ヘッダーなどの枠線の太さ */
+  --type-border-control: var(--border-width-hairline); /** ボタンの枠線の太さ */
+  --type-border-pane: var(--border-width-hairline); /** 作業欄どうしの仕切りの太さ（作業ツール以外は枠と同じ） */
+  --type-shadow-raised: var(--shadow-hard-sm); /** カードの硬い影 */
+  --type-shadow-control: var(--shadow-hard-sm); /** ボタンの硬い影 */
+  --type-shadow-pane: var(--shadow-none); /** 作業欄の影（付けない） */
+  --type-radius-card: var(--radius-10); /** カードの角丸 */
+  --type-radius-control: var(--radius-8); /** ボタンなどの操作部品の角丸 */
+  --type-radius-label: var(--radius-full); /** ラベル（タグ・バッジ）の角丸 */
+  --type-font-heading: var(--font-family-jp); /** 見出し（H2〜H4）の書体。3タイプともゴシック */
+  --type-font-hero: var(--font-family-serif); /** 入口の大きいタイトルの書体 */
+  --type-footer-background: var(--color-bg-inverse); /** フッターの背景 */
+  --type-footer-border: var(--color-border-inverse); /** フッター上端の線 */
+}

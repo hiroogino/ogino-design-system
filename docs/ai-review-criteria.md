@@ -27,14 +27,14 @@ AIが書いたコード・デザイン・文章は、マージ前にこの基準
      1. FAQ の開いた項目の chevron-up（color/accent/icon）
      2. WorkCard の開いた行の arrow-right（color/accent/icon）
      3. ナビ項目の Hover / Active の下線（color/accent/line）
-   - 例外は上の3か所だけ。広げるときは人の承認を得て DECISIONS.md に残す
+   - 例外は上の3か所と、サービスタイトルの装飾記号（2026-12-19 H-9。ヒーローの大きいタイトルと作業ツールの上部バーだけ。`aria-hidden="true"` を付ける）。広げるときは人の承認を得て DECISIONS.md に残す
    - フォーカスリングの色（2026-12-10、人が確定）: 通常の背景は Slate（`color/border/focus`）。Slate の背景（`color/bg/inverse`）の上だけ Amber（`color/border/focus-inverse`、Slate の上で約4.65:1）。Slate の上の線なので、上のルールに合う（装飾の例外ではない）。
    - フォーカスリングの形（2026-12-10、リーダー（AI）判断、取り消し可）: 太さ 2px（`border/width/focus`）、要素との隙間 2px（`border/offset/focus`）。実装は `outline: var(--border-width-focus) solid <色>; outline-offset: var(--border-offset-focus);`。
    - 確定（2026-12-10）。カンプの値は変えない
 
 ## レビューチェックリスト
 ### デザイン
-- [ ] 1辺だけの境界線と角丸を組み合わせたカード装飾になっていない（角丸は core の段階とテーマの用途別トークンだけを使う）
+- [ ] 1辺だけの境界線と角丸を組み合わせたカード装飾になっていない（角丸・枠線・影は core の段階とタイプのトークンだけを使い、ぼかした影は使わない。H-9）
 - [ ] 紫グラデーション、半透明カード、ベージュ背景＋赤茶の明朝体など、AI製デザインの定番に寄っていない
 - [ ] 絵文字の乱発、お決まりの色のラベル、根拠のない数値の羅列がない
 - [ ] 同じ情報を何度も繰り返していない

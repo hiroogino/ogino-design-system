@@ -443,20 +443,40 @@
     }
   },
   "radius": {
-    "none": {
-      "$value": "0px",
-      "$type": "dimension",
-      "$description": "角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角"
-    },
     "2": {
       "$value": "2px",
       "$type": "dimension",
-      "$description": "角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）"
+      "$description": "角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）。H-9 より前の部品用。新しい部品には使わない"
     },
     "4": {
       "$value": "4px",
       "$type": "dimension",
-      "$description": "角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）"
+      "$description": "角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）。H-9 より前の部品用。新しい部品には使わない"
+    },
+    "6": {
+      "$value": "6px",
+      "$type": "dimension",
+      "$description": "角丸の段階。サービスアイコンの角丸四角（2026-12-19 H-9 で追加）"
+    },
+    "8": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$description": "角丸の段階。ボタンなどの操作部品（2026-12-19 H-9 で追加）"
+    },
+    "10": {
+      "$value": "10px",
+      "$type": "dimension",
+      "$description": "角丸の段階。ポートフォリオのカード（2026-12-19 H-9 で追加）"
+    },
+    "12": {
+      "$value": "12px",
+      "$type": "dimension",
+      "$description": "角丸の段階。メディアと作業ツールのカード（2026-12-19 H-9 で追加）"
+    },
+    "none": {
+      "$value": "0px",
+      "$type": "dimension",
+      "$description": "角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角"
     },
     "full": {
       "$value": "9999px",
@@ -468,7 +488,17 @@
     "none": {
       "$value": "none",
       "$type": "other",
-      "$description": "影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録"
+      "$description": "影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録。H-9 以降も、影を付けない場所（作業ツールの作業欄、本文の区切りなど）で使う"
+    },
+    "hard-sm": {
+      "$value": "0 2px 0 var(--color-shadow-hard)",
+      "$type": "other",
+      "$description": "下にずらした硬い影（控えめ）。ポートフォリオ。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-sm) として使う（2026-12-19 H-9 で追加）"
+    },
+    "hard-md": {
+      "$value": "0 3px 0 var(--color-shadow-hard)",
+      "$type": "other",
+      "$description": "下にずらした硬い影。メディア、作業ツールのボタン。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-md) として使う（2026-12-19 H-9 で追加）"
     }
   },
   "border": {
@@ -487,6 +517,16 @@
         "$value": "2px",
         "$type": "dimension",
         "$description": "focus-visible のリングの太さ。外側リング（outline）。確定 2026-12-10（人が承認、AI の案）。色は color.border.focus。カンプ v3.1 には focus 状態の指定がない"
+      },
+      "hairline": {
+        "$value": "1.5px",
+        "$type": "dimension",
+        "$description": "細い枠線。ポートフォリオの枠、作業ツールの作業欄の仕切り（2026-12-19 H-9 で追加）"
+      },
+      "bold": {
+        "$value": "2px",
+        "$type": "dimension",
+        "$description": "太い枠線。メディアの枠とボタン、作業ツールの上部バーとボタン（2026-12-19 H-9 で追加）"
       }
     },
     "offset": {
@@ -590,6 +630,28 @@
         "$value": "1312px",
         "$type": "dimension",
         "$description": "1440 − 64×2"
+      }
+    },
+    "icon": {
+      "header": {
+        "$value": "30px",
+        "$type": "dimension",
+        "$description": "ヘッダー左のサービスアイコン。favicon などの元になる SVG の大きさ（2026-12-19 H-9 で追加）"
+      }
+    }
+  },
+  "pattern": {
+    "$description": "薄いドット柄。入口（ヒーロー・プレビュー面など）や見せ場だけに使う（2026-12-19 H-9 で追加）。色は theme の color.bg.pattern と color.pattern.dot",
+    "dot": {
+      "radius": {
+        "$value": "1px",
+        "$type": "dimension",
+        "$description": "ドットの半径"
+      },
+      "gap": {
+        "$value": "14px",
+        "$type": "dimension",
+        "$description": "ドットの間隔（background-size）"
       }
     }
   }

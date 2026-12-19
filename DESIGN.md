@@ -1,6 +1,6 @@
 # DESIGN.md（ひな型）— Ogino Design System
 
-> 状態: **ひな型（レビュー前）**。オーナーの確認を受けてからリポジトリへ入れる。
+> 状態: **ひな型**。2026-12-19 に、オーナーが承認した新ブランド方向性（`DECISIONS.md` の H-9）を反映した。リポジトリへの反映はオーナーの最終確認後に行う。
 > このファイルには生の値（色の hex、px、rem、秒数など）を書かない。値は必ず正本を参照する。
 
 ## 1. このファイルの役割と正本
@@ -14,9 +14,11 @@
 |---|---|
 | `tokens/core.json` | 全アプリ共通のトークン（値の正本） |
 | `tokens/themes/portfolio.json` | portfolio テーマのトークン（値の正本） |
+| `tokens/types/media.json` / `portfolio.json` / `tool.json` | プロダクトの3タイプ（メディア・ポートフォリオ・作業ツール）のトークン（値の正本。H-9 で追加） |
 | `build/css/core.css` | core の CSS 変数（生成物。手で編集しない） |
 | `build/css/theme-portfolio.css` | portfolio テーマの CSS 変数（生成物。手で編集しない） |
-| `build/ts/tokens.ts` | TypeScript の定数（生成物。スタイルには `coreVars` / `themeVars` を使い、生の値を持つ `coreValues` / `themeValues` は使わない） |
+| `build/css/type-<名前>.css` | タイプの CSS 変数（生成物。手で編集しない） |
+| `build/ts/tokens.ts` | TypeScript の定数（生成物。スタイルには `coreVars` / `themeVars` / `typeVars` を使い、生の値を持つ `coreValues` / `themeValues` / `typeValues` は使わない） |
 | `docs/ai-review-criteria.md` | AI 出力レビュー基準（実装方針とチェックリスト） |
 | 共有スキル `ai-slop` | デザインレビュー（AI slop防止）。UI 作成・改修・レビューの前に必ず読む |
 | `DECISIONS.md` | 判断の記録（誰が何を決めたか、判断待ちの項目） |
@@ -24,13 +26,14 @@
 | `stylelint.config.mjs` / `examples/lint-sample.css` | 機械検査のルールと、通る CSS の書き方の見本 |
 | Storybook | https://hiroogino.github.io/ogino-design-system/ （トークン一覧、Colors、Typography、AI 出力レビュー基準） |
 | Figma | [Ogino Design System](https://www.figma.com/design/w9lHfjVDuxudNalrysP1ol)（変数、Components ページ） |
-| デザインの基準 | ポートフォリオのカンプ v3.1（Amber ＆ Slate）。2026-12-17 に、オーナーが承認した方向「C+A 明朝・SP-3」に合わせて角丸の段階と見出しの書体を更新した（カンプの改訂は別途） |
+| デザインの基準 | 2026-12-19 にオーナーが承認した新ブランド方向性（Markup Market 案1 の見た目をもとにした5プロダクトの比較ラフ）。それより前の基準は、ポートフォリオのカンプ v3.1 と 2026-12-17 の「C+A 明朝・SP-3」だった |
 
 ## 2. 役割分担と変更ルール
 
 - **コンポーネントはオーナー（人）が書く。土台（トークン生成、検査、Storybook の設定）と監査は AI が担当する。**
 - AI は次のことを**勝手にしない**。
   - 新しいトークン、生の値、影、角丸、書体スタイル（文字ロール）の追加
+  - タイプ（`tokens/types/`）の値の変更や、タイプの追加
   - 既存トークンの値の変更、近い値どうしの統合
   - 確定済みの部品・デザイン判断の変更
   - 進め方や方針の変更
@@ -43,20 +46,24 @@
 
 ## 3. トークンの構造とテーマ
 
-### 2層構造
+### 3層構造
 
 | 層 | 置き場所 | 中身 |
 |---|---|---|
-| core | `tokens/core.json` | 全アプリ共通。余白、文字サイズ、ウェイト、行間、字間、角丸、影、線、モーション、サイズ |
-| theme | `tokens/themes/<名前>.json` | アプリごと。色（primitive と semantic）、書体、文字ロール（typography） |
+| core | `tokens/core.json` | 全アプリ共通。余白、文字サイズ、ウェイト、行間、字間、角丸、影、線、ドット柄の寸法、モーション、サイズ |
+| theme | `tokens/themes/<名前>.json` | アプリごと。色（primitive と semantic）、書体、文字ロール（typography）、用途別の角丸 |
+| type | `tokens/types/<名前>.json` | プロダクトの種類ごと（`media` / `portfolio` / `tool`）。枠線の太さ、硬い影、カードの角丸、見出しと入口タイトルの書体、フッターの色。H-9 で追加 |
 
 - テーマは現在 `portfolio` だけ。今後 `solalu`（SOLALU GALLERY）などを追加する予定。
 - テーマを追加するときは `tokens/themes/` に JSON を置き、semantic の名前は portfolio と同じにする（README「テーマを追加する」）。追加はオーナーの承認を得てから行う。
+- タイプは、テーマ（色・書体）とは別の軸として持つ。どのアプリも、テーマを1つ、タイプを1つ選ぶ。タイプのトークンは core とテーマのトークンを参照し、自分では値を持たない。
+- 3タイプの JSON は、同じ名前のトークン（`type.border.frame` など）に、タイプごとの値を入れる。
 
 ### 読み込み順
 
-- CSS は **core → theme の順**で読み込む。theme の文字ロールが core の変数を参照しているため。
+- CSS は **core → theme → type の順**で読み込む。theme の文字ロールが core の変数を参照し、type が core と theme の変数を参照しているため。
 - theme の CSS は、テーマを1つだけ使うアプリでは `:root` に効く。`<html data-theme="portfolio">` のように属性を付けると、その中ではそのテーマが必ず勝つ。
+- type の CSS は、`data-product-type` を付けた要素の中だけに効く（例: `<html data-theme="portfolio" data-product-type="media">`）。属性を付けないと、タイプの変数（`--type-*`）は使えない。
 
 ### primitive と semantic
 
@@ -71,16 +78,82 @@
 
 ## 4. ブランド・ビジュアルの重要ルール
 
+2026-12-19 にオーナーが承認した新ブランド方向性（`DECISIONS.md` の H-9）に基づく。H-8 の方眼・「+」罫線・影なし・全テーマ明朝の入口は、この章の内容に置き換わった。
+
+### 共通要素
+
+- **濃紺の線と文字**：線と見出し・本文の文字は濃紺（`color.border.frame`、`color.text.primary`）。説明文とナビは Slate（`color.text.secondary`）を補助色として使う。
+- **Amber**：ボタンの塗り、塗りの強調、下線、サービスタイトルの装飾記号に使う。下の「Amber」を参照。
+- **薄いアンバーのラベル**：タグ・バッジは、薄いアンバーの地（`color.bg.label`）に濃紺の文字と細い枠、カプセル形（`type.radius.label`）。
+- **ナビ項目を押したときの背景**：薄いアンバー（`color.bg.nav-pressed`。`color.bg.label` と同じ色）。2026-12-19 確定。
+- **小さな赤い点**：入口ラベル（「毎日更新」など、入口に置く短いラベル）に少量使う（`color.mark.dot`）。装飾なので、点だけで意味を伝えない。
+- **薄いドット柄**：入口（ヒーロー、作業ツールのプレビュー面など）や見せ場だけに置く（`color.bg.pattern`、`color.pattern.dot`、`pattern.dot.*`）。本文や操作の部分には広げない。ポートフォリオは最初の画面（ヒーロー）だけ。
+- **角丸の枠と、下にずらした硬い影**：カードやボタンは、濃紺の枠と、ぼかさずに下へずらした影（`shadow.hard-*`）を持つ。影の色は `color.shadow.hard`。
+- **線画イラスト**：濃紺の線を基本に、白・薄いアンバー・アンバーの塗りと小さな赤い点を使う。入口や見せ場に置く。
+
+### 3タイプの使い分け
+
+| 項目 | メディア（`media`） | ポートフォリオ（`portfolio`） | 作業ツール（`tool`） |
+|---|---|---|---|
+| 対象 | Markup Market、CSS・HTML Tips、Web開発・AIコーディング日報 | ポートフォリオ | CSSデザインスタジオなど |
+| 枠線 | 太い線（`type.border.frame`） | 細い線（`type.border.frame`） | 上部バーとボタンは太い線、作業欄の仕切りは細い線（`type.border.pane`） |
+| 硬い影 | `type.shadow.raised`（`shadow.hard-md`） | `type.shadow.raised`（`shadow.hard-sm`、控えめ） | ボタンに付ける。作業欄は付けない（`type.shadow.pane`） |
+| カードの角丸 | `type.radius.card`（`radius.12`） | `type.radius.card`（`radius.10`） | `type.radius.card`（`radius.12`） |
+| ボタンの角丸 | `type.radius.control`（`radius.8`） | 同じ | 同じ |
+| ドット柄 | ヒーロー・見せ場 | 最初の画面（ヒーロー）だけ | プレビュー面 |
+| 入口の大きいタイトル | ゴシック＋装飾記号 | 明朝、装飾記号なし（キャッチコピー） | 上部バーのサービス名はゴシック＋装飾記号 |
+| 見出し（H2〜H4） | ゴシック | ゴシック | ゴシック |
+| 飾りの範囲 | 入口と見せ場 | 入口 | 上部バー・ボタン・選択中の表示だけ。作業欄は飾らず簡素にする |
+| フッター | 白地に濃紺の上線（`type.footer.*`） | Slate の背景を維持（`type.footer.*`） | 白地に濃紺の上線（`type.footer.*`） |
+
+- 「+」罫線は H-9 で廃止した。使わない。
+
 ### Amber（`color.accent.*`、`color.bg.accent`）
 
-- Amber は**塗りと線だけ**に使い、**文字には使わない**。
+- Amber は**ボタンの塗り、塗りの強調、下線、サービスタイトルの装飾記号**に使い、**本文や見出しの文字には使わない**。
+- **装飾記号は、Amber を文字に使わないルールの明示的な例外**。ヒーローの大きいタイトルと、作業ツールの上部バーのサービス名に付ける装飾記号だけが対象（`color.accent.symbol`）。ヘッダーの小さいサービス名には付けない。詳しくは下の「タイトルの装飾記号」を参照。
 - **白い背景（`color.bg.default`）の上の Amber は装飾だけ**（区切り線、塗りのアクセントなど）。意味を持つアイコンや状態表示には使わない。
 - **意味を持つ Amber のアイコンは Slate の背景（`color.bg.inverse`）の上で使う。**
-- 承認済みの装飾の例外は次の3か所だけ。**広げない。** 広げるときはオーナーの承認を得て `DECISIONS.md` に残す。
+- 承認済みの装飾の例外は次の3か所と、上の装飾記号。**広げない。** 広げるときはオーナーの承認を得て `DECISIONS.md` に残す。
   1. FAQ の開いた項目の chevron-up（`color.accent.icon`）
   2. WorkCard の開いた行の arrow-right（`color.accent.icon`）
   3. ナビ項目の Hover / Active の下線（`color.accent.line`）
 - 例外の3か所では、状態や意味が Amber 以外（アイコンの向き、背景色、文字色、番号の色、ラベルの太さ）でも伝わるため、Amber を装飾として扱う。
+
+### タイトルの装飾記号
+
+- サービス・メディア名の大きいタイトルは、ゴシック体で書き、前後を Amber の装飾記号「{ }」で囲む。
+- 付ける場所は、**ヒーローの大きいタイトル**と**作業ツールの上部バーのサービス名**だけ。ヘッダーの小さいサービス名には付けない。
+- ポートフォリオのメイン文言（キャッチコピー）はサービス名ではないので、装飾記号を付けず、明朝で書く。
+- Markup Market は、本番に反映するときに装飾記号を付けた表記にそろえる。
+- 装飾記号は飾りなので、読み上げと検索の対象にしない。
+
+```html
+<h1 class="service-title">
+  <span class="service-title__mark" aria-hidden="true">{</span>
+  CSS・HTML Tips
+  <span class="service-title__mark" aria-hidden="true">}</span>
+</h1>
+```
+
+- 装飾記号は `aria-hidden="true"` を付けた要素で書く。CSS の `::before` / `::after` で出すと、読み上げ環境によっては記号まで読まれるため使わない。
+- ページの `<title>` には装飾記号を入れない。OGP 画像では、新ブランドに合わせて装飾記号つきの表記に統一する。
+
+### サービスアイコン・ファビコン・ホーム画面アイコン
+
+- 各サービスのヘッダー左に置く**アンバーの角丸四角＋濃紺の線画**のサービスアイコン（`size.icon.header`、`color.bg.icon`、`color.icon.brand`、角丸 `radius.6`）を、そのままファビコンとスマホのホーム画面アイコンに使う。線画はサービスごとに違う。
+- 元データは SVG 1ファイル。ヘッダーのアイコンと同じものを使う。
+
+| 用途 | ファイル | 備考 |
+|---|---|---|
+| ファビコン | `favicon.svg`、`favicon.ico`（16 / 32 / 48px） | SVG をそのまま縮小する。小さいサイズで線画がつぶれる場合は、オーナーに確認する |
+| Apple Touch Icon | `apple-touch-icon.png`（180×180px） | iOS が角を丸めるので、外側の余白は透明にせず地の色で埋める |
+| Webアプリのアイコン | `icon-192.png`、`icon-512.png`、maskable 用 512×512px | maskable は、中央の安全な範囲（直径 80% の円）に絵を収める |
+| manifest | `site.webmanifest` | アイコンの一覧とテーマ色を書く |
+
+- **OGP 画像も新ブランドに合わせ、装飾記号を付けた表記に統一する。** 以前の山かっこの表記は使わない。
+- **ポートフォリオのヘッダー左は、いったん氏名の文字だけにする**（サービスアイコンは置かない）。2026-12-19 確定。
+- OGP 画像の見本で使うアイコンの大きさと余白の比率は、試作を見ながら調整するため仮置きのまま。
 
 ### フォーカスリング
 
@@ -88,22 +161,25 @@
 - 色: 通常の背景では Slate（`color.border.focus`）。**Slate の背景（`color.bg.inverse`）の上では Amber（`color.border.focus-inverse`）**。
 - 太さ: `border.width.focus`。要素との隙間: **`border.offset.focus`**（`outline-offset` に使う）。
 - 書き方: `outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--border-offset-focus);`（Slate の背景では色を `var(--color-border-focus-inverse)` にする）。
-- 隙間 `border.offset.focus` は、リーダー（AI）の判断で入れたもので、取り消し可（オーナーの承認待ち）。変更されたらこの記述も直す。
+- 硬い影の付いたボタンでも、フォーカスリングは影とは別に見えるように隙間を空ける。
 
-### 角丸・影
+### 角丸・枠線・影
 
-- 角丸は core の段階（`radius.none`、`radius.2`、`radius.4`、`radius.full`）だけを使う。**影なし**（`shadow.none`）。
-- portfolio テーマでは、用途ごとの角丸を theme の `radius.*` で決める。タグは `radius.tag`、ボタンなどの操作部品は `radius.control`、円形のプロフィール写真は `radius.avatar`。それ以外で角丸を付けない部品は core の `radius.none` を使う。
-- 段階にない角丸や、影を新しく足さない。1辺だけの境界線と角丸を組み合わせたカード装飾もしない。
-- 2026-12-17、オーナーが承認した方向「C+A 明朝・SP-3」に合わせて、角丸の段階を足した（`DECISIONS.md` を参照）。
+- 角丸は core の段階（`radius.none`、`radius.6`、`radius.8`、`radius.10`、`radius.12`、`radius.full`）を使う。`radius.2` と `radius.4` は H-9 より前の部品用で、新しい部品には使わない。
+- 用途ごとの角丸は、ボタンなどの操作部品が `type.radius.control`、カードが `type.radius.card`、ラベルが `type.radius.label`（theme の `radius.control` / `radius.tag` も同じ段階を指す）。円形のプロフィール写真は theme の `radius.avatar`。
+- 枠線の太さは、タイプの `type.border.frame` / `type.border.control` / `type.border.pane` を使う。色は `color.border.frame`。
+- 影は、下にずらした硬い影（`shadow.hard-sm`、`shadow.hard-md`）だけを使う。どちらを使うかはタイプの `type.shadow.*` で決まる。影を付けない場所は `shadow.none`。ぼかした影は使わない。
+- `box-shadow` には `var(--type-shadow-raised)` のようにトークン1つで書く。
+- 段階にない角丸や、トークンにない影を新しく足さない。1辺だけの境界線と角丸を組み合わせたカード装飾もしない。
 
 ### 書体・文字
 
-- 書体は4種類。日本語の本文・ボタンは `font.family.jp`、英語ステートメントや大きな数字は `font.family.latin`、ラベル・番号・メタ情報は `font.family.mono`、portfolio の見出しは `font.family.serif`（Noto Serif JP。2026-12-17 追加）。
-- 見出しの文字ロール（`display-hero`、`heading-*`）は `font.family.serif` を使う。欧文の大きな表示（`display-contact`、`display-numeral`）は `font.family.latin` のまま。
+- 書体は4種類。日本語の本文・ボタン・見出しは `font.family.jp`、英語ステートメントや大きな数字は `font.family.latin`、ラベル・番号・メタ情報は `font.family.mono`、明朝は `font.family.serif`（Noto Serif JP）。
+- **明朝は、ポートフォリオのメインのキャッチコピー（`display-hero`）だけに使う。** 章見出し（H2〜H4）を含むほかの見出しは、3タイプともゴシック（`type.font.heading`）。
+- 入口の大きいタイトルの書体は `type.font.hero` で決まる。
 - 文字は、できるだけ**文字ロール（`typography.*`）**を使い、書体・ウェイト・サイズ・行間・字間をばらばらに組み合わせない。
 - 日本語に欧文の文字組みを当てない。和文の字間は指定なしか詰めで、字間を広げるのは等幅のラベルだけ。語の途中で改行しない。
-- 文字の色に Amber を使わない。
+- 文字の色に Amber を使わない（装飾記号だけが例外）。
 
 ### 動き（モーション）
 
@@ -121,23 +197,27 @@
 情報の階層は**文字組み（タイポグラフィ）と余白の広さ**で作ることを基本とし、画面に置いてよい要素は次の範囲にとどめる。
 
 - テキスト（オーナーまたは仕様で提供された見出し・本文・ラベル）
-- 単色の背景（semantic トークンのみ）
-- オーナーまたは仕様で指定された画像・図表（グラフ、表など）
-- トークンで定義された区切り線（`border.width.*` と `color.border.*`）
-- 機能上必要な最小限のアイコン（外部リンクの矢印、開閉の chevron、検索の虫眼鏡など）
+- 単色の背景（semantic トークンのみ）と、入口・見せ場だけの薄いドット柄
+- オーナーまたは仕様で指定された画像・図表（グラフ、表など）と、入口や見せ場の線画イラスト
+- トークンで定義された枠線・区切り線（`type.border.*`、`border.width.*`、`color.border.*`）と、トークンで定義された硬い影
+- 機能上必要な最小限のアイコン（外部リンクの矢印、開閉の chevron、検索の虫眼鏡など）と、ヘッダー左のサービスアイコン
+- 薄いアンバーのラベルと、入口ラベル（赤い点つき）
 - 情報構造上カードが適している部品（一覧アイテムや指標のまとまりなど。余白埋めや見た目のための安易なカード化、全セクションの3カラムカード化はしない）
-- **デザインシステムのブランド要素（全テーマ共通）**
-  - **ブランドの芯**：Slate を基調にした配色と、Amber の差し色（塗りと線のみ、文字には使わない）
-  - **画面の入口と出口に集める表現**：明朝の見出し（`font.family.serif`）、方眼の背景、「+」付きの罫線
 
 #### 入口・本文・出口の使い分け
-明朝の見出し・方眼・「+」罫線は、**画面の入口（ヒーロー、アプリのヘッダーや画面タイトル、始めの画面など）と出口（フッターや締めくくりの部分）**に集め、**本文や操作の部分（記事の本文、データ、フォーム、操作パネル）**は飾らずに読ませ、使わせる。どの画面にも入口と出口があるものとして扱い、このルールを避ける目的でヒーローやフッターを省かない。
 
-- **ヒーローがあるページ（入口）**：白い方眼の背景に明朝の見出しを置く。Slate の塗りは重すぎるためヒーローには使わない。KPI などの大事な数字が白背景に埋もれないよう、文字の大きさと Amber の線で目立たせる。
-- **本文・操作の部分**：飾らず、白い背景で読ませ、使わせる。方眼や「+」付きの罫線などのブランド表現は本文や操作パネルへ広げない。
-- **フッター（出口）**：Slate の背景で、少し大きめにする。
+ドット柄・赤い点つきの入口ラベル・線画イラスト・装飾記号は、**画面の入口（ヒーロー、作業ツールの上部バーやプレビュー面など）と見せ場**に集め、**本文や操作の部分（記事の本文、データ、フォーム、作業ツールの作業欄）**は飾らずに読ませ、使わせる。
 
-ブランド要素であっても、**中身に合うか考えずに付けず、使う場所と量を絞る**。上の範囲にない装飾（指定外のピル型バッジ、背景のぼかし円・装飾 SVG・グラデーション・幾何学パターンなど）は、余白を埋める目的で足さない。必要だと判断した場合は、理由と案を出してオーナーの確認を取る。
+- **入口**：薄いドット柄の上に、入口ラベルと大きいタイトルを置く。メディアは装飾記号つきのゴシック、ポートフォリオは装飾記号なしの明朝。
+- **本文・操作の部分**：飾らず、白い背景で読ませ、使わせる。
+- **出口（フッター）**：ポートフォリオは Slate の背景を維持する。メディアと作業ツールは白地に濃紺の上線。
+
+ブランド要素であっても、**中身に合うか考えずに付けず、使う場所と量を絞る**。上の範囲にない装飾（指定外のピル型バッジ、背景のぼかし円・装飾 SVG・グラデーションなど）は、余白を埋める目的で足さない。必要だと判断した場合は、理由と案を出してオーナーの確認を取る。
+
+### 画面幅
+
+- SP の基準幅は **390px**（`size.canvas.mobile`）。部品や画面を確認するときは、390px を基準にし、**375px でも崩れないかを確かめる**。
+- ブレークポイントはトークンに入れない（従来どおり）。
 
 ### 番号・英語ラベル・図番号の使い分け
 
@@ -159,14 +239,17 @@
 | ウェイト | `--font-weight-*` | `extralight` / `light` / `regular` / `medium` / `bold` |
 | 行間 | `--font-line-height-*` | 用途名で並ぶ（`base`、`body`、`lead`、`chapter` など）。`*-mobile` はモバイル用。`auto` はボタンや Nav など |
 | 字間 | `--font-letter-spacing-*` | 詰める（`tight*`）、指定なし（`normal`）、等幅ラベル用（`mono-*`）など。`*-mobile` はモバイル用 |
-| 角丸 | `--radius-none` / `--radius-2` / `--radius-4` / `--radius-full` | 角丸の段階。`none` は角丸なし、`full` は完全な円・カプセル。どの部品に使うかはテーマ側で決める |
-| 影 | `--shadow-none` | 影なし |
+| 角丸 | `--radius-none` / `--radius-6` / `--radius-8` / `--radius-10` / `--radius-12` / `--radius-full` | 角丸の段階。`none` は角丸なし、`full` は完全な円・カプセル。`--radius-2` / `--radius-4` は H-9 より前の部品用 |
+| 線の太さ（枠） | `--border-width-hairline` / `--border-width-bold` | 細い枠線（`--border-width-icon-stroke` と同じ太さ）、太い枠線（`--border-width-focus` と同じ太さ）。どのタイプで使うかはタイプ側で決める |
+| 影 | `--shadow-none` / `--shadow-hard-sm` / `--shadow-hard-md` | 影なし、控えめな硬い影（ポートフォリオ）、硬い影（メディア・作業ツールのボタン）。硬い影の色は theme の `--color-shadow-hard` |
+| ドット柄 | `--pattern-dot-radius` / `--pattern-dot-gap` | ドットの半径と間隔 |
+| サービスアイコン | `--size-icon-header` | ヘッダー左のサービスアイコンの大きさ |
 | 線の太さ | `--border-width-default` / `-icon-stroke` / `-focus` | 区切り線・罫線・タグ枠、アイコンの線、フォーカスリングの太さ |
 | フォーカスの隙間 | `--border-offset-focus` | フォーカスリングと要素の間の隙間 |
 | モーションの時間 | `--motion-duration-hover` / `-hover-slow` / `-count-up-min` / `-count-up-max` | ホバー、FAQ の開閉・スクロール、カウントアップの下限・上限 |
 | イージング | `--motion-easing-out` / `-emphasis` | 標準の動き、カウントアップなど強調する動き |
 | 移動量・不透明度 | `--motion-distance-hover-max` / `--motion-opacity-dimmed` | ホバー時の移動量の上限、リスト行ホバー時に他の行を薄くする不透明度 |
-| サイズ | `--size-canvas-*` / `--size-gutter-*` / `--size-container-desktop` | カンプの画面幅、左右余白、本文の最大幅 |
+| サイズ | `--size-canvas-*` / `--size-gutter-*` / `--size-container-desktop` | カンプの画面幅、左右余白、本文の最大幅。SP の基準幅は `size.canvas.mobile`（390px）。確認は 390px を基準にし、375px でも行う |
 | ブレークポイント | （なし） | トークンに入れない方針。切り替え幅は実装のときに決め、決まったら記録する |
 
 ### theme（`build/css/theme-portfolio.css`）
@@ -175,21 +258,36 @@
 |---|---|---|
 | primitive | `--color-primitive-*` | semantic の素材。**直接使わない** |
 | ブランド | `--color-brand-primary` | ブランドの主色。用途が決まっているときは text / icon / bg の semantic を優先する |
-| 背景 | `--color-bg-default` / `-surface` / `-inverse` / `-accent` / `-accent-weak` / `-action-hover` | 基本の背景、面（開いた事例など）、暗い背景（Contact・Footer）、アクセントの塗り（CTA）、弱いアクセントの面、操作できる塗りボタンのホバー |
+| 背景 | `--color-bg-default` / `-surface` / `-inverse` / `-accent` / `-accent-weak` / `-action-hover` | 基本の背景、面（開いた事例など）、暗い背景（Contact・Footer）、アクセントの塗り（CTA）、弱いアクセントの面、Primary ボタンのホバー（濃紺） |
 | 文字 | `--color-text-primary` / `-secondary` / `-muted` / `-accent` / `-on-accent` / `-inverse` / `-inverse-muted` | 見出し・本文、説明文、ラベル・番号、章ラベルなどの強調、アクセントの塗りの上の文字、暗い背景の文字と補助文字 |
 | 線 | `--color-border-strong` / `-default` / `-subtle` / `-inverse` / `-focus` / `-focus-inverse` | セクション上端・リスト罫線、弱い罫線、さらに弱い罫線、暗い背景の上の線、フォーカスリング、Slate の背景の上のフォーカスリング |
 | アクセント | `--color-accent-fill` / `-line` / `-icon` | Amber。下線マーカーやブランドマーク、線、アクティブ状態のアイコンやドット（4章のルールに従う） |
 | アイコン | `--color-icon-default` | 通常のアイコン |
 | バー | `--color-bar-track` / `-practice` / `-learning` | スキルバーの土台、Practice 区分、Learning 区分 |
-| 書体 | `--font-family-jp` / `-latin` / `-mono` / `-serif` | 日本語（本文・ボタン）、欧文、等幅、見出しの明朝（`serif`） |
-| 角丸（用途別） | `--radius-tag` / `--radius-control` / `--radius-avatar` | portfolio テーマでの使い分け。core の段階（`--radius-2` / `--radius-4` / `--radius-full`）を参照する |
+| 書体 | `--font-family-jp` / `-latin` / `-mono` / `-serif` | 日本語（本文・ボタン・見出し）、欧文、等幅、ポートフォリオのキャッチコピーの明朝（`serif`） |
 | 文字ロール | `--typography-<ロール>-*` | 下の表 |
+| 角丸（用途別） | `--radius-tag` / `--radius-control` / `--radius-avatar` | portfolio テーマでの使い分け。core の段階（`--radius-full` / `--radius-8`）を参照する |
+| 枠・影・ラベルなどの色（H-9） | `--color-border-frame` / `--color-shadow-hard` / `--color-bg-label` / `--color-bg-pattern` / `--color-pattern-dot` / `--color-mark-dot` / `--color-accent-symbol` / `--color-bg-icon` / `--color-icon-brand` | 濃紺の枠、硬い影、薄いアンバーのラベル、ドット柄の地と点、赤い点、装飾記号、サービスアイコンの地と線画 |
+
+### type（`build/css/type-<名前>.css`）
+
+`[data-product-type="<名前>"]` に効く。3タイプとも同じ名前を持つ。
+
+| カテゴリ | CSS 変数 | 用途 |
+|---|---|---|
+| 枠線 | `--type-border-frame` / `--type-border-control` / `--type-border-pane` | カード・ヘッダーの枠、ボタンの枠、作業欄の仕切り |
+| 影 | `--type-shadow-raised` / `--type-shadow-control` / `--type-shadow-pane` | カードの影、ボタンの影、作業欄の影（付けない） |
+| 角丸 | `--type-radius-card` / `--type-radius-control` / `--type-radius-label` | カード、操作部品、ラベル |
+| 書体 | `--type-font-heading` / `--type-font-hero` | 見出し（H2〜H4）、入口の大きいタイトル |
+| フッター | `--type-footer-background` / `--type-footer-border` | フッターの背景と上端の線 |
 
 ### 文字ロール（`typography.*`）
 
 | ロール | 用途の目安 |
 |---|---|
-| `display-hero` | Hero の日本語ステートメント |
+| `display-hero` | ポートフォリオのメインのキャッチコピー（明朝） |
+| `display-service` | サービス・メディア名の大きいタイトル（ゴシック、PC）。サイズは `font.size.48` |
+| `display-service-mobile` | SP のサービス・メディア名の大きいタイトル（ゴシック）。サイズは `font.size.30` |
 | `display-contact` | Contact の大きな欧文 |
 | `display-numeral` | Hero の大きな数字 |
 | `heading-chapter` | 章タイトル |
@@ -211,8 +309,8 @@ AI が未確定の要素をその場で補完して崩れるのを防ぐため�
 
 | カテゴリ | 確定しているもの | まだ無いもの（勝手に作らない） |
 |---|---|---|
-| トークン | `core`（余白・文字サイズ・ウェイト・行間・字間・角丸段階・影なし・線・モーション・サイズ）、`theme: portfolio`（色・書体・文字ロール・用途別角丸） | `portfolio` 以外のテーマ（`solalu`、データ可視化・汎用アプリ用テーマなど）、データ可視化用の複数系列カラー・状態色スケール |
-| 部品（コンポーネント） | Figma「Ogino Design System」上のポートフォリオ基準部品のみ（Button、TextLink、Tag、ChapterLabel、ChapterHeading、NavItem、HeaderNav、StatCounter、SkillBar、WorkCard、FaqAccordion、Footer、CtaFooter） | **コード上の確定済み部品はすべて未実装**。データ操作・表示系の部品（タブ、検索・絞り込み入力、チェックボックス、ページネーション、折りたたみ詳細、ツールチップ、ローディング／空状態／エラー表示など） |
+| トークン | `core`（余白・文字サイズ・ウェイト・行間・字間・角丸段階・硬い影・線・ドット柄・モーション・サイズ）、`theme: portfolio`（色・書体・文字ロール・用途別角丸）、`type: media / portfolio / tool`（枠線・影・角丸・書体・フッター） | `portfolio` 以外のテーマ（`solalu`、データ可視化・汎用アプリ用テーマなど）、データ可視化用の複数系列カラー・状態色スケール |
+| 部品（コンポーネント） | 新ブランド方向性の部品集はこれから作る（旧 H-8 の部品集は記録として残す）。旧基準の部品として、Figma「Ogino Design System」上のポートフォリオ基準部品（Button、TextLink、Tag、ChapterLabel、ChapterHeading、NavItem、HeaderNav、StatCounter、SkillBar、WorkCard、FaqAccordion、Footer、CtaFooter） | **コード上の確定済み部品はすべて未実装**。データ操作・表示系の部品（タブ、検索・絞り込み入力、チェックボックス、ページネーション、折りたたみ詳細、ツールチップ、ローディング／空状態／エラー表示など） |
 | レイアウトとブレークポイント | カンプ由来の参考画面幅・左右余白・最大幅トークン | 正式なブレークポイント定義、ダッシュボード・マルチカラム用のグリッド仕様、狭い画面（タブレット・スマホ）での列の畳み方・横スクロール・折り返しの共通ルール |
 | グラフ・表・図のパネル | （なし） | 棒グラフ、円・ドーナツグラフ、折れ線グラフ、比較表、データテーブル、凡例、出典・注記ブロック、図版パネルの仕様全般 |
 
@@ -252,12 +350,16 @@ AI が未確定の要素をその場で補完して崩れるのを防ぐため�
 
 ### ブランドとデザイン
 
-- [ ] Amber の使い方（4章）と承認済みの例外3か所を守っている
+- [ ] Amber の使い方（4章）と承認済みの例外（3か所と、タイトルの装飾記号）を守っている
+- [ ] 装飾記号は、ヒーローの大きいタイトルと作業ツールの上部バーだけに付け、`aria-hidden="true"` を付けている
+- [ ] 明朝はポートフォリオのメインのキャッチコピーだけに使っている
+- [ ] 「+」罫線を使っていない
 - [ ] フォーカスリングの色・太さ・隙間（4章）を守っている
-- [ ] 角丸は core の段階と、テーマの用途別トークン（`radius.tag` / `radius.control` / `radius.avatar`）だけを使い、影を足していない
+- [ ] 角丸・枠線・影は、core の段階とタイプのトークン（`type.radius.*` / `type.border.*` / `type.shadow.*`）だけを使い、ぼかした影を足していない
+- [ ] タイプに合う `data-product-type` を付け、枠線・影・角丸をタイプの変数で書いている
 - [ ] `docs/ai-review-criteria.md` のチェックリスト（デザイン、ライティング、CSS、HTML、JavaScript）をすべて確認した
 - [ ] 「まだ無いもの」（6章）に該当する部品・レイアウト・グラフ・表を、オーナー確認なしで自作していない
-- [ ] 明朝見出し・方眼・「+」罫線は画面の入口と出口に集め、本文や操作の部分は白い背景で飾らず読ませ・使わせている（ヒーローがあるページでは白い方眼＋明朝見出しで Slate の塗りを使わず、フッターは Slate 背景で少し大きめにしている）。章番号・英語ラベル・図番号は意味があるときだけ付けている
+- [ ] ドット柄・入口ラベル・線画イラスト・装飾記号は入口と見せ場に集め、本文や操作の部分は白い背景で飾らず読ませ・使わせている（ポートフォリオのドット柄は最初の画面だけ、作業ツールの飾りは上部バー・ボタン・選択中の表示だけ）。フッターはタイプの指定（ポートフォリオは Slate、メディアと作業ツールは白地に濃紺の上線）に合っている。章番号・英語ラベル・図番号は意味があるときだけ付けている
 - [ ] 共有スキル `ai-slop` の仕上げチェックと日本語コピーの語彙点検を通した
 - [ ] ルールで禁止した表現が、部品の選択肢（variant）やスタイルの候補に残ったままになっていない
 

@@ -1,4 +1,4 @@
-// 生成した CSS の値が、元の JSON と一致しているかを確かめる（「値は変えない」の検査）。
+// 生成した CSS の値が、元の JSON（core、themes、types）と一致しているかを確かめる（「値は変えない」の検査）。
 // 値の形式の変換は ms→s、色の大文字 hex、cubicBezier→cubic-bezier()、参照→var(--...) だけ。
 
 import { readFile, readdir } from "node:fs/promises";
@@ -51,6 +51,9 @@ const checks = [
   ...(await readdir(path.join(root, "tokens/themes")))
     .filter((f) => f.endsWith(".json"))
     .map((f) => [`tokens/themes/${f}`, `build/css/theme-${f.replace(/\.json$/, "")}.css`]),
+  ...(await readdir(path.join(root, "tokens/types")).catch(() => []))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => [`tokens/types/${f}`, `build/css/type-${f.replace(/\.json$/, "")}.css`]),
 ];
 
 let count = 0;

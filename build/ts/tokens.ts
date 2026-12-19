@@ -107,17 +107,25 @@ export const coreValues = {
   radius: {
     "2": "2px",
     "4": "4px",
+    "6": "6px",
+    "8": "8px",
+    "10": "10px",
+    "12": "12px",
     none: "0px",
     full: "9999px",
   },
   shadow: {
     none: "none",
+    "hard-sm": "0 2px 0 var(--color-shadow-hard)",
+    "hard-md": "0 3px 0 var(--color-shadow-hard)",
   },
   border: {
     width: {
       default: "1px",
       "icon-stroke": "1.5px",
       focus: "2px",
+      hairline: "1.5px",
+      bold: "2px",
     },
     offset: {
       focus: "2px",
@@ -152,6 +160,15 @@ export const coreValues = {
     },
     container: {
       desktop: "1312px",
+    },
+    icon: {
+      header: "30px",
+    },
+  },
+  pattern: {
+    dot: {
+      radius: "1px",
+      gap: "14px",
     },
   },
 } as const;
@@ -258,17 +275,25 @@ export const coreVars = {
   radius: {
     "2": "var(--radius-2)",
     "4": "var(--radius-4)",
+    "6": "var(--radius-6)",
+    "8": "var(--radius-8)",
+    "10": "var(--radius-10)",
+    "12": "var(--radius-12)",
     none: "var(--radius-none)",
     full: "var(--radius-full)",
   },
   shadow: {
     none: "var(--shadow-none)",
+    "hard-sm": "var(--shadow-hard-sm)",
+    "hard-md": "var(--shadow-hard-md)",
   },
   border: {
     width: {
       default: "var(--border-width-default)",
       "icon-stroke": "var(--border-width-icon-stroke)",
       focus: "var(--border-width-focus)",
+      hairline: "var(--border-width-hairline)",
+      bold: "var(--border-width-bold)",
     },
     offset: {
       focus: "var(--border-offset-focus)",
@@ -304,6 +329,15 @@ export const coreVars = {
     container: {
       desktop: "var(--size-container-desktop)",
     },
+    icon: {
+      header: "var(--size-icon-header)",
+    },
+  },
+  pattern: {
+    dot: {
+      radius: "var(--pattern-dot-radius)",
+      gap: "var(--pattern-dot-gap)",
+    },
   },
 } as const;
 
@@ -319,8 +353,8 @@ export const themeValues = {
       },
     },
     radius: {
-      tag: "2px",
-      control: "4px",
+      tag: "9999px",
+      control: "8px",
       avatar: "9999px",
     },
     color: {
@@ -341,11 +375,20 @@ export const themeValues = {
           "700": "#364456",
         },
         amber: {
+          "100": "#FEF3C7",
           "500": "#EDA318",
+        },
+        ink: "#1E293B",
+        red: {
+          "500": "#D9383A",
+        },
+        pattern: {
+          bg: "#F8F9FA",
+          dot: "#DCE1E7",
         },
       },
       brand: {
-        primary: "#364456",
+        primary: "#1E293B",
       },
       bg: {
         default: "#FFFFFF",
@@ -353,11 +396,15 @@ export const themeValues = {
         inverse: "#364456",
         accent: "#EDA318",
         "accent-weak": "#E8EBEE",
-        "action-hover": "#111111",
+        "action-hover": "#1E293B",
+        label: "#FEF3C7",
+        pattern: "#F8F9FA",
+        icon: "#EDA318",
+        "nav-pressed": "#FEF3C7",
       },
       text: {
-        primary: "#111111",
-        secondary: "#3A3A3A",
+        primary: "#1E293B",
+        secondary: "#364456",
         muted: "#6E6E6E",
         accent: "#364456",
         "on-accent": "#111111",
@@ -365,25 +412,37 @@ export const themeValues = {
         "inverse-muted": "#B8B8B8",
       },
       border: {
-        strong: "#111111",
+        strong: "#1E293B",
         default: "#D6D6D6",
         subtle: "#EAEAEA",
         inverse: "#B8B8B8",
         focus: "#364456",
         "focus-inverse": "#EDA318",
+        frame: "#1E293B",
       },
       accent: {
         fill: "#EDA318",
         line: "#EDA318",
         icon: "#EDA318",
+        symbol: "#EDA318",
       },
       icon: {
-        default: "#364456",
+        default: "#1E293B",
+        brand: "#1E293B",
       },
       bar: {
         track: "#EAEAEA",
         practice: "#3A3A3A",
         learning: "#D6D6D6",
+      },
+      shadow: {
+        hard: "#1E293B",
+      },
+      pattern: {
+        dot: "#DCE1E7",
+      },
+      mark: {
+        dot: "#D9383A",
       },
     },
     typography: {
@@ -409,33 +468,33 @@ export const themeValues = {
         letterSpacing: "-0.06em",
       },
       "heading-chapter": {
-        fontFamily: "'Noto Serif JP', serif",
+        fontFamily: "'IBM Plex Sans JP'",
         fontWeight: 700,
         fontSize: "104px",
         lineHeight: 1.1,
         letterSpacing: "-0.01em",
       },
       "heading-subsection": {
-        fontFamily: "'Noto Serif JP', serif",
+        fontFamily: "'IBM Plex Sans JP'",
         fontWeight: 700,
         fontSize: "32px",
         lineHeight: 1.3,
       },
       "heading-list": {
-        fontFamily: "'Noto Serif JP', serif",
+        fontFamily: "'IBM Plex Sans JP'",
         fontWeight: 500,
         fontSize: "22px",
         lineHeight: 1.4,
       },
       "heading-case": {
-        fontFamily: "'Noto Serif JP', serif",
+        fontFamily: "'IBM Plex Sans JP'",
         fontWeight: 500,
         fontSize: "24px",
         lineHeight: 1.4,
         letterSpacing: "0.01em",
       },
       "heading-faq": {
-        fontFamily: "'Noto Serif JP', serif",
+        fontFamily: "'IBM Plex Sans JP'",
         fontWeight: 500,
         fontSize: "20px",
         lineHeight: 1.5,
@@ -482,6 +541,18 @@ export const themeValues = {
         lineHeight: 1.4,
         letterSpacing: "0.06em",
       },
+      "display-service": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 700,
+        fontSize: "48px",
+        lineHeight: 1.2,
+      },
+      "display-service-mobile": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 700,
+        fontSize: "30px",
+        lineHeight: 1.2,
+      },
     },
   },
 } as const;
@@ -519,7 +590,16 @@ export const themeVars = {
           "700": "var(--color-primitive-slate-700)",
         },
         amber: {
+          "100": "var(--color-primitive-amber-100)",
           "500": "var(--color-primitive-amber-500)",
+        },
+        ink: "var(--color-primitive-ink)",
+        red: {
+          "500": "var(--color-primitive-red-500)",
+        },
+        pattern: {
+          bg: "var(--color-primitive-pattern-bg)",
+          dot: "var(--color-primitive-pattern-dot)",
         },
       },
       brand: {
@@ -532,6 +612,10 @@ export const themeVars = {
         accent: "var(--color-bg-accent)",
         "accent-weak": "var(--color-bg-accent-weak)",
         "action-hover": "var(--color-bg-action-hover)",
+        label: "var(--color-bg-label)",
+        pattern: "var(--color-bg-pattern)",
+        icon: "var(--color-bg-icon)",
+        "nav-pressed": "var(--color-bg-nav-pressed)",
       },
       text: {
         primary: "var(--color-text-primary)",
@@ -549,19 +633,31 @@ export const themeVars = {
         inverse: "var(--color-border-inverse)",
         focus: "var(--color-border-focus)",
         "focus-inverse": "var(--color-border-focus-inverse)",
+        frame: "var(--color-border-frame)",
       },
       accent: {
         fill: "var(--color-accent-fill)",
         line: "var(--color-accent-line)",
         icon: "var(--color-accent-icon)",
+        symbol: "var(--color-accent-symbol)",
       },
       icon: {
         default: "var(--color-icon-default)",
+        brand: "var(--color-icon-brand)",
       },
       bar: {
         track: "var(--color-bar-track)",
         practice: "var(--color-bar-practice)",
         learning: "var(--color-bar-learning)",
+      },
+      shadow: {
+        hard: "var(--color-shadow-hard)",
+      },
+      pattern: {
+        dot: "var(--color-pattern-dot)",
+      },
+      mark: {
+        dot: "var(--color-mark-dot)",
       },
     },
     typography: {
@@ -660,6 +756,187 @@ export const themeVars = {
         lineHeight: "var(--typography-label-mono-strong-line-height)",
         letterSpacing: "var(--typography-label-mono-strong-letter-spacing)",
       },
+      "display-service": {
+        fontFamily: "var(--typography-display-service-font-family)",
+        fontWeight: "var(--typography-display-service-font-weight)",
+        fontSize: "var(--typography-display-service-font-size)",
+        lineHeight: "var(--typography-display-service-line-height)",
+      },
+      "display-service-mobile": {
+        fontFamily: "var(--typography-display-service-mobile-font-family)",
+        fontWeight: "var(--typography-display-service-mobile-font-weight)",
+        fontSize: "var(--typography-display-service-mobile-font-size)",
+        lineHeight: "var(--typography-display-service-mobile-line-height)",
+      },
+    },
+  },
+} as const;
+
+// ---- type（プロダクトの3タイプ） --------------------------------------------
+export const typeValues = {
+  media: {
+    type: {
+      border: {
+        frame: "2px",
+        control: "2px",
+        pane: "2px",
+      },
+      shadow: {
+        raised: "0 3px 0 var(--color-shadow-hard)",
+        control: "0 3px 0 var(--color-shadow-hard)",
+        pane: "none",
+      },
+      radius: {
+        card: "12px",
+        control: "8px",
+        label: "9999px",
+      },
+      font: {
+        heading: "'IBM Plex Sans JP'",
+        hero: "'IBM Plex Sans JP'",
+      },
+      footer: {
+        background: "#FFFFFF",
+        border: "#1E293B",
+      },
+    },
+  },
+  portfolio: {
+    type: {
+      border: {
+        frame: "1.5px",
+        control: "1.5px",
+        pane: "1.5px",
+      },
+      shadow: {
+        raised: "0 2px 0 var(--color-shadow-hard)",
+        control: "0 2px 0 var(--color-shadow-hard)",
+        pane: "none",
+      },
+      radius: {
+        card: "10px",
+        control: "8px",
+        label: "9999px",
+      },
+      font: {
+        heading: "'IBM Plex Sans JP'",
+        hero: "'Noto Serif JP', serif",
+      },
+      footer: {
+        background: "#364456",
+        border: "#B8B8B8",
+      },
+    },
+  },
+  tool: {
+    type: {
+      border: {
+        frame: "2px",
+        control: "2px",
+        pane: "1.5px",
+      },
+      shadow: {
+        raised: "0 3px 0 var(--color-shadow-hard)",
+        control: "0 3px 0 var(--color-shadow-hard)",
+        pane: "none",
+      },
+      radius: {
+        card: "12px",
+        control: "8px",
+        label: "9999px",
+      },
+      font: {
+        heading: "'IBM Plex Sans JP'",
+        hero: "'IBM Plex Sans JP'",
+      },
+      footer: {
+        background: "#FFFFFF",
+        border: "#1E293B",
+      },
+    },
+  },
+} as const;
+
+export const typeVars = {
+  media: {
+    type: {
+      border: {
+        frame: "var(--type-border-frame)",
+        control: "var(--type-border-control)",
+        pane: "var(--type-border-pane)",
+      },
+      shadow: {
+        raised: "var(--type-shadow-raised)",
+        control: "var(--type-shadow-control)",
+        pane: "var(--type-shadow-pane)",
+      },
+      radius: {
+        card: "var(--type-radius-card)",
+        control: "var(--type-radius-control)",
+        label: "var(--type-radius-label)",
+      },
+      font: {
+        heading: "var(--type-font-heading)",
+        hero: "var(--type-font-hero)",
+      },
+      footer: {
+        background: "var(--type-footer-background)",
+        border: "var(--type-footer-border)",
+      },
+    },
+  },
+  portfolio: {
+    type: {
+      border: {
+        frame: "var(--type-border-frame)",
+        control: "var(--type-border-control)",
+        pane: "var(--type-border-pane)",
+      },
+      shadow: {
+        raised: "var(--type-shadow-raised)",
+        control: "var(--type-shadow-control)",
+        pane: "var(--type-shadow-pane)",
+      },
+      radius: {
+        card: "var(--type-radius-card)",
+        control: "var(--type-radius-control)",
+        label: "var(--type-radius-label)",
+      },
+      font: {
+        heading: "var(--type-font-heading)",
+        hero: "var(--type-font-hero)",
+      },
+      footer: {
+        background: "var(--type-footer-background)",
+        border: "var(--type-footer-border)",
+      },
+    },
+  },
+  tool: {
+    type: {
+      border: {
+        frame: "var(--type-border-frame)",
+        control: "var(--type-border-control)",
+        pane: "var(--type-border-pane)",
+      },
+      shadow: {
+        raised: "var(--type-shadow-raised)",
+        control: "var(--type-shadow-control)",
+        pane: "var(--type-shadow-pane)",
+      },
+      radius: {
+        card: "var(--type-radius-card)",
+        control: "var(--type-radius-control)",
+        label: "var(--type-radius-label)",
+      },
+      font: {
+        heading: "var(--type-font-heading)",
+        hero: "var(--type-font-hero)",
+      },
+      footer: {
+        background: "var(--type-footer-background)",
+        border: "var(--type-footer-border)",
+      },
     },
   },
 } as const;
@@ -671,3 +948,7 @@ export type CoreVars = typeof coreVars;
 export type ThemeValues<T extends ThemeName = ThemeName> = (typeof themeValues)[T];
 export type ThemeVars<T extends ThemeName = ThemeName> = (typeof themeVars)[T];
 export const themeNames = ["portfolio"] as const satisfies readonly ThemeName[];
+export type ProductTypeName = keyof typeof typeValues;
+export type TypeValues<T extends ProductTypeName = ProductTypeName> = (typeof typeValues)[T];
+export type TypeVars<T extends ProductTypeName = ProductTypeName> = (typeof typeVars)[T];
+export const typeNames = ["media","portfolio","tool"] as const satisfies readonly ProductTypeName[];

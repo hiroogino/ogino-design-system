@@ -1,8 +1,12 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { themeNames } from "../build/ts/tokens";
-// core を先に、theme を後に読み込む（theme の文字ロールが core の変数を参照するため）
+// core → theme → type の順に読み込む（theme の文字ロールが core の変数を参照するため）
 import "../build/css/core.css";
 import "../build/css/theme-portfolio.css";
+// タイプ（media / portfolio / tool）。data-product-type を付けた要素にだけ効く
+import "../build/css/type-media.css";
+import "../build/css/type-portfolio.css";
+import "../build/css/type-tool.css";
 import "./docs.css";
 
 const defaultTheme = themeNames[0];

@@ -10,19 +10,23 @@
 
 ## 構成
 
-トークンは2層に分けている。
+トークンは3層に分けている（type は 2026-12-19 の H-9 で追加）。
 
 | 層 | 置き場所 | 中身 | 生成物 |
 |---|---|---|---|
 | core | `tokens/core.json` | 全アプリ共通。余白、文字サイズ、行間、字間、ウェイト、角丸、影、線の太さ、モーション、サイズ | `build/css/core.css` |
 | theme | `tokens/themes/<名前>.json` | アプリごと。色（primitive と semantic）、書体、文字ロール（typography） | `build/css/theme-<名前>.css` |
+| type | `tokens/types/<名前>.json` | プロダクトの種類ごと（`media` / `portfolio` / `tool`）。枠線の太さ、硬い影、カードの角丸、見出しの書体、フッターの色 | `build/css/type-<名前>.css` |
 
-TypeScript の定数は、core と全テーマをまとめて `build/ts/tokens.ts` に出る。
+TypeScript の定数は、core と全テーマ・全タイプをまとめて `build/ts/tokens.ts` に出る。
 
 ```
 tokens/
   core.json                  全アプリ共通
   themes/portfolio.json      portfolio（Amber ＆ Slate）
+  types/media.json           メディア
+  types/portfolio.json       ポートフォリオ
+  types/tool.json            作業ツール
 scripts/
   build-tokens.mjs           生成スクリプト（Style Dictionary の設定を含む）
   check-values.mjs           生成した CSS の値が JSON と一致するかの検査
@@ -30,6 +34,9 @@ scripts/
 build/                       生成物（コミットしてある。手で編集しない）
   css/core.css
   css/theme-portfolio.css
+  css/type-media.css
+  css/type-portfolio.css
+  css/type-tool.css
   ts/tokens.ts
 docs/ai-review-criteria.md   AI 出力レビュー基準
 .storybook/                  Storybook の設定（main.ts、preview.ts、書体の読み込み、Docs 用の CSS）
@@ -52,12 +59,15 @@ theme の semantic な色は、`color.bg.default`、`color.text.primary`、`colo
 
 ## 使い方
 
-CSS は **core を先に、theme を後に** 読み込む。theme の文字ロール（`--typography-*`）が core の変数（`--font-size-84` など）を参照しているため。
+CSS は **core → theme → type の順**に読み込む。theme の文字ロール（`--typography-*`）が core の変数（`--font-size-84` など）を参照しているため。
 
 ```
 build/css/core.css             :root に core の CSS 変数
 build/css/theme-portfolio.css  :where(:root), [data-theme="portfolio"] にテーマの CSS 変数
+build/css/type-media.css       [data-product-type="media"] にタイプの CSS 変数（portfolio / tool も同じ）
 ```
+
+タイプの CSS は `data-product-type` を付けた要素の中だけに効く。例: `<html data-theme="portfolio" data-product-type="media">`。
 
 theme の CSS は、テーマを1つだけ使うアプリでは `:root` に効く。`<html data-theme="portfolio">` のように属性を付けると、その要素の中ではその属性のテーマが必ず勝つ（`:where(:root)` は詳細度が 0 のため）。1つのページで複数のテーマを使うときに使える。
 
@@ -66,7 +76,7 @@ theme の CSS は、テーマを1つだけ使うアプリでは `:root` に効�
 - 余白・文字サイズ・線の太さ: `16px`（rem には変換しない）
 - 行間: 無単位（`1.4`）／ 字間: `em`（`0.06em`）／ 時間: 秒（`0.2s`）
 - 色: 大文字の hex（`#EDA318`）
-- アンバー `#EDA318` は塗りと線だけに使い、文字には使わない。白い背景の上では装飾だけにして、意味のあるアイコンは Slate `#364456` の背景の上で使う（`docs/ai-review-criteria.md` の5）
+- アンバー `#EDA318` はボタンの塗り、塗りの強調、下線、サービスタイトルの装飾記号に使い、本文の文字には使わない（装飾記号は例外。H-9）。白い背景の上では装飾だけにして、意味のあるアイコンは Slate `#364456` の背景の上で使う（`docs/ai-review-criteria.md` の5）
 
 ### Next.js のアプリで使う
 

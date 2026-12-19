@@ -15,14 +15,15 @@ import { CoreTable } from "./_blocks/docs-blocks";
 
 ## 角丸
 
-角丸の段階です。`none`（角丸なし）に加えて、2026-12-17 に `2`、`4`、`full`（完全な円・カプセル）を足しました。
+角丸の段階です。`none`（角丸なし）に加えて、2026-12-17 に `2`、`4`、`full`（完全な円・カプセル）を、2026-12-19 の新ブランド方向性（H-9）で `6`、`8`、`10`、`12` を足しました。`2` と `4` は H-9 より前の部品用です。
 
-core は段階だけを持ち、どの部品にどの段階を使うかはテーマごとに決めます。portfolio テーマでの使い分けは次のとおりです。
+core は段階だけを持ち、どの部品にどの段階を使うかはテーマとタイプごとに決めます。使い分けは次のとおりです。
 
-| 用途 | theme のトークン | CSS 変数 | 参照する core の段階 |
+| 用途 | トークン | CSS 変数 | 参照する core の段階 |
 |---|---|---|---|
-| タグ | `radius.tag` | `--radius-tag` | `radius.2` |
-| ボタンなどの操作部品 | `radius.control` | `--radius-control` | `radius.4` |
+| ラベル（タグ・バッジ） | `radius.tag` / `type.radius.label` | `--radius-tag` / `--type-radius-label` | `radius.full` |
+| ボタンなどの操作部品 | `radius.control` / `type.radius.control` | `--radius-control` / `--type-radius-control` | `radius.8` |
+| カード | `type.radius.card` | `--type-radius-card` | メディア・作業ツールは `radius.12`、ポートフォリオは `radius.10` |
 | 円形のプロフィール写真 | `radius.avatar` | `--radius-avatar` | `radius.full` |
 | 角丸を付けない部品 | （core を直接使う） | `--radius-none` | `radius.none` |
 
@@ -30,7 +31,15 @@ core は段階だけを持ち、どの部品にどの段階を使うかはテー
 
 ## 影
 
+`shadow.none`（影なし）と、下にずらした硬い影 `shadow.hard-sm`（ポートフォリオ）・`shadow.hard-md`（メディア、作業ツールのボタン）があります。硬い影の色は `--color-shadow-hard` です。どの影を使うかはタイプの `--type-shadow-*` で決まります。
+
 <CoreTable group="shadow" />
+
+## ドット柄
+
+入口や見せ場だけに置く薄いドット柄の寸法です。色は `--color-bg-pattern` と `--color-pattern-dot` です。
+
+<CoreTable group="pattern.dot" />
 
 ## 線
 

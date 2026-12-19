@@ -30,3 +30,15 @@
     margin-top: 0;
   }
 }
+
+.h {
+  box-shadow: 0 3px 0 var(--color-shadow-hard);
+}
+
+.i {
+  background-image: radial-gradient(circle, #dce1e7 1px, transparent 1.2px);
+}
+
+.j {
+  border-radius: 12px;
+}

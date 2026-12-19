@@ -1,0 +1,80 @@
+{
+  "$description": "type: portfolio。信頼感を優先して 1.5px の細い線と控えめな影。メインのキャッチコピーだけ明朝（2026-12-19 H-9）",
+  "type": {
+    "border": {
+      "frame": {
+        "$value": "{border.width.hairline}",
+        "$type": "dimension",
+        "$description": "カード・ヘッダーなどの枠線の太さ"
+      },
+      "control": {
+        "$value": "{border.width.hairline}",
+        "$type": "dimension",
+        "$description": "ボタンの枠線の太さ"
+      },
+      "pane": {
+        "$value": "{border.width.hairline}",
+        "$type": "dimension",
+        "$description": "作業欄どうしの仕切りの太さ（作業ツール以外は枠と同じ）"
+      }
+    },
+    "shadow": {
+      "raised": {
+        "$value": "{shadow.hard-sm}",
+        "$type": "other",
+        "$description": "カードの硬い影"
+      },
+      "control": {
+        "$value": "{shadow.hard-sm}",
+        "$type": "other",
+        "$description": "ボタンの硬い影"
+      },
+      "pane": {
+        "$value": "{shadow.none}",
+        "$type": "other",
+        "$description": "作業欄の影（付けない）"
+      }
+    },
+    "radius": {
+      "card": {
+        "$value": "{radius.10}",
+        "$type": "dimension",
+        "$description": "カードの角丸"
+      },
+      "control": {
+        "$value": "{radius.8}",
+        "$type": "dimension",
+        "$description": "ボタンなどの操作部品の角丸"
+      },
+      "label": {
+        "$value": "{radius.full}",
+        "$type": "dimension",
+        "$description": "ラベル（タグ・バッジ）の角丸"
+      }
+    },
+    "font": {
+      "heading": {
+        "$value": "{font.family.jp}",
+        "$type": "fontFamily",
+        "$description": "見出し（H2〜H4）の書体。3タイプともゴシック"
+      },
+      "hero": {
+        "$value": "{font.family.serif}",
+        "$type": "fontFamily",
+        "$description": "入口の大きいタイトルの書体"
+      }
+    },
+    "footer": {
+      "background": {
+        "$value": "{color.bg.inverse}",
+        "$type": "color",
+        "$description": "フッターの背景"
+      },
+      "border": {
+        "$value": "{color.border.inverse}",
+        "$type": "color",
+        "$description": "フッター上端の線"
+      }
+    }
+  }
+}

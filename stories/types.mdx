@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { typeValues, typeVars, typeNames } from "../build/ts/tokens";
+import { flatten, varName } from "./_blocks/flatten";
+
+<Meta title="トークン/Types" />
+
+# Types（プロダクトの3タイプ）
+
+2026-12-19 の新ブランド方向性（H-9）で追加した層です。プロダクトを **メディア**（`media`）、**ポートフォリオ**（`portfolio`）、**作業ツール**（`tool`）の3タイプに分け、枠線の太さ、硬い影、カードの角丸、見出しの書体、フッターの色をタイプごとに切り替えます。
+
+タイプの CSS は `[data-product-type="<名前>"]` にだけ効きます。値は `build/ts/tokens.ts` から作っています。
+
+<table className="ds-table">
+  <thead>
+    <tr>
+      <th>名前</th>
+      <th>CSS 変数</th>
+      {typeNames.map((n) => <th key={n}>{n}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {flatten(typeValues[typeNames[0]], typeVars[typeNames[0]]).map((row) => (
+      <tr key={row.name}>
+        <td>{row.name}</td>
+        <td><code className="ds-code">{varName(row.cssVar)}</code></td>
+        {typeNames.map((n) => {
+          const r = flatten(typeValues[n], typeVars[n]).find((x) => x.name === row.name);
+          return <td key={n}>{r ? String(r.value) : ""}</td>;
+        })}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+- メディア: 太い線と硬い影。ゴシックの見出し。フッターは白地に濃紺の上線。
+- ポートフォリオ: 細い線と控えめな影。入口の大きいタイトル（キャッチコピー）だけ明朝。フッターは Slate の背景。
+- 作業ツール: 飾りは上部バー・ボタン・選択中の表示に絞り、作業欄は細い仕切りで影を付けない。

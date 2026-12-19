@@ -1,12 +1,15 @@
 // トークン生成スクリプト（Style Dictionary v5）
 //
-// 入力:  tokens/core.json（全アプリ共通）と tokens/themes/*.json（アプリごとのテーマ）
-// 出力:  build/css/core.css、build/css/theme-<名前>.css、build/ts/tokens.ts
+// 入力:  tokens/core.json（全アプリ共通）、tokens/themes/*.json（アプリごとのテーマ）、
+//        tokens/types/*.json（プロダクトの3タイプ media / portfolio / tool。2026-12-19 H-9 で追加）
+// 出力:  build/css/core.css、build/css/theme-<名前>.css、build/css/type-<名前>.css、build/ts/tokens.ts
 //
 // テーマを足すときは tokens/themes/ に JSON を1つ置くだけでよい（このファイルは触らない）。
+// タイプの JSON も同じで、tokens/types/ に置けば build/css/type-<名前>.css が出る。
 // テーマ JSON は core のトークンを {font.size.84} のように参照できる。
 
 import { readdir, mkdir, writeFile, rm } from "node:fs/promises";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
@@ -105,11 +108,20 @@ const themeNames = (await readdir(themeDir))
 
 if (themeNames.length === 0) throw new Error("tokens/themes/ にテーマの JSON がありません");
 
+const typeDir = rel("tokens/types");
+const typeNames = fs.existsSync(typeDir)
+  ? (await readdir(typeDir)).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).sort()
+  : [];
+
 await mkdir(rel("build/css"), { recursive: true });
 // 削除したテーマの CSS が build/ に残らないようにする
 for (const f of await readdir(rel("build/css"))) {
   const m = f.match(/^theme-(.+)\.css$/);
   if (m && !themeNames.includes(m[1])) await rm(rel(`build/css/${f}`));
+}
+for (const f of await readdir(rel("build/css"))) {
+  const m = f.match(/^type-(.+)\.css$/);
+  if (m && !typeNames.includes(m[1])) await rm(rel(`build/css/${f}`));
 }
 await mkdir(rel("build/ts"), { recursive: true });
 
@@ -172,6 +184,39 @@ for (const name of themeNames) {
   themeSds[name] = sd;
 }
 
+// ---- タイプ（1タイプごとに core とテーマを読み込んで参照を解決する）-----------
+// タイプは色を持たないので、参照先の色はテーマから解決する。テーマが複数あるときは
+// 名前順の先頭を使う。タイプの CSS は [data-product-type] を付けた要素にだけ効かせる。
+
+const typeSds = {};
+for (const name of typeNames) {
+  const sd = new StyleDictionary({
+    ...baseConfig,
+    include: [rel("tokens/core.json"), ...themeNames.map((n) => rel(`tokens/themes/${n}.json`))],
+    source: [rel(`tokens/types/${name}.json`)],
+    platforms: {
+      css: {
+        transforms,
+        buildPath: rel("build/css") + path.sep,
+        files: [
+          {
+            destination: `type-${name}.css`,
+            format: "css/variables",
+            filter: (token) => token.isSource === true,
+            options: {
+              selector: `[data-product-type="${name}"]`,
+              outputReferences: keepReferences,
+              fileHeader: "ds/header",
+            },
+          },
+        ],
+      },
+    },
+  });
+  await sd.buildAllPlatforms();
+  typeSds[name] = sd;
+}
+
 // ---- TypeScript ---------------------------------------------------------
 
 const isIdentifier = (k) => /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k);
@@ -209,6 +254,8 @@ async function sourceTokens(sd) {
 const coreTokens = await sourceTokens(coreSd);
 const themeTokens = {};
 for (const name of themeNames) themeTokens[name] = await sourceTokens(themeSds[name]);
+const typeTokens = {};
+for (const name of typeNames) typeTokens[name] = await sourceTokens(typeSds[name]);
 
 const value = (t) => t.$value;
 const cssVar = (t) => `var(--${t.name})`;
@@ -241,6 +288,17 @@ const ts = [
     ].join("\n\n"),
   ),
   section(
+    "type（プロダクトの3タイプ）",
+    [
+      `export const typeValues = ${print(
+        Object.fromEntries(typeNames.map((n) => [n, nest(typeTokens[n], value)])),
+      )} as const;`,
+      `export const typeVars = ${print(
+        Object.fromEntries(typeNames.map((n) => [n, nest(typeTokens[n], cssVar)])),
+      )} as const;`,
+    ].join("\n\n"),
+  ),
+  section(
     "型",
     [
       `export type ThemeName = keyof typeof themeValues;`,
@@ -249,6 +307,10 @@ const ts = [
       `export type ThemeValues<T extends ThemeName = ThemeName> = (typeof themeValues)[T];`,
       `export type ThemeVars<T extends ThemeName = ThemeName> = (typeof themeVars)[T];`,
       `export const themeNames = ${JSON.stringify(themeNames)} as const satisfies readonly ThemeName[];`,
+      `export type ProductTypeName = keyof typeof typeValues;`,
+      `export type TypeValues<T extends ProductTypeName = ProductTypeName> = (typeof typeValues)[T];`,
+      `export type TypeVars<T extends ProductTypeName = ProductTypeName> = (typeof typeVars)[T];`,
+      `export const typeNames = ${JSON.stringify(typeNames)} as const satisfies readonly ProductTypeName[];`,
     ].join("\n"),
   ),
 ].join("\n");

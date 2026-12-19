@@ -9,7 +9,7 @@ const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true },
   // サイドバーの並び順（Storybook 11 では main.ts に書く）
-  storySorts: [{ order: ["はじめに", "トークン", ["Colors", "Typography", "Spacing・Radius・Motion"], "ガイド"] }],
+  storySorts: [{ order: ["はじめに", "トークン", ["Colors", "Typography", "Spacing・Radius・Motion", "Types"], "ガイド"] }],
 };
 
 export default config;

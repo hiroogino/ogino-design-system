@@ -90,14 +90,22 @@
   --font-letter-spacing-tight-numeral-mobile: -0.04em; /** モバイル: Hero の大きな数字 80px（-3.2px、102:991） */
   --font-letter-spacing-tight-contact-mobile: -0.05em; /** モバイル: Contact「Let's talk.」104px（-5.2px、102:1325） */
   --font-letter-spacing-lead-en-mobile: -0.005em; /** モバイル: 英語リード 18px（-0.09px、102:974） */
-  --radius-2: 2px; /** 角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
-  --radius-4: 4px; /** 角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
+  --radius-2: 2px; /** 角丸の段階（小さい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）。H-9 より前の部品用。新しい部品には使わない */
+  --radius-4: 4px; /** 角丸の段階（中くらい）。どの部品に使うかはテーマ側で決める（2026-12-17 追加）。H-9 より前の部品用。新しい部品には使わない */
+  --radius-6: 6px; /** 角丸の段階。サービスアイコンの角丸四角（2026-12-19 H-9 で追加） */
+  --radius-8: 8px; /** 角丸の段階。ボタンなどの操作部品（2026-12-19 H-9 で追加） */
+  --radius-10: 10px; /** 角丸の段階。ポートフォリオのカード（2026-12-19 H-9 で追加） */
+  --radius-12: 12px; /** 角丸の段階。メディアと作業ツールのカード（2026-12-19 H-9 で追加） */
   --radius-none: 0px; /** 角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角 */
   --radius-full: 9999px; /** 角丸の段階（完全な円・カプセル）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
-  --shadow-none: none; /** 影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録 */
+  --shadow-none: none; /** 影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録。H-9 以降も、影を付けない場所（作業ツールの作業欄、本文の区切りなど）で使う */
+  --shadow-hard-sm: 0 2px 0 var(--color-shadow-hard); /** 下にずらした硬い影（控えめ）。ポートフォリオ。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-sm) として使う（2026-12-19 H-9 で追加） */
+  --shadow-hard-md: 0 3px 0 var(--color-shadow-hard); /** 下にずらした硬い影。メディア、作業ツールのボタン。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-md) として使う（2026-12-19 H-9 で追加） */
   --border-width-default: 1px; /** セクション区切り・リスト罫線・タグ枠 */
   --border-width-icon-stroke: 1.5px; /** Lucide アイコンの stroke-width */
   --border-width-focus: 2px; /** focus-visible のリングの太さ。外側リング（outline）。確定 2026-12-10（人が承認、AI の案）。色は color.border.focus。カンプ v3.1 には focus 状態の指定がない */
+  --border-width-hairline: 1.5px; /** 細い枠線。ポートフォリオの枠、作業ツールの作業欄の仕切り（2026-12-19 H-9 で追加） */
+  --border-width-bold: 2px; /** 太い枠線。メディアの枠とボタン、作業ツールの上部バーとボタン（2026-12-19 H-9 で追加） */
   --border-offset-focus: 2px; /** focus-visible のリングと要素の間の隙間。CSS の outline-offset: 2px に相当。リングの太さは border.width.focus（2px）。2026-12-10 リーダー（AI）判断、取り消し可 */
   --motion-duration-hover: 0.2s; /** 実装メモ 121:789 --duration-hover: 0.2s。Nav ホバーも 0.2s に統一（方針6。プロトタイプは約0.16s）。行ホバーも 0.2s */
   --motion-duration-hover-slow: 0.25s; /** 実装メモ 121:789 --duration-hover-slow: 0.25s。FAQ 開閉・スクロール 0.25s */
@@ -110,6 +118,9 @@
   --size-canvas-desktop: 1440px; /** 102:462 */
   --size-canvas-mobile: 390px; /** 102:948（参考） */
   --size-container-desktop: 1312px; /** 1440 − 64×2 */
+  --size-icon-header: 30px; /** ヘッダー左のサービスアイコン。favicon などの元になる SVG の大きさ（2026-12-19 H-9 で追加） */
+  --pattern-dot-radius: 1px; /** ドットの半径 */
+  --pattern-dot-gap: 14px; /** ドットの間隔（background-size） */
   --size-gutter-desktop: var(--space-64); /** 各セクション px 64 */
   --size-gutter-mobile: var(--space-20); /** 102:949 など（参考） */
 }

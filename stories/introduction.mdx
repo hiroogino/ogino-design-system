@@ -10,12 +10,13 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - この Storybook は、トークンの一覧と使い方のルールを見るための場所です。コンポーネントは、作った順に追加していきます（いまは土台だけです）。
 - ソース: [hiroogino/ogino-design-system](https://github.com/hiroogino/ogino-design-system)（MIT）
 
-## 構成は2層
+## 構成は3層
 
 | 層 | 中身 | 生成物 |
 |---|---|---|
 | **core** | 全アプリ共通。余白、文字サイズ、行間、字間、ウェイト、角丸、影、線の太さ、モーション、サイズ | `build/css/core.css` |
 | **theme** | アプリごと。色（primitive と semantic）、書体、文字ロール | `build/css/theme-<名前>.css` |
+| **type** | プロダクトの種類ごと（`media` / `portfolio` / `tool`）。枠線の太さ、硬い影、カードの角丸、見出しの書体、フッターの色 | `build/css/type-<名前>.css` |
 
 theme の色は `color.bg.default`、`color.text.primary`、`color.accent.fill` のように、ブランドに依存しない名前（semantic）にしています。別のアプリ用のテーマは、同じ名前に別の値を当てます。いま用意しているテーマは `portfolio`（Amber ＆ Slate）です。
 

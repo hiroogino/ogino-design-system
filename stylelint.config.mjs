@@ -43,6 +43,8 @@ const tokenProperties = [
   "border-radius",
   "border-width",
   "outline-width",
+  // ドット柄などの背景画像（2026-12-19 H-9）
+  "background-image",
   // モーション
   "transition-duration",
   "transition-delay",
@@ -99,6 +101,9 @@ export default {
           String.raw`/^(calc|clamp|min|max)\(.*var\(--/`,
           String.raw`/^rgb\(from var\(--/`,
           String.raw`/^color-mix\(.*var\(--/`,
+          // 背景画像は、トークンを使った radial-gradient（ドット柄）と url() だけ許可する
+          String.raw`/^radial-gradient\([^;]*var\(--[^;]*\)$/`,
+          String.raw`/^url\(/`,
         ],
         message: "生の値ではなくデザイントークン（var(--...)）を使う（${value}）。",
       },

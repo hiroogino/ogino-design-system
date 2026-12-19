@@ -33,3 +33,23 @@
   background-color: rgb(from var(--color-brand-primary) r g b / 50%);
   margin: 0;
 }
+
+.card {
+  /* H-9: 枠線と硬い影は、タイプのトークンと影のトークンで書く */
+  border-width: var(--type-border-frame);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-card);
+  box-shadow: var(--type-shadow-raised);
+}
+
+.hero {
+  /* H-9: ドット柄。色・点の大きさ・間隔はトークンを使う */
+  background-color: var(--color-bg-pattern);
+  background-image: radial-gradient(
+    circle,
+    var(--color-pattern-dot) var(--pattern-dot-radius),
+    transparent var(--pattern-dot-radius)
+  );
+  background-size: var(--pattern-dot-gap) var(--pattern-dot-gap);
+}
