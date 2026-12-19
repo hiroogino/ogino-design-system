@@ -6,7 +6,7 @@
 - [Style Dictionary](https://styledictionary.com/) で、CSS 変数と TypeScript の定数を生成する（`build/`）。
 - Figma 側の変数: [Ogino Design System](https://www.figma.com/design/w9lHfjVDuxudNalrysP1ol)（core と portfolio の変数を同じ名前で持つ）
 - Storybook（React ＋ Vite）で、トークンの一覧と使い方のルールを公開する。公開先: https://hiroogino.github.io/ogino-design-system/ （GitHub Pages を有効にしたあとに見られる。下の「Storybook」）
-- UI コンポーネントは、このあと別の段階で追加する（人が書く）。いまは土台（トークンの生成と検査、Storybook の設定）だけ。
+- UI コンポーネントは、このあと別の段階で追加する（設計判断・レビューはオーナー、実装と PR 作成は AI が担当）。いまは土台（トークンの生成と検査、Storybook の設定）だけ。
 
 ## 構成
 
