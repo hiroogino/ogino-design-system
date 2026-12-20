@@ -16,7 +16,7 @@ const config: StorybookConfig = {
         "トークン",
         ["Colors", "Typography", "Spacing・Radius・Motion", "Types"],
         "コンポーネント",
-        ["Badge", "Button", "Card", "Header", "Hero"],
+        ["Badge", "Button", "Card", "CodeSnippet", "Header", "Hero", "SearchForm", "StudioBar", "Tabs"],
         "ガイド",
       ],
     },

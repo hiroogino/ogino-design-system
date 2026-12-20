@@ -1,0 +1,121 @@
+/* 確認案 05 のストーリー用。プレビュー面と SP 枠。値はトークンの CSS 変数だけを使う。 */
+
+.ods-preview-frame {
+  box-sizing: border-box;
+  inline-size: min(100%, 1120px);
+}
+
+.ods-preview-frame--sp {
+  inline-size: min(100%, var(--size-canvas-mobile));
+}
+
+.ods-preview-frame--sp375 {
+  inline-size: min(100%, 375px);
+}
+
+.ods-studio-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-block-size: 420px;
+  background-color: var(--color-bg-default);
+}
+
+.ods-studio-canvas__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16);
+}
+
+.ods-preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.ods-preview-pane__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.ods-preview-pane__title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+}
+
+.ods-preview-pane__stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-32) var(--space-24);
+  border-width: var(--type-border-pane);
+  border-style: solid;
+  border-color: var(--color-border-default);
+  border-radius: var(--type-radius-card);
+  background-color: var(--color-bg-pattern);
+  background-image: radial-gradient(
+    circle,
+    var(--color-pattern-dot) var(--pattern-dot-radius),
+    transparent var(--pattern-dot-radius)
+  );
+  background-size: var(--pattern-dot-gap) var(--pattern-dot-gap);
+}
+
+.ods-preview-pane__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  inline-size: 280px;
+  max-inline-size: 100%;
+  padding: var(--space-20);
+  border-width: var(--border-width-hairline);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-12);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--shadow-hard-md);
+}
+
+.ods-preview-pane__card--sp {
+  inline-size: 240px;
+}
+
+.ods-preview-pane__card-title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+}
+
+.ods-preview-pane__card-text {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-13);
+  line-height: var(--font-line-height-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-preview-nowrap {
+  white-space: nowrap;
+}
+
+.ods-preview-state-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-24);
+}

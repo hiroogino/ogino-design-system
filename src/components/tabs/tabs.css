@@ -1,0 +1,115 @@
+/* Tabs。上部タブの形と、「PC」「スマホ」の切り替えの形。値はトークンの CSS 変数だけを使う。 */
+
+.ods-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  align-items: flex-start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-tabs__panel {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ods-navtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.ods-navtab {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 40px;
+  padding: var(--space-6) var(--space-14);
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: transparent;
+  border-radius: var(--radius-8);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible,
+  &.ods-navtab--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &:hover:not([aria-selected="true"], [aria-current="page"]),
+  &.ods-navtab--state-hover:not([aria-selected="true"], [aria-current="page"]) {
+    background-color: var(--color-bg-pattern);
+    color: var(--color-text-primary);
+  }
+
+  &[aria-selected="true"],
+  &[aria-current="page"] {
+    background-color: var(--color-bg-label);
+    border-color: var(--color-border-frame);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.ods-seg {
+  display: inline-flex;
+  overflow: hidden;
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-default);
+}
+
+.ods-seg__item {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: var(--space-6) var(--space-20);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  cursor: pointer;
+
+  & + & {
+    border-inline-start: var(--border-width-bold) solid var(--color-border-frame);
+  }
+
+  &:focus-visible,
+  &.ods-seg__item--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: calc(var(--border-offset-focus) * -1);
+  }
+
+  &:hover:not([aria-pressed="true"], [aria-selected="true"]),
+  &.ods-seg__item--state-hover:not([aria-pressed="true"], [aria-selected="true"]) {
+    background-color: var(--color-bg-label);
+  }
+
+  &[aria-pressed="true"],
+  &[aria-selected="true"] {
+    background-color: var(--color-text-primary);
+    color: var(--color-text-inverse);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &:focus-visible[aria-pressed="true"],
+  &:focus-visible[aria-selected="true"],
+  &.ods-seg__item--state-focus[aria-pressed="true"],
+  &.ods-seg__item--state-focus[aria-selected="true"] {
+    outline-color: var(--color-border-focus-inverse);
+  }
+}

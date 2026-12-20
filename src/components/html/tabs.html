@@ -1,0 +1,20 @@
+<!--
+  Tabs の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込む。
+  上部タブの形と、「PC」「スマホ」の形。
+-->
+
+<!-- 上部タブの形 -->
+<div class="ods-tabs">
+  <div class="ods-navtabs" role="tablist" aria-label="表示する内容">
+    <button class="ods-navtab" type="button" role="tab" aria-selected="false" tabindex="-1">HTML</button>
+    <button class="ods-navtab" type="button" role="tab" aria-selected="true" tabindex="0">CSS</button>
+    <button class="ods-navtab" type="button" role="tab" aria-selected="false" tabindex="-1">表示結果</button>
+  </div>
+</div>
+
+<!-- 「PC」「スマホ」の形 -->
+<div class="ods-seg" role="group" aria-label="プレビューの幅">
+  <button class="ods-seg__item" type="button" aria-pressed="true">PC</button>
+  <button class="ods-seg__item" type="button" aria-pressed="false">スマホ</button>
+</div>

@@ -1,0 +1,113 @@
+/* SearchForm。キーワード検索。値はトークンの CSS 変数だけを使う。 */
+
+.ods-search {
+  container-type: inline-size;
+  container-name: ods-search;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-search__label {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-search__row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: stretch;
+}
+
+.ods-search__field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.ods-search__icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-16);
+  margin-block: auto;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.ods-search__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-48);
+  border-width: var(--type-border-control);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-base);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus-visible,
+  &.ods-search__input--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-search__row .ods-button {
+  flex: 0 0 auto;
+}
+
+.ods-search__result {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-search__result strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (width <= 768px) {
+  .ods-search__row {
+    flex-direction: column;
+  }
+
+  .ods-search__row .ods-button {
+    inline-size: 100%;
+  }
+}
+
+@container ods-search (width <= 768px) {
+  .ods-search__row {
+    flex-direction: column;
+  }
+
+  .ods-search__row .ods-button {
+    inline-size: 100%;
+  }
+}

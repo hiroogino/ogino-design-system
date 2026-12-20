@@ -1,0 +1,20 @@
+<!--
+  SearchForm の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="media" を付ける。
+  検索ボタンは既存の Primary Button。
+-->
+
+<form class="ods-search" role="search">
+  <label class="ods-search__label" for="ods-search-q">キーワードで検索</label>
+  <div class="ods-search__row">
+    <div class="ods-search__field">
+      <svg class="ods-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input class="ods-search__input" id="ods-search-q" type="search" placeholder="例：グリッドレイアウト" />
+    </div>
+    <button class="ods-button ods-button--primary" type="submit">検索</button>
+  </div>
+</form>
