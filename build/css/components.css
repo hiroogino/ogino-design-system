@@ -380,7 +380,7 @@ a.ods-card {
 }
 
 .ods-chart-legend__swatch--previous {
-  background-color: var(--color-text-muted);
+  background-color: var(--color-border-inverse);
   border: var(--border-width-icon-stroke) solid var(--color-border-frame);
   border-radius: var(--radius-2);
 }
