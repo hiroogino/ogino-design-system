@@ -490,6 +490,11 @@
       "$type": "other",
       "$description": "影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録。H-9 以降も、影を付けない場所（作業ツールの作業欄、本文の区切りなど）で使う"
     },
+    "hard-xs": {
+      "$value": "0 1px 0 var(--color-shadow-hard)",
+      "$type": "other",
+      "$description": "下にずらした硬い影（最小）。ホバー・押下で影を 1px ずつ縮めるときに使う。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-xs) として使う（2026-12-20 案B）"
+    },
     "hard-sm": {
       "$value": "0 2px 0 var(--color-shadow-hard)",
       "$type": "other",
@@ -583,6 +588,11 @@
       }
     },
     "distance": {
+      "hover": {
+        "$value": "1px",
+        "$type": "dimension",
+        "$description": "ホバー時に下へ動かす量。押下は hover-max（2px）まで（2026-12-20 案B）"
+      },
       "hover-max": {
         "$value": "2px",
         "$type": "dimension",

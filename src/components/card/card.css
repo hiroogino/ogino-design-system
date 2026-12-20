@@ -63,7 +63,7 @@
 
 a.ods-card {
   cursor: pointer;
-  transition-property: background-color, background-image, box-shadow, translate;
+  transition-property: background-color, box-shadow, translate;
   transition-duration: var(--motion-duration-hover);
   transition-timing-function: var(--motion-easing-out);
 
@@ -73,30 +73,34 @@ a.ods-card {
     outline-offset: var(--border-offset-focus);
   }
 
-  /* ホバーは薄いドット柄の地色。オーナー確認用の判断ポイント */
-  &:hover,
-  &.ods-card--state-hover {
-    background-color: var(--color-bg-pattern);
-    background-image: radial-gradient(
-      circle,
-      var(--color-pattern-dot) var(--pattern-dot-radius),
-      transparent var(--pattern-dot-radius)
-    );
-    background-size: var(--pattern-dot-gap) var(--pattern-dot-gap);
-  }
-
   &:active,
   &.ods-card--state-active {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
     translate: 0 var(--motion-distance-hover-max);
-    box-shadow: var(--shadow-hard-sm);
+    box-shadow: var(--type-shadow-raised-active);
+  }
+
+  &:hover:not(:active),
+  &.ods-card--state-hover:not(.ods-card--state-active) {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
+    translate: 0 var(--motion-distance-hover);
+    box-shadow: var(--type-shadow-raised-hover);
   }
 }
 
-:where([data-product-type="portfolio"]) a.ods-card:active,
-:where([data-product-type="portfolio"]) a.ods-card.ods-card--state-active,
-:where([data-product-type="tool"]) a.ods-card:active,
-:where([data-product-type="tool"]) a.ods-card.ods-card--state-active {
-  box-shadow: var(--shadow-none);
+[data-product-type="tool"] a.ods-card:active,
+[data-product-type="tool"] a.ods-card.ods-card--state-active {
+  background-color: var(--color-bg-card-pressed-pane);
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
+}
+
+[data-product-type="tool"] a.ods-card:hover,
+[data-product-type="tool"] a.ods-card.ods-card--state-hover {
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
 }
 
 @media (width <= 768px) {

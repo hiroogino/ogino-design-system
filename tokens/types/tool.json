@@ -33,6 +33,26 @@
         "$value": "{shadow.none}",
         "$type": "other",
         "$description": "作業欄の影（付けない）"
+      },
+      "raised-hover": {
+        "$value": "{shadow.none}",
+        "$type": "other",
+        "$description": "作業欄カードのホバー時の影（付けない）"
+      },
+      "raised-active": {
+        "$value": "{shadow.none}",
+        "$type": "other",
+        "$description": "作業欄カードの押下時の影（付けない）"
+      },
+      "control-hover": {
+        "$value": "{shadow.hard-sm}",
+        "$type": "other",
+        "$description": "ボタンのホバー時の硬い影（既定より 1px 縮める）"
+      },
+      "control-active": {
+        "$value": "{shadow.hard-xs}",
+        "$type": "other",
+        "$description": "ボタンの押下時の硬い影（既定より 2px 縮める）"
       }
     },
     "radius": {

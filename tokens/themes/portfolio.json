@@ -50,6 +50,11 @@
         }
       },
       "slate": {
+        "50": {
+          "$value": "#F1F5F9",
+          "$type": "color",
+          "$description": "薄い青みグレー。作業ツールのリンク付きカードを押したときの背景（2026-12-20 案B）"
+        },
         "100": {
           "$value": "#E8EBEE",
           "$type": "color",
@@ -67,10 +72,20 @@
           "$type": "color",
           "$description": "薄いアンバー。ラベル（タグ・バッジ）の地（2026-12-19 H-9 で追加）"
         },
+        "400": {
+          "$value": "#F5B83D",
+          "$type": "color",
+          "$description": "明るいアンバー。Primary ボタンのホバー地（2026-12-20 案B）。文字には使わない"
+        },
         "500": {
           "$value": "#EDA318",
           "$type": "color",
           "$description": "Amber。旧カンプの変数名 accent-2。塗りと線のみ。文字には使わない。白い背景の上では装飾だけ、意味のあるアイコンはSlateの背景の上で使う"
+        },
+        "600": {
+          "$value": "#DC920F",
+          "$type": "color",
+          "$description": "深いアンバー。Primary ボタンの押下地（2026-12-20 案B）。文字には使わない"
         }
       },
       "ink": {
@@ -132,9 +147,24 @@
         "$description": "事例詳細の Limited Banner 背景（102:1360）。方針7"
       },
       "action-hover": {
-        "$value": "{color.primitive.ink}",
+        "$value": "{color.primitive.amber.400}",
         "$type": "color",
-        "$description": "Primary ボタンのホバー時の塗り（濃紺 #1E293B）。2026-12-19 に #111111 から変更して確定"
+        "$description": "Primary ボタンのホバー時の塗り（明るいアンバー #F5B83D）。2026-12-20 案B。H-9-6 の濃紺ホバーを置き換える"
+      },
+      "action-active": {
+        "$value": "{color.primitive.amber.600}",
+        "$type": "color",
+        "$description": "Primary ボタンの押下時の塗り（深いアンバー #DC920F）。2026-12-20 案B"
+      },
+      "card-hover": {
+        "$value": "{color.bg.pattern}",
+        "$type": "color",
+        "$description": "リンク付きカードのホバー背景（#F8F9FA）。ドット柄は付けない。2026-12-20 案B"
+      },
+      "card-pressed-pane": {
+        "$value": "{color.primitive.slate.50}",
+        "$type": "color",
+        "$description": "作業ツールのリンク付きカードを押したときの背景（#F1F5F9）。2026-12-20 案B"
       },
       "label": {
         "$value": "{color.primitive.amber.100}",

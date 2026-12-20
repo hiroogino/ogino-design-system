@@ -169,7 +169,7 @@
 - 角丸は core の段階（`radius.none`、`radius.6`、`radius.8`、`radius.10`、`radius.12`、`radius.full`）を使う。`radius.2` と `radius.4` は H-9 より前の部品用で、新しい部品には使わない。
 - 用途ごとの角丸は、ボタンなどの操作部品が `type.radius.control`、カードが `type.radius.card`、ラベルが `type.radius.label`（theme の `radius.control` / `radius.tag` も同じ段階を指す）。円形のプロフィール写真は theme の `radius.avatar`。
 - 枠線の太さは、タイプの `type.border.frame` / `type.border.control` / `type.border.pane` を使う。色は `color.border.frame`。
-- 影は、下にずらした硬い影（`shadow.hard-sm`、`shadow.hard-md`）だけを使う。どちらを使うかはタイプの `type.shadow.*` で決まる。影を付けない場所は `shadow.none`。ぼかした影は使わない。
+- 影は、下にずらした硬い影（`shadow.hard-xs`、`shadow.hard-sm`、`shadow.hard-md`）だけを使う。どれを使うかはタイプの `type.shadow.*` で決まる。ホバーと押下では影を 1px ずつ縮める。影を付けない場所は `shadow.none`。ぼかした影は使わない。
 - `box-shadow` には `var(--type-shadow-raised)` のようにトークン1つで書く。
 - 段階にない角丸や、トークンにない影を新しく足さない。1辺だけの境界線と角丸を組み合わせたカード装飾もしない。
 
@@ -242,14 +242,14 @@
 | 字間 | `--font-letter-spacing-*` | 詰める（`tight*`）、指定なし（`normal`）、等幅ラベル用（`mono-*`）など。`*-mobile` はモバイル用 |
 | 角丸 | `--radius-none` / `--radius-6` / `--radius-8` / `--radius-10` / `--radius-12` / `--radius-full` | 角丸の段階。`none` は角丸なし、`full` は完全な円・カプセル。`--radius-2` / `--radius-4` は H-9 より前の部品用 |
 | 線の太さ（枠） | `--border-width-hairline` / `--border-width-bold` | 細い枠線（`--border-width-icon-stroke` と同じ太さ）、太い枠線（`--border-width-focus` と同じ太さ）。どのタイプで使うかはタイプ側で決める |
-| 影 | `--shadow-none` / `--shadow-hard-sm` / `--shadow-hard-md` | 影なし、控えめな硬い影（ポートフォリオ）、硬い影（メディア・作業ツールのボタン）。硬い影の色は theme の `--color-shadow-hard` |
+| 影 | `--shadow-none` / `--shadow-hard-xs` / `--shadow-hard-sm` / `--shadow-hard-md` | 影なし、1px の硬い影（ホバー・押下）、控えめな硬い影（ポートフォリオ）、硬い影（メディア・作業ツールのボタン）。硬い影の色は theme の `--color-shadow-hard` |
 | ドット柄 | `--pattern-dot-radius` / `--pattern-dot-gap` | ドットの半径と間隔 |
 | サービスアイコン | `--size-icon-header` | ヘッダー左のサービスアイコンの大きさ |
 | 線の太さ | `--border-width-default` / `-icon-stroke` / `-focus` | 区切り線・罫線・タグ枠、アイコンの線、フォーカスリングの太さ |
 | フォーカスの隙間 | `--border-offset-focus` | フォーカスリングと要素の間の隙間 |
 | モーションの時間 | `--motion-duration-hover` / `-hover-slow` / `-count-up-min` / `-count-up-max` | ホバー、FAQ の開閉・スクロール、カウントアップの下限・上限 |
 | イージング | `--motion-easing-out` / `-emphasis` | 標準の動き、カウントアップなど強調する動き |
-| 移動量・不透明度 | `--motion-distance-hover-max` / `--motion-opacity-dimmed` | ホバー時の移動量の上限、リスト行ホバー時に他の行を薄くする不透明度 |
+| 移動量・不透明度 | `--motion-distance-hover` / `--motion-distance-hover-max` / `--motion-opacity-dimmed` | ホバー時の移動量（1px）、押下を含む移動量の上限（2px）、リスト行ホバー時に他の行を薄くする不透明度 |
 | サイズ | `--size-canvas-*` / `--size-gutter-*` / `--size-container-desktop` | カンプの画面幅、左右余白、本文の最大幅。SP の基準幅は `size.canvas.mobile`（390px）。確認は 390px を基準にし、375px でも行う |
 | ブレークポイント | （なし） | トークンに入れない方針。切り替え幅は実装のときに決め、決まったら記録する |
 
@@ -259,7 +259,7 @@
 |---|---|---|
 | primitive | `--color-primitive-*` | semantic の素材。**直接使わない** |
 | ブランド | `--color-brand-primary` | ブランドの主色。用途が決まっているときは text / icon / bg の semantic を優先する |
-| 背景 | `--color-bg-default` / `-surface` / `-inverse` / `-accent` / `-accent-weak` / `-action-hover` | 基本の背景、面（開いた事例など）、暗い背景（Contact・Footer）、アクセントの塗り（CTA）、弱いアクセントの面、Primary ボタンのホバー（濃紺） |
+| 背景 | `--color-bg-default` / `-surface` / `-inverse` / `-accent` / `-accent-weak` / `-action-hover` / `-action-active` / `-card-hover` / `-card-pressed-pane` | 基本の背景、面（開いた事例など）、暗い背景（Contact・Footer）、アクセントの塗り（CTA）、弱いアクセントの面、Primary ボタンのホバー（明るいアンバー）、Primary ボタンの押下（深いアンバー）、リンク付きカードのホバー、作業ツールのリンク付きカードの押下 |
 | 文字 | `--color-text-primary` / `-secondary` / `-muted` / `-accent` / `-on-accent` / `-inverse` / `-inverse-muted` | 見出し・本文、説明文、ラベル・番号、章ラベルなどの強調、アクセントの塗りの上の文字、暗い背景の文字と補助文字 |
 | 線 | `--color-border-strong` / `-default` / `-subtle` / `-inverse` / `-focus` / `-focus-inverse` | セクション上端・リスト罫線、弱い罫線、さらに弱い罫線、暗い背景の上の線、フォーカスリング、Slate の背景の上のフォーカスリング |
 | アクセント | `--color-accent-fill` / `-line` / `-icon` | Amber。下線マーカーやブランドマーク、線、アクティブ状態のアイコンやドット（4章のルールに従う） |
@@ -277,7 +277,7 @@
 | カテゴリ | CSS 変数 | 用途 |
 |---|---|---|
 | 枠線 | `--type-border-frame` / `--type-border-control` / `--type-border-pane` | カード・ヘッダーの枠、ボタンの枠、作業欄の仕切り |
-| 影 | `--type-shadow-raised` / `--type-shadow-control` / `--type-shadow-pane` | カードの影、ボタンの影、作業欄の影（付けない） |
+| 影 | `--type-shadow-raised` / `--type-shadow-control` / `--type-shadow-pane` / `--type-shadow-raised-hover` / `--type-shadow-raised-active` / `--type-shadow-control-hover` / `--type-shadow-control-active` | カードの影、ボタンの影、作業欄の影（付けない）、ホバーと押下で 1px ずつ縮めた影 |
 | 角丸 | `--type-radius-card` / `--type-radius-control` / `--type-radius-label` | カード、操作部品、ラベル |
 | 書体 | `--type-font-heading` / `--type-font-hero` | 見出し（H2〜H4）、入口の大きいタイトル |
 | フッター | `--type-footer-background` / `--type-footer-border` | フッターの背景と上端の線 |

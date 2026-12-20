@@ -122,7 +122,7 @@ export const LinkStates: Story = {
               <SampleCardBody
                 tag="CSS"
                 title="余白の段階をそろえる"
-                body="リンクのカードだけ、ホバー・フォーカス・押下の反応を出します。"
+                body="リンクのカードだけ、ホバーで薄いグレー、押下で少し沈みます。"
               />
             </Card>
           </div>

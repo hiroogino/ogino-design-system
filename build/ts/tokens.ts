@@ -116,6 +116,7 @@ export const coreValues = {
   },
   shadow: {
     none: "none",
+    "hard-xs": "0 1px 0 var(--color-shadow-hard)",
     "hard-sm": "0 2px 0 var(--color-shadow-hard)",
     "hard-md": "0 3px 0 var(--color-shadow-hard)",
   },
@@ -143,6 +144,7 @@ export const coreValues = {
       emphasis: "cubic-bezier(0.16, 1, 0.3, 1)",
     },
     distance: {
+      hover: "1px",
       "hover-max": "2px",
     },
     opacity: {
@@ -284,6 +286,7 @@ export const coreVars = {
   },
   shadow: {
     none: "var(--shadow-none)",
+    "hard-xs": "var(--shadow-hard-xs)",
     "hard-sm": "var(--shadow-hard-sm)",
     "hard-md": "var(--shadow-hard-md)",
   },
@@ -311,6 +314,7 @@ export const coreVars = {
       emphasis: "var(--motion-easing-emphasis)",
     },
     distance: {
+      hover: "var(--motion-distance-hover)",
       "hover-max": "var(--motion-distance-hover-max)",
     },
     opacity: {
@@ -371,12 +375,15 @@ export const themeValues = {
           "900": "#111111",
         },
         slate: {
+          "50": "#F1F5F9",
           "100": "#E8EBEE",
           "700": "#364456",
         },
         amber: {
           "100": "#FEF3C7",
+          "400": "#F5B83D",
           "500": "#EDA318",
+          "600": "#DC920F",
         },
         ink: "#1E293B",
         red: {
@@ -396,7 +403,10 @@ export const themeValues = {
         inverse: "#364456",
         accent: "#EDA318",
         "accent-weak": "#E8EBEE",
-        "action-hover": "#1E293B",
+        "action-hover": "#F5B83D",
+        "action-active": "#DC920F",
+        "card-hover": "#F8F9FA",
+        "card-pressed-pane": "#F1F5F9",
         label: "#FEF3C7",
         pattern: "#F8F9FA",
         icon: "#EDA318",
@@ -586,12 +596,15 @@ export const themeVars = {
           "900": "var(--color-primitive-gray-900)",
         },
         slate: {
+          "50": "var(--color-primitive-slate-50)",
           "100": "var(--color-primitive-slate-100)",
           "700": "var(--color-primitive-slate-700)",
         },
         amber: {
           "100": "var(--color-primitive-amber-100)",
+          "400": "var(--color-primitive-amber-400)",
           "500": "var(--color-primitive-amber-500)",
+          "600": "var(--color-primitive-amber-600)",
         },
         ink: "var(--color-primitive-ink)",
         red: {
@@ -612,6 +625,9 @@ export const themeVars = {
         accent: "var(--color-bg-accent)",
         "accent-weak": "var(--color-bg-accent-weak)",
         "action-hover": "var(--color-bg-action-hover)",
+        "action-active": "var(--color-bg-action-active)",
+        "card-hover": "var(--color-bg-card-hover)",
+        "card-pressed-pane": "var(--color-bg-card-pressed-pane)",
         label: "var(--color-bg-label)",
         pattern: "var(--color-bg-pattern)",
         icon: "var(--color-bg-icon)",
@@ -785,6 +801,10 @@ export const typeValues = {
         raised: "0 3px 0 var(--color-shadow-hard)",
         control: "0 3px 0 var(--color-shadow-hard)",
         pane: "none",
+        "raised-hover": "0 2px 0 var(--color-shadow-hard)",
+        "raised-active": "0 1px 0 var(--color-shadow-hard)",
+        "control-hover": "0 2px 0 var(--color-shadow-hard)",
+        "control-active": "0 1px 0 var(--color-shadow-hard)",
       },
       radius: {
         card: "12px",
@@ -812,6 +832,10 @@ export const typeValues = {
         raised: "0 2px 0 var(--color-shadow-hard)",
         control: "0 2px 0 var(--color-shadow-hard)",
         pane: "none",
+        "raised-hover": "0 1px 0 var(--color-shadow-hard)",
+        "raised-active": "none",
+        "control-hover": "0 1px 0 var(--color-shadow-hard)",
+        "control-active": "none",
       },
       radius: {
         card: "10px",
@@ -839,6 +863,10 @@ export const typeValues = {
         raised: "0 3px 0 var(--color-shadow-hard)",
         control: "0 3px 0 var(--color-shadow-hard)",
         pane: "none",
+        "raised-hover": "none",
+        "raised-active": "none",
+        "control-hover": "0 2px 0 var(--color-shadow-hard)",
+        "control-active": "0 1px 0 var(--color-shadow-hard)",
       },
       radius: {
         card: "12px",
@@ -869,6 +897,10 @@ export const typeVars = {
         raised: "var(--type-shadow-raised)",
         control: "var(--type-shadow-control)",
         pane: "var(--type-shadow-pane)",
+        "raised-hover": "var(--type-shadow-raised-hover)",
+        "raised-active": "var(--type-shadow-raised-active)",
+        "control-hover": "var(--type-shadow-control-hover)",
+        "control-active": "var(--type-shadow-control-active)",
       },
       radius: {
         card: "var(--type-radius-card)",
@@ -896,6 +928,10 @@ export const typeVars = {
         raised: "var(--type-shadow-raised)",
         control: "var(--type-shadow-control)",
         pane: "var(--type-shadow-pane)",
+        "raised-hover": "var(--type-shadow-raised-hover)",
+        "raised-active": "var(--type-shadow-raised-active)",
+        "control-hover": "var(--type-shadow-control-hover)",
+        "control-active": "var(--type-shadow-control-active)",
       },
       radius: {
         card: "var(--type-radius-card)",
@@ -923,6 +959,10 @@ export const typeVars = {
         raised: "var(--type-shadow-raised)",
         control: "var(--type-shadow-control)",
         pane: "var(--type-shadow-pane)",
+        "raised-hover": "var(--type-shadow-raised-hover)",
+        "raised-active": "var(--type-shadow-raised-active)",
+        "control-hover": "var(--type-shadow-control-hover)",
+        "control-active": "var(--type-shadow-control-active)",
       },
       radius: {
         card: "var(--type-radius-card)",

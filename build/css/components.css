@@ -35,7 +35,7 @@
 }
 
 /* src/components/button/button.css */
-/* Button。Primary / Secondary と、Figma の5状態。値はトークンの CSS 変数だけを使う。 */
+/* Button。Primary / Secondary と、案Bのホバー・押下。値はトークンの CSS 変数だけを使う。 */
 
 .ods-button {
   display: inline-flex;
@@ -88,27 +88,31 @@
     outline-offset: var(--border-offset-focus);
   }
 
-  &:hover:not(:disabled, [aria-disabled="true"]),
-  &.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
+  &:hover:not(:disabled, [aria-disabled="true"], :active),
+  &.ods-button--state-hover:not(:disabled, [aria-disabled="true"], .ods-button--state-active) {
     background-color: var(--color-bg-action-hover);
-    color: var(--color-bg-default);
+    color: var(--color-text-on-accent);
+    translate: 0 var(--motion-distance-hover);
+    box-shadow: var(--type-shadow-control-hover);
   }
 
-  &.ods-button--secondary:hover:not(:disabled, [aria-disabled="true"]),
-  &.ods-button--secondary.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--color-bg-accent-weak);
+  &.ods-button--secondary:hover:not(:disabled, [aria-disabled="true"], :active),
+  &.ods-button--secondary.ods-button--state-hover:not(:disabled, [aria-disabled="true"], .ods-button--state-active) {
+    background-color: var(--color-bg-label);
     color: var(--color-text-primary);
   }
 
   &:active:not(:disabled, [aria-disabled="true"]),
   &.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-bg-action-active);
+    color: var(--color-text-on-accent);
     translate: 0 var(--motion-distance-hover-max);
-    box-shadow: var(--shadow-hard-sm);
+    box-shadow: var(--type-shadow-control-active);
   }
 
   &.ods-button--secondary:active:not(:disabled, [aria-disabled="true"]),
   &.ods-button--secondary.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--color-bg-accent-weak);
+    background-color: var(--color-bg-label);
     color: var(--color-text-primary);
   }
 }
@@ -185,7 +189,7 @@
 
 a.ods-card {
   cursor: pointer;
-  transition-property: background-color, background-image, box-shadow, translate;
+  transition-property: background-color, box-shadow, translate;
   transition-duration: var(--motion-duration-hover);
   transition-timing-function: var(--motion-easing-out);
 
@@ -195,30 +199,34 @@ a.ods-card {
     outline-offset: var(--border-offset-focus);
   }
 
-  /* ホバーは薄いドット柄の地色。オーナー確認用の判断ポイント */
-  &:hover,
-  &.ods-card--state-hover {
-    background-color: var(--color-bg-pattern);
-    background-image: radial-gradient(
-      circle,
-      var(--color-pattern-dot) var(--pattern-dot-radius),
-      transparent var(--pattern-dot-radius)
-    );
-    background-size: var(--pattern-dot-gap) var(--pattern-dot-gap);
-  }
-
   &:active,
   &.ods-card--state-active {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
     translate: 0 var(--motion-distance-hover-max);
-    box-shadow: var(--shadow-hard-sm);
+    box-shadow: var(--type-shadow-raised-active);
+  }
+
+  &:hover:not(:active),
+  &.ods-card--state-hover:not(.ods-card--state-active) {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
+    translate: 0 var(--motion-distance-hover);
+    box-shadow: var(--type-shadow-raised-hover);
   }
 }
 
-:where([data-product-type="portfolio"]) a.ods-card:active,
-:where([data-product-type="portfolio"]) a.ods-card.ods-card--state-active,
-:where([data-product-type="tool"]) a.ods-card:active,
-:where([data-product-type="tool"]) a.ods-card.ods-card--state-active {
-  box-shadow: var(--shadow-none);
+[data-product-type="tool"] a.ods-card:active,
+[data-product-type="tool"] a.ods-card.ods-card--state-active {
+  background-color: var(--color-bg-card-pressed-pane);
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
+}
+
+[data-product-type="tool"] a.ods-card:hover,
+[data-product-type="tool"] a.ods-card.ods-card--state-hover {
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
 }
 
 @media (width <= 768px) {
