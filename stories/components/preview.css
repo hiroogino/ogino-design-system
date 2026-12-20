@@ -73,7 +73,7 @@
 }
 
 .ods-preview-sp--chart {
-  padding: var(--space-8);
+  padding: 0;
 }
 
 .ods-preview-sp--hero {

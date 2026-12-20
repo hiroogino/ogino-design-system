@@ -20,20 +20,42 @@ const DEFAULT_ITEMS: BarChartItem[] = [
   { label: "テックリード", current: 740, previous: 700 },
 ];
 
-function splitLabel(label: string, compact: boolean): string[] {
-  if (!compact) return [label];
-  if (label === "UI実装") return ["UI /", "実装"];
-  if (label === "UIアーキテクト") return ["UI /", "アーキテクト"];
+/** 確認案の棒の高さ。デスクトップとスマホは同じ比率、中間幅は別の比率。 */
+const DESKTOP_HEIGHTS = [
+  { previous: 74, current: 80 },
+  { previous: 84, current: 92 },
+  { previous: 90, current: 102 },
+  { previous: 98, current: 114 },
+  { previous: 88, current: 96 },
+] as const;
+
+const MID_HEIGHTS = [
+  { previous: 58, current: 64 },
+  { previous: 66, current: 74 },
+  { previous: 72, current: 82 },
+  { previous: 78, current: 90 },
+  { previous: 68, current: 76 },
+] as const;
+
+const DESKTOP_PAIR = 120;
+const MID_PAIR = 92;
+
+function splitLabel(label: string): string[] {
+  if (label === "UI実装") return ["UI", "実装"];
+  if (label === "UIアーキテクト") return ["UI", "アーキテクト"];
   return [label];
 }
 
-/** 職種別の想定年収の棒グラフ。現在の相場はアンバー、前年水準はグレー。 */
+function ratio(height: number, pair: number): string {
+  return `${(height / pair) * 100}%`;
+}
+
+/** 職種別の想定年収の棒グラフ。現在の相場はアンバー、前年水準はグレー。前年の数値は出さない。 */
 export function BarChart({
   title = "職種別の想定年収（中央値・万円）",
   items = DEFAULT_ITEMS,
   source = "出典：架空のサンプルデータ",
 }: BarChartProps) {
-  const maxValue = Math.max(...items.flatMap((item) => [item.current, item.previous]), 1);
   const peak = Math.max(...items.map((item) => item.current));
 
   return (
@@ -50,33 +72,37 @@ export function BarChart({
       }
     >
       <div className="ods-bar-chart">
-        {items.map((item) => {
-          const spLines = splitLabel(item.label, true);
+        {items.map((item, index) => {
+          const spLines = splitLabel(item.label);
+          const desktop = DESKTOP_HEIGHTS[index] ?? DESKTOP_HEIGHTS[0];
+          const mid = MID_HEIGHTS[index] ?? MID_HEIGHTS[0];
           return (
             <div key={item.label} className="ods-bar-chart__group">
+              <div className="ods-bar-chart__meta">
+                {item.current === peak ? (
+                  <span className="ods-bar-chart__peak">最高値</span>
+                ) : (
+                  <span className="ods-bar-chart__peak ods-bar-chart__peak--spacer" aria-hidden="true">
+                    最高値
+                  </span>
+                )}
+                <span className="ods-bar-chart__value">{item.current}</span>
+              </div>
               <div className="ods-bar-chart__bars">
-                <div className="ods-bar-chart__bar-wrap">
-                  {item.current === peak ? (
-                    <span className="ods-bar-chart__peak">最高値</span>
-                  ) : (
-                    <span className="ods-bar-chart__value">{item.current}</span>
-                  )}
-                  <span
-                    className="ods-bar-chart__bar ods-bar-chart__bar--current"
-                    style={{
-                      ["--ods-bar-ratio" as string]: `${(item.current / maxValue) * 100}%`,
-                    }}
-                  />
-                </div>
-                <div className="ods-bar-chart__bar-wrap">
-                  <span className="ods-bar-chart__value">{item.previous}</span>
-                  <span
-                    className="ods-bar-chart__bar ods-bar-chart__bar--previous"
-                    style={{
-                      ["--ods-bar-ratio" as string]: `${(item.previous / maxValue) * 100}%`,
-                    }}
-                  />
-                </div>
+                <span
+                  className="ods-bar-chart__bar ods-bar-chart__bar--previous"
+                  style={{
+                    ["--ods-bar-previous" as string]: ratio(desktop.previous, DESKTOP_PAIR),
+                    ["--ods-bar-previous-mid" as string]: ratio(mid.previous, MID_PAIR),
+                  }}
+                />
+                <span
+                  className="ods-bar-chart__bar ods-bar-chart__bar--current"
+                  style={{
+                    ["--ods-bar-current" as string]: ratio(desktop.current, DESKTOP_PAIR),
+                    ["--ods-bar-current-mid" as string]: ratio(mid.current, MID_PAIR),
+                  }}
+                />
               </div>
               <p className="ods-bar-chart__label ods-bar-chart__label--desktop">
                 <span className="ods-bar-chart__label-line">{item.label}</span>
