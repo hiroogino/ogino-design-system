@@ -152,6 +152,37 @@
   line-height: var(--font-line-height-base);
 }
 
+.ods-icon-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-base);
+}
+
+.ods-icon-sample--button {
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-width: var(--border-width-hairline);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-6);
+}
+
+.ods-preview-link-inverse {
+  display: grid;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.ods-preview-link-inverse .ods-preview-label {
+  color: var(--color-text-inverse-muted);
+}
+
 @media (width <= 720px) {
   .ods-preview-types {
     grid-template-columns: 1fr;

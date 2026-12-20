@@ -68,6 +68,11 @@ const preview: Preview = {
           styles: { width: "375px", height: "667px" },
           type: "mobile",
         },
+        mid820: {
+          name: "中間 820px",
+          styles: { width: "820px", height: "1180px" },
+          type: "tablet",
+        },
       },
     },
   },

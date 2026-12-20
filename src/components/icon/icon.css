@@ -1,0 +1,17 @@
+/* Icon。機能アイコン。線幅 2px、色は currentColor。値はトークンの CSS 変数だけを使う。 */
+
+.ods-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.ods-icon--16 {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ods-icon--20 {
+  inline-size: 20px;
+  block-size: 20px;
+}
