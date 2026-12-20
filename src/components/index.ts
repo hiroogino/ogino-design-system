@@ -4,5 +4,7 @@ export { Button } from "./button/Button";
 export type { ButtonProps, ButtonVariant, ButtonWidth } from "./button/Button";
 export { Card } from "./card/Card";
 export type { CardElement, CardProps } from "./card/Card";
+export { Header } from "./header/Header";
+export type { HeaderAction, HeaderNavItem, HeaderProps } from "./header/Header";
 export { Hero } from "./hero/Hero";
 export type { HeroProps } from "./hero/Hero";
