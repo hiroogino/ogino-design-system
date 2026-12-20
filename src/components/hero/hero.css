@@ -1,6 +1,8 @@
 /* Hero。入口の薄いドット柄。書体と { } の有無は data-product-type で切り替える。値はトークンの CSS 変数だけを使う。 */
 
 .ods-hero {
+  container-type: inline-size;
+  container-name: ods-hero;
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 100%;
@@ -168,16 +170,56 @@
 
   .ods-hero__actions {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     inline-size: 100%;
+    gap: var(--space-12);
   }
 
   .ods-hero__actions .ods-button {
-    inline-size: 100%;
+    inline-size: 240px;
+    max-inline-size: 100%;
   }
 }
 
 @media (width <= 375px) {
+  .ods-hero__inner {
+    padding-inline: var(--space-16);
+  }
+}
+
+/* Storybook の 390px 枠など、画面幅ではなくヒーロー自身の幅で SP 表示にする */
+@container ods-hero (width <= 768px) {
+  .ods-hero__inner {
+    gap: var(--space-20);
+    padding: var(--space-32) var(--size-gutter-mobile);
+  }
+
+  .ods-hero__title {
+    font-size: var(--typography-display-service-mobile-font-size);
+    line-height: var(--typography-display-service-mobile-line-height);
+    letter-spacing: var(--font-letter-spacing-normal);
+  }
+
+  :where([data-product-type="portfolio"]) .ods-hero__title {
+    font-size: var(--font-size-30);
+    line-height: var(--font-line-height-hero-mobile);
+    letter-spacing: var(--font-letter-spacing-tight);
+  }
+
+  .ods-hero__actions {
+    flex-direction: column;
+    align-items: center;
+    inline-size: 100%;
+    gap: var(--space-12);
+  }
+
+  .ods-hero__actions .ods-button {
+    inline-size: 240px;
+    max-inline-size: 100%;
+  }
+}
+
+@container ods-hero (width <= 375px) {
   .ods-hero__inner {
     padding-inline: var(--space-16);
   }

@@ -148,6 +148,7 @@ export const ProductTypes: Story = {
 
 export const Mobile: Story = {
   name: "SP",
+  globals: { viewport: { value: "sp390", isRotated: false } },
   render: () => (
     <div className="ods-preview">
       <div className="ods-preview-sp ods-preview-sp--hero">

@@ -134,6 +134,7 @@ export const LinkStates: Story = {
 
 export const Mobile: Story = {
   name: "SP",
+  globals: { viewport: { value: "sp390", isRotated: false } },
   parameters: { layout: "fullscreen" },
   render: () => (
     <div className="ods-preview">
