@@ -167,6 +167,7 @@
     font-size: var(--font-size-30);
     line-height: var(--font-line-height-hero-mobile);
     letter-spacing: var(--font-letter-spacing-tight);
+    text-wrap: wrap;
   }
 
   .ods-hero__actions {
@@ -206,6 +207,7 @@
     font-size: var(--font-size-30);
     line-height: var(--font-line-height-hero-mobile);
     letter-spacing: var(--font-letter-spacing-tight);
+    text-wrap: wrap;
   }
 
   .ods-hero__actions {

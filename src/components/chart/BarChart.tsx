@@ -13,18 +13,17 @@ export type BarChartProps = {
 };
 
 const DEFAULT_ITEMS: BarChartItem[] = [
-  { label: "コーダー", current: 620, previous: 580 },
-  { label: "マークアップ", current: 710, previous: 670 },
-  { label: "UI / 実装", current: 780, previous: 740 },
-  { label: "フロントエンド", current: 860, previous: 810 },
-  { label: "UI / アーキテクト", current: 740, previous: 700 },
+  { label: "マークアップ", current: 620, previous: 580 },
+  { label: "UI実装", current: 710, previous: 670 },
+  { label: "フロントエンド", current: 780, previous: 740 },
+  { label: "UIアーキテクト", current: 860, previous: 810 },
+  { label: "テックリード", current: 740, previous: 700 },
 ];
 
-function splitLabel(label: string): string[] {
-  if (label.includes(" / ")) {
-    const [left, right] = label.split(" / ");
-    return [`${left} /`, right];
-  }
+function splitLabel(label: string, compact: boolean): string[] {
+  if (!compact) return [label];
+  if (label === "UI実装") return ["UI /", "実装"];
+  if (label === "UIアーキテクト") return ["UI /", "アーキテクト"];
   return [label];
 }
 
@@ -52,7 +51,7 @@ export function BarChart({
     >
       <div className="ods-bar-chart">
         {items.map((item) => {
-          const lines = splitLabel(item.label);
+          const spLines = splitLabel(item.label, true);
           return (
             <div key={item.label} className="ods-bar-chart__group">
               <div className="ods-bar-chart__bars">
@@ -79,14 +78,17 @@ export function BarChart({
                   />
                 </div>
               </div>
+              <p className="ods-bar-chart__label ods-bar-chart__label--desktop">
+                <span className="ods-bar-chart__label-line">{item.label}</span>
+              </p>
               <p
                 className={
-                  lines.length === 1
-                    ? "ods-bar-chart__label ods-bar-chart__label--single"
-                    : "ods-bar-chart__label"
+                  spLines.length === 1
+                    ? "ods-bar-chart__label ods-bar-chart__label--sp ods-bar-chart__label--single"
+                    : "ods-bar-chart__label ods-bar-chart__label--sp"
                 }
               >
-                {lines.map((line) => (
+                {spLines.map((line) => (
                   <span key={line} className="ods-bar-chart__label-line">
                     {line}
                   </span>

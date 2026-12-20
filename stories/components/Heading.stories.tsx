@@ -16,7 +16,11 @@ function HeadingBoard() {
   return (
     <div className="ods-preview">
       <div className="ods-preview-section">
-        <DisplayTitle kind="portfolio">設計と実装のあいだを、仕組みで整える。</DisplayTitle>
+        <DisplayTitle kind="portfolio">
+          設計と実装のあいだを、
+          <br />
+          仕組みで整える。
+        </DisplayTitle>
         <DisplayTitle kind="service">CSS・HTML Tips</DisplayTitle>
       </div>
       <div className="ods-preview-section">

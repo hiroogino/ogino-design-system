@@ -214,14 +214,20 @@
   display: block;
 }
 
+.ods-bar-chart__label--desktop,
+.ods-bar-chart__label--desktop .ods-bar-chart__label-line,
 .ods-bar-chart__label--single,
 .ods-bar-chart__label--single .ods-bar-chart__label-line {
   white-space: nowrap;
 }
 
+.ods-bar-chart__label--sp {
+  display: none;
+}
+
 @media (width <= 768px) {
   .ods-bar-chart {
-    overflow-x: auto;
+    overflow: visible;
   }
 }
 
@@ -338,7 +344,7 @@
 
 @media (width <= 768px) {
   .ods-chart {
-    padding: var(--space-16);
+    padding: var(--space-12);
   }
 
   .ods-chart__head {
@@ -351,58 +357,33 @@
   }
 
   .ods-bar-chart {
-    grid-template-columns: minmax(0, 1fr);
-    min-block-size: 0;
-    gap: var(--space-12);
-  }
-
-  .ods-bar-chart__group {
-    display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-8);
-  }
-
-  .ods-bar-chart__bars {
-    grid-column: 2;
-    grid-row: 1;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    block-size: auto;
     gap: var(--space-4);
   }
 
   .ods-bar-chart__bar-wrap {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    inline-size: 100%;
-    block-size: auto;
-  }
-
-  .ods-bar-chart__bar {
-    block-size: 12px;
-    min-block-size: 12px;
-    inline-size: var(--ods-bar-ratio);
+    inline-size: 12px;
   }
 
   .ods-bar-chart__label {
-    grid-column: 1;
-    grid-row: 1;
-    align-items: flex-start;
     font-size: var(--font-size-12);
-    text-align: start;
+    max-inline-size: none;
+    overflow: visible;
   }
 
-  .ods-bar-chart__label-line {
+  .ods-bar-chart__label--desktop {
+    display: none;
+  }
+
+  .ods-bar-chart__label--sp {
+    display: flex;
     white-space: nowrap;
+    overflow: visible;
   }
 
-  .ods-bar-chart__peak,
-  .ods-bar-chart__value {
-    flex-shrink: 0;
-    min-inline-size: 36px;
+  .ods-bar-chart__label-line,
+  .ods-bar-chart__label--single,
+  .ods-bar-chart__label--single .ods-bar-chart__label-line {
+    white-space: nowrap;
   }
 
   .ods-donut-chart,

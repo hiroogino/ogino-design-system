@@ -66,9 +66,13 @@
     letter-spacing: var(--font-letter-spacing-normal);
   }
 
-  .ods-display,
+  .ods-display--service,
   .ods-heading {
     text-wrap: balance;
+  }
+
+  .ods-display--portfolio {
+    text-wrap: wrap;
   }
 
   .ods-heading--1 {

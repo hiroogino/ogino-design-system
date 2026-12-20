@@ -72,6 +72,10 @@
   background-color: var(--color-bg-default);
 }
 
+.ods-preview-sp--chart {
+  padding: var(--space-8);
+}
+
 .ods-preview-sp--hero {
   padding: 0;
   overflow: hidden;
