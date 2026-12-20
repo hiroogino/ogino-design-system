@@ -12,7 +12,7 @@ export function DonutChart({
   rate = 62,
   source = "出典：架空のサンプルデータ（表示確認用）。",
 }: DonutChartProps) {
-  const radius = 42;
+  const radius = 68;
   const circumference = 2 * Math.PI * radius;
   const remote = (rate / 100) * circumference;
 
@@ -26,36 +26,42 @@ export function DonutChart({
         <ChartLegend
           items={[
             { label: "フルリモート", tone: "current" },
-            { label: "それ以外", tone: "previous" },
+            { label: "それ以外", tone: "compare" },
           ]}
         />
       }
     >
-      <div className="ods-donut-chart">
-        <svg className="ods-donut-chart__svg" viewBox="0 0 120 120" role="img" aria-label={title}>
-          <circle
-            className="ods-donut-chart__track"
-            cx="60"
-            cy="60"
-            r={radius}
-            fill="none"
-            strokeWidth="16"
-          />
-          <circle
-            className="ods-donut-chart__value"
-            cx="60"
-            cy="60"
-            r={radius}
-            fill="none"
-            strokeWidth="16"
-            strokeDasharray={`${remote} ${circumference - remote}`}
-            strokeDashoffset={circumference * 0.25}
-            transform="rotate(-90 60 60)"
-          />
-        </svg>
-        <div className="ods-donut-chart__center">
-          <p className="ods-donut-chart__center-label">フルリモート率</p>
-          <p className="ods-donut-chart__center-value">{rate}%</p>
+      <div className="ods-donut-body">
+        <div className="ods-donut-chart">
+          <svg className="ods-donut-chart__svg" viewBox="15 15 170 170" role="img" aria-label={title}>
+            <circle
+              className="ods-donut-chart__track"
+              cx="100"
+              cy="100"
+              r={radius}
+              fill="none"
+              strokeWidth="30"
+            />
+            <circle
+              className="ods-donut-chart__value"
+              cx="100"
+              cy="100"
+              r={radius}
+              fill="none"
+              strokeWidth="30"
+              strokeDasharray={`${remote} ${circumference - remote}`}
+              transform="rotate(-90 100 100)"
+            />
+            <circle className="ods-donut-chart__ring" cx="100" cy="100" r="83" />
+            <circle className="ods-donut-chart__ring" cx="100" cy="100" r="53" />
+          </svg>
+          <div className="ods-donut-chart__center">
+            <p className="ods-donut-chart__center-label">フルリモート率</p>
+            <p className="ods-donut-chart__center-value">
+              {rate}
+              <small>%</small>
+            </p>
+          </div>
         </div>
       </div>
     </ChartFrame>

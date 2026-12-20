@@ -83,16 +83,8 @@ export function LineChart({
 
   return (
     <ChartFrame
-      title={
-        title === "月別の平均案件単価の推移（万円／月）" ? (
-          <>
-            月別の平均案件単価の推移
-            <span className="ods-chart__keep">（万円／月）</span>
-          </>
-        ) : (
-          title
-        )
-      }
+      className="ods-chart--line"
+      title={title}
       note="架空のサンプルデータ"
       source={
         source ?? (

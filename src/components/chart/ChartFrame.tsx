@@ -35,7 +35,7 @@ export function ChartFrame({
 export function ChartLegend({
   items,
 }: {
-  items: Array<{ label: string; tone: "current" | "previous" | "line" | "muted" }>;
+  items: Array<{ label: string; tone: "current" | "previous" | "compare" | "line" | "muted" }>;
 }) {
   return (
     <ul className="ods-chart-legend">

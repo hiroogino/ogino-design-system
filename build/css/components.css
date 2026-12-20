@@ -283,7 +283,7 @@ a.ods-card {
   container-name: ods-chart;
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-16);
   box-sizing: border-box;
   inline-size: 100%;
   min-block-size: 100%;
@@ -379,6 +379,10 @@ a.ods-card {
 .ods-chart-legend__swatch--previous,
 .ods-chart-legend__swatch--muted {
   background-color: var(--color-text-muted);
+}
+
+.ods-chart-legend__swatch--compare {
+  background-color: var(--color-border-inverse);
 }
 
 .ods-chart-legend__swatch--line {
@@ -608,6 +612,11 @@ a.ods-card {
   font-weight: var(--font-weight-medium);
 }
 
+.ods-donut-body {
+  display: flex;
+  justify-content: center;
+}
+
 .ods-donut-chart {
   position: relative;
   display: grid;
@@ -622,38 +631,51 @@ a.ods-card {
 }
 
 .ods-donut-chart__track {
-  stroke: var(--color-text-muted);
+  stroke: var(--color-border-inverse);
 }
 
 .ods-donut-chart__value {
-  stroke: var(--color-bg-accent);
+  stroke: var(--color-accent-fill);
+}
+
+.ods-donut-chart__ring {
+  fill: none;
+  stroke: var(--color-border-frame);
+  stroke-width: 2;
 }
 
 .ods-donut-chart__center {
   position: absolute;
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .ods-donut-chart__center-label,
 .ods-donut-chart__center-value {
   margin: 0;
-  color: var(--color-text-primary);
   text-align: center;
 }
 
 .ods-donut-chart__center-label {
+  color: var(--color-text-secondary);
   font-family: var(--font-family-jp);
-  font-size: var(--font-size-13);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
   line-height: var(--font-line-height-base);
 }
 
 .ods-donut-chart__center-value {
-  font-family: var(--font-family-latin);
-  font-size: var(--font-size-32);
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-28);
+  font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-base);
+}
+
+.ods-donut-chart__center-value small {
+  margin-inline-start: var(--border-width-default);
+  font-size: var(--font-size-14);
 }
 
 .ods-radar-chart {
@@ -732,6 +754,15 @@ a.ods-card {
   .ods-chart--radar .ods-chart__source {
     font-size: var(--font-size-12);
     white-space: nowrap;
+  }
+
+  .ods-chart--line .ods-chart__title {
+    font-size: var(--font-size-16);
+    white-space: nowrap;
+  }
+
+  .ods-chart--donut .ods-donut-body {
+    gap: var(--space-12);
   }
 
   .ods-radar-chart--desktop {
