@@ -658,20 +658,49 @@ a.ods-card {
 
 .ods-radar-chart {
   display: block;
-  inline-size: min(100%, 320px);
+  inline-size: 100%;
   block-size: auto;
+  margin-inline: auto;
+}
+
+.ods-radar-chart--desktop {
+  max-inline-size: 420px;
+}
+
+.ods-radar-chart--sp {
+  display: none;
+  max-inline-size: 330px;
 }
 
 .ods-radar-chart__grid,
 .ods-radar-chart__axis {
   fill: none;
   stroke: var(--color-border-frame);
+  stroke-width: 1;
+}
+
+.ods-radar-chart__grid--outer {
   stroke-width: 1.5;
 }
 
+.ods-radar-chart__fill,
+.ods-radar-chart__outline {
+  stroke: var(--color-text-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
 .ods-radar-chart__fill {
-  fill: var(--color-bg-accent);
-  stroke: var(--color-border-frame);
+  fill: var(--color-accent-fill);
+}
+
+.ods-radar-chart__outline {
+  fill: none;
+}
+
+.ods-radar-chart__dot {
+  fill: var(--color-bg-default);
+  stroke: var(--color-text-primary);
   stroke-width: 2;
 }
 
@@ -679,6 +708,10 @@ a.ods-card {
   fill: var(--color-text-primary);
   font-family: var(--font-family-jp);
   font-size: var(--font-size-13);
+}
+
+.ods-radar-chart--sp .ods-radar-chart__label {
+  font-size: var(--font-size-12);
 }
 
 @media (width <= 1024px) {
@@ -699,6 +732,14 @@ a.ods-card {
   .ods-chart--radar .ods-chart__source {
     font-size: var(--font-size-12);
     white-space: nowrap;
+  }
+
+  .ods-radar-chart--desktop {
+    display: none;
+  }
+
+  .ods-radar-chart--sp {
+    display: block;
   }
 
   .ods-chart__head {
