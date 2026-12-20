@@ -60,6 +60,10 @@
 }
 
 .ods-seg {
+  /* 確認案05の内側フォーカス。box-shadow はトークン1つでは書けないため、ここで組み立てる。 */
+  --ods-seg-focus-shadow: inset 0 0 0 var(--border-width-focus) var(--color-border-focus);
+  --ods-seg-focus-shadow-inverse: inset 0 0 0 var(--border-width-focus) var(--color-border-focus-inverse);
+
   display: inline-flex;
   overflow: hidden;
   border-width: var(--border-width-bold);
@@ -90,8 +94,8 @@
 
   &:focus-visible,
   &.ods-seg__item--state-focus {
-    outline: var(--border-width-focus) solid var(--color-border-focus);
-    outline-offset: calc(var(--border-offset-focus) * -1);
+    outline: none;
+    box-shadow: var(--ods-seg-focus-shadow);
   }
 
   &:hover:not([aria-pressed="true"], [aria-selected="true"]),
@@ -110,6 +114,6 @@
   &:focus-visible[aria-selected="true"],
   &.ods-seg__item--state-focus[aria-pressed="true"],
   &.ods-seg__item--state-focus[aria-selected="true"] {
-    outline-color: var(--color-border-focus-inverse);
+    box-shadow: var(--ods-seg-focus-shadow-inverse);
   }
 }

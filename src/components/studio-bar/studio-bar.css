@@ -1,6 +1,9 @@
 /* StudioBar。CSSデザインスタジオの上部バー。SP はプルダウン。値はトークンの CSS 変数だけを使う。 */
 
 .ods-studio-bar {
+  /* 確認案05のプルダウン下余白。トークン段階に無い 7px。 */
+  --ods-studio-bar-menu-actions-padding-block-end: 7px;
+
   container-type: inline-size;
   container-name: ods-studio-bar;
   position: relative;
@@ -141,7 +144,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
-  padding: var(--space-12) var(--space-4) var(--space-8);
+  padding: var(--space-12) var(--space-4) var(--ods-studio-bar-menu-actions-padding-block-end);
 }
 
 .ods-studio-bar__menu-actions .ods-button {

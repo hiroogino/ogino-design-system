@@ -271,6 +271,17 @@ export const States: Story = {
               </button>
             </div>
           </div>
+          <div className="ods-preview-item">
+            <span className="ods-preview-label">選択中のフォーカス</span>
+            <div className="ods-seg" role="group" aria-label="選択中のフォーカス">
+              <button className="ods-seg__item ods-seg__item--state-focus" type="button" aria-pressed="true">
+                PC
+              </button>
+              <button className="ods-seg__item" type="button" aria-pressed="false">
+                スマホ
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
