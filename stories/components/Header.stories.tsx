@@ -51,10 +51,7 @@ export const Media: Story = {
       <Header {...args} />
       <PageBody
         title="記事の見本"
-        lines={[
-          "記事の一覧と実装の要点をまとめています。",
-          "ヘッダーのナビから目的のページへ進めます。",
-        ]}
+        lines={["記事の一覧と実装の要点をまとめています。"]}
       />
     </div>
   ),
@@ -72,10 +69,7 @@ export const Portfolio: Story = {
       />
       <PageBody
         title="制作の見本"
-        lines={[
-          "制作実績と設計の考え方をまとめています。",
-          "ヘッダーのナビから各ページへ進めます。",
-        ]}
+        lines={["制作実績と設計の考え方をまとめています。"]}
       />
     </div>
   ),
@@ -89,10 +83,7 @@ export const MediaSp390Closed: Story = {
       <Header {...args} />
       <PageBody
         title="記事の見本"
-        lines={[
-          "記事の一覧と実装の要点をまとめています。",
-          "メニューを開くと、背面を幕で覆います。",
-        ]}
+        lines={["記事の一覧と実装の要点をまとめています。"]}
       />
     </div>
   ),
@@ -107,10 +98,7 @@ export const MediaSp390Open: Story = {
       <Header {...args} defaultOpen />
       <PageBody
         title="記事の見本"
-        lines={[
-          "記事の一覧と実装の要点をまとめています。",
-          "メニューを開くと、背面を幕で覆います。",
-        ]}
+        lines={["記事の一覧と実装の要点をまとめています。"]}
       />
     </div>
   ),
@@ -124,10 +112,7 @@ export const MediaSp375Closed: Story = {
       <Header {...args} />
       <PageBody
         title="記事の見本"
-        lines={[
-          "記事の一覧と実装の要点をまとめています。",
-          "375px では左右の余白を16pxにします。",
-        ]}
+        lines={["記事の一覧と実装の要点をまとめています。"]}
       />
     </div>
   ),
@@ -141,10 +126,7 @@ export const MediaSp375Open: Story = {
       <Header {...args} defaultOpen />
       <PageBody
         title="記事の見本"
-        lines={[
-          "記事の一覧と実装の要点をまとめています。",
-          "375px では左右の余白を16pxにします。",
-        ]}
+        lines={["記事の一覧と実装の要点をまとめています。"]}
       />
     </div>
   ),
@@ -163,10 +145,7 @@ export const PortfolioSp390Closed: Story = {
       />
       <PageBody
         title="制作の見本"
-        lines={[
-          "制作実績と設計の考え方をまとめています。",
-          "メニューを開くと、背面を幕で覆います。",
-        ]}
+        lines={["制作実績と設計の考え方をまとめています。"]}
       />
     </div>
   ),
@@ -186,10 +165,7 @@ export const PortfolioSp390Open: Story = {
       />
       <PageBody
         title="制作の見本"
-        lines={[
-          "制作実績と設計の考え方をまとめています。",
-          "メニューを開くと、背面を幕で覆います。",
-        ]}
+        lines={["制作実績と設計の考え方をまとめています。"]}
       />
     </div>
   ),
@@ -208,10 +184,7 @@ export const PortfolioSp375Closed: Story = {
       />
       <PageBody
         title="制作の見本"
-        lines={[
-          "制作実績と設計の考え方をまとめています。",
-          "375px では左右の余白を16pxにします。",
-        ]}
+        lines={["制作実績と設計の考え方をまとめています。"]}
       />
     </div>
   ),
@@ -231,10 +204,7 @@ export const PortfolioSp375Open: Story = {
       />
       <PageBody
         title="制作の見本"
-        lines={[
-          "制作実績と設計の考え方をまとめています。",
-          "375px では左右の余白を16pxにします。",
-        ]}
+        lines={["制作実績と設計の考え方をまとめています。"]}
       />
     </div>
   ),

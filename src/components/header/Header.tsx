@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type HTMLAttributes,
@@ -133,6 +134,7 @@ export function Header({
   const [open, setOpen] = useState(defaultOpen);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
   const openRef = useRef(open);
   const skipOpenFocusRef = useRef(defaultOpen);
   openRef.current = open;
@@ -143,6 +145,21 @@ export function Header({
       queueMicrotask(() => buttonRef.current?.focus());
     }
   };
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const placeBackdrop = () => {
+      const panel = panelRef.current;
+      const backdrop = backdropRef.current;
+      if (!panel || !backdrop) return;
+      backdrop.style.top = `${panel.getBoundingClientRect().bottom}px`;
+    };
+
+    placeBackdrop();
+    window.addEventListener("resize", placeBackdrop);
+    return () => window.removeEventListener("resize", placeBackdrop);
+  }, [open]);
 
   useEffect(() => {
     if (!open || !isSpViewport()) return;
@@ -270,7 +287,13 @@ export function Header({
         </button>
       </div>
 
-      {open ? <div className="ods-header__backdrop" onClick={() => closeMenu(true)} /> : null}
+      {open ? (
+        <div
+          ref={backdropRef}
+          className="ods-header__backdrop"
+          onClick={() => closeMenu(true)}
+        />
+      ) : null}
     </header>
   );
 }

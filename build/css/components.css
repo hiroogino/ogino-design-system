@@ -270,6 +270,7 @@ a.ods-card {
   box-sizing: border-box;
   min-block-size: 68px;
   padding: var(--space-14) var(--space-32);
+  background-color: var(--color-bg-default);
 }
 
 .ods-header__brand {
@@ -494,7 +495,9 @@ a.ods-card {
   .ods-header--open .ods-header__backdrop {
     display: block;
     position: fixed;
-    inset: 0;
+    inset-inline: 0;
+    top: 0;
+    bottom: 0;
     z-index: 1;
     background-color: rgb(from var(--color-text-primary) r g b / 40%);
   }
@@ -582,7 +585,9 @@ a.ods-card {
   .ods-header--open .ods-header__backdrop {
     display: block;
     position: fixed;
-    inset: 0;
+    inset-inline: 0;
+    top: 0;
+    bottom: 0;
     z-index: 1;
     background-color: rgb(from var(--color-text-primary) r g b / 40%);
   }
