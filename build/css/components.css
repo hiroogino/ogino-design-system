@@ -315,10 +315,10 @@ a.ods-card {
 .ods-chart__title {
   margin: 0;
   color: var(--color-text-primary);
-  font-family: var(--typography-heading-faq-font-family);
-  font-size: var(--typography-heading-faq-font-size);
-  font-weight: var(--typography-heading-faq-font-weight);
-  line-height: var(--typography-heading-faq-line-height);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
   word-break: keep-all;
 }
 
@@ -367,6 +367,7 @@ a.ods-card {
 }
 
 .ods-chart-legend__swatch {
+  box-sizing: border-box;
   inline-size: var(--space-12);
   block-size: var(--space-12);
   border-radius: var(--radius-none);
@@ -374,19 +375,25 @@ a.ods-card {
 
 .ods-chart-legend__swatch--current {
   background-color: var(--color-bg-accent);
+  border: var(--border-width-icon-stroke) solid var(--color-border-frame);
+  border-radius: var(--radius-2);
 }
 
-.ods-chart-legend__swatch--previous,
-.ods-chart-legend__swatch--muted {
+.ods-chart-legend__swatch--previous {
   background-color: var(--color-text-muted);
+  border: var(--border-width-icon-stroke) solid var(--color-border-frame);
+  border-radius: var(--radius-2);
 }
 
 .ods-chart-legend__swatch--compare {
   background-color: var(--color-border-inverse);
+  border: var(--border-width-icon-stroke) solid var(--color-border-frame);
+  border-radius: var(--radius-2);
 }
 
 .ods-chart-legend__swatch--line {
-  background-color: var(--color-border-frame);
+  background-color: var(--color-text-primary);
+  border-radius: var(--radius-full);
 }
 
 .ods-chart-legend__label {
@@ -569,15 +576,10 @@ a.ods-card {
   stroke-width: 1.5;
 }
 
-.ods-line-chart__dot--frontend,
-.ods-line-chart__dot--average {
+.ods-line-chart__dot--frontend {
   fill: var(--color-bg-default);
   stroke: var(--color-text-primary);
   stroke-width: 2;
-}
-
-.ods-line-chart__dot--average {
-  stroke: var(--color-border-inverse);
 }
 
 .ods-line-chart__dot--latest {
@@ -757,7 +759,6 @@ a.ods-card {
   }
 
   .ods-chart--line .ods-chart__title {
-    font-size: var(--font-size-16);
     white-space: nowrap;
   }
 

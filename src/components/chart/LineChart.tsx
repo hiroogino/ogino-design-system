@@ -102,7 +102,7 @@ export function LineChart({
         <ChartLegend
           items={[
             { label: "フロントエンド", tone: "line" },
-            { label: "全体平均", tone: "muted" },
+            { label: "全体平均", tone: "compare" },
           ]}
         />
       }
@@ -148,24 +148,9 @@ export function LineChart({
             plotTop,
             plotBottom,
           );
-          const averagePoint = pointAt(
-            index,
-            point.average,
-            points.length,
-            width,
-            padX,
-            plotTop,
-            plotBottom,
-          );
           const isLatest = index === points.length - 1;
           return (
             <g key={point.label}>
-              <circle
-                className="ods-line-chart__dot ods-line-chart__dot--average"
-                cx={averagePoint.x}
-                cy={averagePoint.y}
-                r="4"
-              />
               <circle
                 className={
                   isLatest
