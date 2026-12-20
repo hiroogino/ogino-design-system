@@ -163,3 +163,62 @@ export const Mobile: Story = {
     </div>
   ),
 };
+
+const listItems = [
+  { tag: "CSS", title: "余白の段階をそろえる", body: "見出しと本文の間隔をそろえます。" },
+  { tag: "HTML", title: "見出しの順番を守る", body: "横にはみ出しません。" },
+  { tag: "CSS", title: "読みやすい行の長さ", body: "要点を短いカードにまとめます。" },
+  { tag: "UI設計", title: "操作の順番をそろえる", body: "迷わず次の操作へ進めます。" },
+  { tag: "HTML", title: "一覧から本文へ進む", body: "一覧から記事を開けます。" },
+  { tag: "CSS", title: "狭い画面でも読める幅", body: "文字が縦に割れません。" },
+] as const;
+
+function CardListSample({ columns }: { columns: number }) {
+  return (
+    <ul
+      className="ods-card-list"
+      style={{ ["--ods-card-list-columns" as string]: String(columns) }}
+    >
+      {listItems.map((item) => (
+        <li key={item.title}>
+          <Card as="article">
+            <SampleCardBody tag={item.tag} title={item.title} body={item.body} />
+          </Card>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const ListDesktopTwoColumns: Story = {
+  name: "一覧・デスクトップ2列の例",
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <div className="ods-preview" style={{ padding: "var(--space-24)" }}>
+      <p className="ods-preview-title">デスクトップで2列を選んだ例</p>
+      <CardListSample columns={2} />
+    </div>
+  ),
+};
+
+export const ListDesktopThreeColumns: Story = {
+  name: "一覧・デスクトップ3列の例",
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <div className="ods-preview" style={{ padding: "var(--space-24)" }}>
+      <p className="ods-preview-title">デスクトップで3列を選んだ例</p>
+      <CardListSample columns={3} />
+    </div>
+  ),
+};
+
+export const ListMobile: Story = {
+  name: "一覧・SP",
+  globals: { viewport: { value: "sp390", isRotated: false } },
+  parameters: { layout: "fullscreen" },
+  render: () => (
+    <div className="ods-preview-sp">
+      <CardListSample columns={2} />
+    </div>
+  ),
+};
