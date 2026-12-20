@@ -56,6 +56,20 @@ const preview: Preview = {
     a11y: {
       test: "error",
     },
+    viewport: {
+      options: {
+        sp390: {
+          name: "SP 390px",
+          styles: { width: "390px", height: "844px" },
+          type: "mobile",
+        },
+        sp375: {
+          name: "SP 375px",
+          styles: { width: "375px", height: "667px" },
+          type: "mobile",
+        },
+      },
+    },
   },
 };
 

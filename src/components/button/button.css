@@ -1,4 +1,4 @@
-/* Button。Primary / Secondary と、Figma の5状態。値はトークンの CSS 変数だけを使う。 */
+/* Button。Primary / Secondary と、案Bのホバー・押下。値はトークンの CSS 変数だけを使う。 */
 
 .ods-button {
   display: inline-flex;
@@ -51,27 +51,31 @@
     outline-offset: var(--border-offset-focus);
   }
 
-  &:hover:not(:disabled, [aria-disabled="true"]),
-  &.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
+  &:hover:not(:disabled, [aria-disabled="true"], :active),
+  &.ods-button--state-hover:not(:disabled, [aria-disabled="true"], .ods-button--state-active) {
     background-color: var(--color-bg-action-hover);
-    color: var(--color-bg-default);
+    color: var(--color-text-on-accent);
+    translate: 0 var(--motion-distance-hover);
+    box-shadow: var(--type-shadow-control-hover);
   }
 
-  &.ods-button--secondary:hover:not(:disabled, [aria-disabled="true"]),
-  &.ods-button--secondary.ods-button--state-hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--color-bg-accent-weak);
+  &.ods-button--secondary:hover:not(:disabled, [aria-disabled="true"], :active),
+  &.ods-button--secondary.ods-button--state-hover:not(:disabled, [aria-disabled="true"], .ods-button--state-active) {
+    background-color: var(--color-bg-label);
     color: var(--color-text-primary);
   }
 
   &:active:not(:disabled, [aria-disabled="true"]),
   &.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-bg-action-active);
+    color: var(--color-text-on-accent);
     translate: 0 var(--motion-distance-hover-max);
-    box-shadow: var(--shadow-hard-sm);
+    box-shadow: var(--type-shadow-control-active);
   }
 
   &.ods-button--secondary:active:not(:disabled, [aria-disabled="true"]),
   &.ods-button--secondary.ods-button--state-active:not(:disabled, [aria-disabled="true"]) {
-    background-color: var(--color-bg-accent-weak);
+    background-color: var(--color-bg-label);
     color: var(--color-text-primary);
   }
 }

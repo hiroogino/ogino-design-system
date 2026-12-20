@@ -113,6 +113,7 @@ export const ProductTypes: Story = {
 
 export const FullWidth: Story = {
   name: "SP全幅",
+  globals: { viewport: { value: "sp390", isRotated: false } },
   parameters: { layout: "fullscreen" },
   render: () => (
     <div className="ods-preview">

@@ -1,0 +1,123 @@
+/* Card。3タイプの枠線・影・角丸は data-product-type の --type-* で切り替える。値はトークンの CSS 変数だけを使う。 */
+
+.ods-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  padding: var(--space-20);
+  border-width: var(--type-border-frame);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-card);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--type-shadow-raised);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* 作業ツールのカードは作業欄として、仕切り線だけにして影を付けない */
+:where([data-product-type="tool"]) .ods-card {
+  border-width: var(--type-border-pane);
+  box-shadow: var(--type-shadow-pane);
+}
+
+.ods-card__title {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--typography-heading-faq-font-family);
+  font-size: var(--typography-heading-faq-font-size);
+  font-weight: var(--typography-heading-faq-font-weight);
+  line-height: var(--typography-heading-faq-line-height);
+  word-break: normal;
+}
+
+.ods-card__body {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+  word-break: normal;
+}
+
+.ods-card__meta {
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-muted);
+  font-family: var(--typography-label-mono-font-family);
+  font-size: var(--typography-label-mono-font-size);
+  font-weight: var(--typography-label-mono-font-weight);
+  line-height: var(--typography-label-mono-line-height);
+  letter-spacing: var(--typography-label-mono-letter-spacing);
+  word-break: normal;
+}
+
+a.ods-card {
+  cursor: pointer;
+  transition-property: background-color, box-shadow, translate;
+  transition-duration: var(--motion-duration-hover);
+  transition-timing-function: var(--motion-easing-out);
+
+  &:focus-visible,
+  &.ods-card--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &:active,
+  &.ods-card--state-active {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
+    translate: 0 var(--motion-distance-hover-max);
+    box-shadow: var(--type-shadow-raised-active);
+  }
+
+  &:hover:not(:active),
+  &.ods-card--state-hover:not(.ods-card--state-active) {
+    background-color: var(--color-bg-card-hover);
+    background-image: none;
+    translate: 0 var(--motion-distance-hover);
+    box-shadow: var(--type-shadow-raised-hover);
+  }
+}
+
+[data-product-type="tool"] a.ods-card:active,
+[data-product-type="tool"] a.ods-card.ods-card--state-active {
+  background-color: var(--color-bg-card-pressed-pane);
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
+}
+
+[data-product-type="tool"] a.ods-card:hover,
+[data-product-type="tool"] a.ods-card.ods-card--state-hover {
+  translate: none;
+  box-shadow: var(--type-shadow-pane);
+}
+
+@media (width <= 768px) {
+  .ods-card {
+    padding: var(--space-16);
+  }
+}
+
+@media (width <= 375px) {
+  .ods-card {
+    padding: var(--space-12);
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.ods-card {
+    transition: none;
+  }
+}

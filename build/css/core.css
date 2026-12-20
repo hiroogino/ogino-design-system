@@ -99,6 +99,7 @@
   --radius-none: 0px; /** 角丸なし。コードに rounded-* なし、書き出し画像で CTA（102:489）とマーカー（102:501）の角が直角 */
   --radius-full: 9999px; /** 角丸の段階（完全な円・カプセル）。どの部品に使うかはテーマ側で決める（2026-12-17 追加） */
   --shadow-none: none; /** 影なし。コードに shadow-* なし。DTCG の shadow 型は色と寸法を持つオブジェクトなので、'none' は other で記録。H-9 以降も、影を付けない場所（作業ツールの作業欄、本文の区切りなど）で使う */
+  --shadow-hard-xs: 0 1px 0 var(--color-shadow-hard); /** 下にずらした硬い影（最小）。ホバー・押下で影を 1px ずつ縮めるときに使う。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-xs) として使う（2026-12-20 案B） */
   --shadow-hard-sm: 0 2px 0 var(--color-shadow-hard); /** 下にずらした硬い影（控えめ）。ポートフォリオ。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-sm) として使う（2026-12-19 H-9 で追加） */
   --shadow-hard-md: 0 3px 0 var(--color-shadow-hard); /** 下にずらした硬い影。メディア、作業ツールのボタン。色は theme の color.shadow.hard。box-shadow に var(--shadow-hard-md) として使う（2026-12-19 H-9 で追加） */
   --border-width-default: 1px; /** セクション区切り・リスト罫線・タグ枠 */
@@ -113,6 +114,7 @@
   --motion-duration-count-up-max: 0.8s; /** 実装メモ 121:789 カウントアップ 0.6〜0.8s の上限 */
   --motion-easing-out: cubic-bezier(0, 0, 0.58, 1); /** 実装メモ 121:789 --ease-out: ease-out。CSS キーワード ease-out を cubic-bezier に置き換えた値 */
   --motion-easing-emphasis: cubic-bezier(0.16, 1, 0.3, 1); /** 実装メモ 121:789 --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1)。カウントアップ */
+  --motion-distance-hover: 1px; /** ホバー時に下へ動かす量。押下は hover-max（2px）まで（2026-12-20 案B） */
   --motion-distance-hover-max: 2px; /** 実装メモ 121:789「移動量は 2px まで」 */
   --motion-opacity-dimmed: 0.7; /** 実装メモ 121:789 リスト行ホバー時、ホバー中以外の行の不透明度 0.7（0.6 にはしない） */
   --size-canvas-desktop: 1440px; /** 102:462 */
