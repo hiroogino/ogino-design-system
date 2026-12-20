@@ -28,9 +28,10 @@
 
 .ods-chart__head {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-12);
+  gap: var(--space-8);
 }
 
 .ods-chart__title {
@@ -48,13 +49,23 @@
 }
 
 .ods-chart__note {
+  display: inline-block;
   flex-shrink: 0;
-  color: var(--color-text-secondary);
-  font-family: var(--typography-body-small-font-family);
-  font-size: var(--typography-body-small-font-size);
-  line-height: var(--typography-body-small-line-height);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-label);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
   word-break: keep-all;
   white-space: nowrap;
+}
+
+.ods-chart__source-text--compact,
+.ods-chart__source-text--sp {
+  display: none;
 }
 
 .ods-chart__legend {
@@ -392,6 +403,16 @@
   font-size: var(--font-size-13);
 }
 
+@media (width <= 1024px) {
+  .ods-chart__source-text--desktop {
+    display: none;
+  }
+
+  .ods-chart__source-text--compact {
+    display: inline;
+  }
+}
+
 @media (width <= 768px) {
   .ods-chart {
     padding: var(--space-12);
@@ -400,6 +421,14 @@
   .ods-chart__head {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .ods-chart__source-text--mid {
+    display: none;
+  }
+
+  .ods-chart__source-text--sp {
+    display: inline;
   }
 
   .ods-chart-row {

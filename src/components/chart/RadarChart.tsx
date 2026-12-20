@@ -40,7 +40,7 @@ export function RadarChart({
     .join(" ");
 
   return (
-    <ChartFrame className="ods-chart--radar" title={title} source={source}>
+    <ChartFrame className="ods-chart--radar" title={title} note="架空のサンプルデータ" source={source}>
       <svg className="ods-radar-chart" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={title}>
         {levels.map((level) => (
           <polygon

@@ -5,7 +5,7 @@ export type ChartFrameProps = {
   title: ReactNode;
   legend?: ReactNode;
   note?: ReactNode;
-  source?: string;
+  source?: ReactNode;
   children: ReactNode;
 } & Omit<HTMLAttributes<HTMLElement>, "title" | "children">;
 

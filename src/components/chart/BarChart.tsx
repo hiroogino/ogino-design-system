@@ -54,14 +54,26 @@ function ratio(height: number, pair: number): string {
 export function BarChart({
   title = "職種別の想定年収（中央値・万円）",
   items = DEFAULT_ITEMS,
-  source = "出典：架空のサンプルデータ",
+  source,
 }: BarChartProps) {
   const peak = Math.max(...items.map((item) => item.current));
 
   return (
     <ChartFrame
       title={title}
-      source={source}
+      note="架空のサンプルデータ"
+      source={
+        source ?? (
+          <>
+            <span className="ods-chart__source-text ods-chart__source-text--desktop">
+              出典：架空のサンプルデータ（表示確認用）。単位：万円。
+            </span>
+            <span className="ods-chart__source-text ods-chart__source-text--compact">
+              出典：架空のサンプルデータ（表示確認用）。
+            </span>
+          </>
+        )
+      }
       legend={
         <ChartLegend
           items={[

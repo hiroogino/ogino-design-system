@@ -62,7 +62,7 @@ function toPath(
 export function LineChart({
   title = "月別の平均案件単価の推移（万円／月）",
   points = DEFAULT_POINTS,
-  source = "出典：架空のサンプルデータ",
+  source,
 }: LineChartProps) {
   const width = 540;
   const height = 210;
@@ -93,7 +93,19 @@ export function LineChart({
           title
         )
       }
-      source={source}
+      note="架空のサンプルデータ"
+      source={
+        source ?? (
+          <>
+            <span className="ods-chart__source-text ods-chart__source-text--mid">
+              出典：架空のサンプルデータ（表示確認用）。単位：万円／月。
+            </span>
+            <span className="ods-chart__source-text ods-chart__source-text--sp">
+              出典：架空のサンプルデータ（表示確認用）。
+            </span>
+          </>
+        )
+      }
       legend={
         <ChartLegend
           items={[

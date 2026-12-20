@@ -10,7 +10,7 @@ export type DonutChartProps = {
 export function DonutChart({
   title = "働き方の割合",
   rate = 62,
-  source = "出典：架空のサンプルデータ",
+  source = "出典：架空のサンプルデータ（表示確認用）。",
 }: DonutChartProps) {
   const radius = 42;
   const circumference = 2 * Math.PI * radius;
