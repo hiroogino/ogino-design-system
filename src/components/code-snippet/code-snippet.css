@@ -1,0 +1,95 @@
+/* CodeSnippet。見出しとコピー、濃紺のコード。値はトークンの CSS 変数だけを使う。 */
+
+.ods-snippet {
+  /* 確認案05のコード表示だけに使う。全体の --font-family-mono は変えない。 */
+  --ods-snippet-code-font: "Noto Sans Mono CJK JP", "Geist Mono", monospace;
+  /* stylelint-disable color-no-hex -- 確認案05のコード色。トークンに無い値をそのまま使う。 */
+  --ods-snippet-code-color: #E6EAF0;
+  --ods-snippet-code-prop: #C9D3DF;
+  --ods-snippet-code-val: #FDE68A;
+  /* stylelint-enable color-no-hex */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-snippet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-block-size: 53px;
+}
+
+.ods-snippet__title {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-snippet__title--lang {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-snippet__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.ods-snippet__status {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-13);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+}
+
+.ods-snippet__code {
+  margin: 0;
+  padding: var(--space-20);
+  overflow-x: auto;
+  border-radius: var(--radius-12);
+  background-color: var(--color-text-primary);
+  color: var(--ods-snippet-code-color);
+  font-family: var(--ods-snippet-code-font);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-body-practice);
+  white-space: pre;
+  tab-size: 2;
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-snippet__code code {
+  font: inherit;
+}
+
+.ods-snippet__sel {
+  color: var(--color-bg-default);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-snippet__prop {
+  color: var(--ods-snippet-code-prop);
+}
+
+.ods-snippet__val {
+  color: var(--ods-snippet-code-val);
+}

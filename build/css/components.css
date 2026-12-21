@@ -852,6 +852,103 @@ a.ods-card {
   }
 }
 
+/* src/components/code-snippet/code-snippet.css */
+/* CodeSnippet。見出しとコピー、濃紺のコード。値はトークンの CSS 変数だけを使う。 */
+
+.ods-snippet {
+  /* 確認案05のコード表示だけに使う。全体の --font-family-mono は変えない。 */
+  --ods-snippet-code-font: "Noto Sans Mono CJK JP", "Geist Mono", monospace;
+  /* stylelint-disable color-no-hex -- 確認案05のコード色。トークンに無い値をそのまま使う。 */
+  --ods-snippet-code-color: #E6EAF0;
+  --ods-snippet-code-prop: #C9D3DF;
+  --ods-snippet-code-val: #FDE68A;
+  /* stylelint-enable color-no-hex */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-snippet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-block-size: 53px;
+}
+
+.ods-snippet__title {
+  margin: 0;
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-snippet__title--lang {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-snippet__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.ods-snippet__status {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-13);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+}
+
+.ods-snippet__code {
+  margin: 0;
+  padding: var(--space-20);
+  overflow-x: auto;
+  border-radius: var(--radius-12);
+  background-color: var(--color-text-primary);
+  color: var(--ods-snippet-code-color);
+  font-family: var(--ods-snippet-code-font);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-body-practice);
+  white-space: pre;
+  tab-size: 2;
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-snippet__code code {
+  font: inherit;
+}
+
+.ods-snippet__sel {
+  color: var(--color-bg-default);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-snippet__prop {
+  color: var(--ods-snippet-code-prop);
+}
+
+.ods-snippet__val {
+  color: var(--ods-snippet-code-val);
+}
+
 /* src/components/footer/footer.css */
 /* Footer。PC は名前と説明が左、リンクが右、著作権が下。SP はリンクを縦に並べる。値はトークンの CSS 変数だけを使う。 */
 
@@ -1911,6 +2008,469 @@ a.ods-card {
   .ods-list__date-item {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
+  }
+}
+
+/* src/components/search-form/search-form.css */
+/* SearchForm。キーワード検索。値はトークンの CSS 変数だけを使う。 */
+
+.ods-search {
+  container-type: inline-size;
+  container-name: ods-search;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-search__label {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-search__row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: stretch;
+}
+
+.ods-search__field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.ods-search__icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-16);
+  margin-block: auto;
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.ods-search__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-48);
+  border-width: var(--type-border-control);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-base);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &:focus-visible,
+  &.ods-search__input--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-search__row .ods-button {
+  flex: 0 0 auto;
+}
+
+.ods-search__result {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-base);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.ods-search__result strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (width <= 768px) {
+  .ods-search__row {
+    flex-direction: column;
+  }
+
+  .ods-search__row .ods-button {
+    inline-size: 100%;
+  }
+}
+
+@container ods-search (width <= 768px) {
+  .ods-search__row {
+    flex-direction: column;
+  }
+
+  .ods-search__row .ods-button {
+    inline-size: 100%;
+  }
+}
+
+/* src/components/studio-bar/studio-bar.css */
+/* StudioBar。CSSデザインスタジオの上部バー。SP はプルダウン。値はトークンの CSS 変数だけを使う。 */
+
+.ods-studio-bar {
+  /* 確認案05のプルダウン下余白。トークン段階に無い 7px。 */
+  --ods-studio-bar-menu-actions-padding-block-end: 7px;
+
+  container-type: inline-size;
+  container-name: ods-studio-bar;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+}
+
+.ods-studio-bar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  box-sizing: border-box;
+  padding: var(--space-10) var(--space-20);
+  background-color: var(--color-bg-default);
+  border-width: var(--border-width-default);
+  border-style: solid;
+  border-color: var(--color-border-default);
+  border-block-end-width: var(--border-width-bold);
+  border-block-end-color: var(--color-border-frame);
+}
+
+.ods-studio-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+}
+
+.ods-studio-bar__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-6);
+  background-color: var(--color-bg-accent);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-none);
+}
+
+.ods-studio-bar__nav {
+  display: flex;
+}
+
+.ods-studio-bar__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-12);
+}
+
+.ods-studio-bar__trigger {
+  display: none;
+  align-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding: var(--space-6) var(--space-12) var(--space-6) var(--space-14);
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-label);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-studio-bar__chevron {
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ods-studio-bar__menu {
+  display: none;
+}
+
+.ods-studio-bar__item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-6) var(--space-14);
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: transparent;
+  border-radius: var(--radius-8);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &[aria-selected="true"] {
+    background-color: var(--color-bg-label);
+    border-color: var(--color-border-frame);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.ods-studio-bar__menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-4) var(--ods-studio-bar-menu-actions-padding-block-end);
+}
+
+.ods-studio-bar__menu-actions .ods-button {
+  inline-size: 100%;
+  white-space: nowrap;
+}
+
+@media (width <= 768px) {
+  .ods-studio-bar__bar {
+    gap: var(--space-12);
+    min-block-size: 60px;
+    padding: var(--space-8) var(--space-16);
+    border-width: 0 0 var(--border-width-bold);
+  }
+
+  .ods-studio-bar .ods-studio-bar__nav,
+  .ods-studio-bar .ods-studio-bar__actions {
+    display: none;
+  }
+
+  .ods-studio-bar__trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .ods-studio-bar--open .ods-studio-bar__menu {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    inset-inline: var(--space-16);
+    top: calc(100% + var(--space-8));
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    background-color: var(--color-bg-default);
+    border-width: var(--border-width-bold);
+    border-style: solid;
+    border-color: var(--color-border-frame);
+    border-radius: var(--radius-12);
+    box-shadow: var(--shadow-hard-md);
+  }
+}
+
+@container ods-studio-bar (width <= 768px) {
+  .ods-studio-bar__bar {
+    gap: var(--space-12);
+    min-block-size: 60px;
+    padding: var(--space-8) var(--space-16);
+    border-width: 0 0 var(--border-width-bold);
+  }
+
+  .ods-studio-bar .ods-studio-bar__nav,
+  .ods-studio-bar .ods-studio-bar__actions {
+    display: none;
+  }
+
+  .ods-studio-bar__trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .ods-studio-bar--open .ods-studio-bar__menu {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    inset-inline: var(--space-16);
+    top: calc(100% + var(--space-8));
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    background-color: var(--color-bg-default);
+    border-width: var(--border-width-bold);
+    border-style: solid;
+    border-color: var(--color-border-frame);
+    border-radius: var(--radius-12);
+    box-shadow: var(--shadow-hard-md);
+  }
+}
+
+/* src/components/tabs/tabs.css */
+/* Tabs。上部タブの形と、「PC」「スマホ」の切り替えの形。値はトークンの CSS 変数だけを使う。 */
+
+.ods-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  align-items: flex-start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ods-tabs__panel {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ods-navtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.ods-navtab {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 40px;
+  padding: var(--space-6) var(--space-14);
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: transparent;
+  border-radius: var(--radius-8);
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible,
+  &.ods-navtab--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &:hover:not([aria-selected="true"], [aria-current="page"]),
+  &.ods-navtab--state-hover:not([aria-selected="true"], [aria-current="page"]) {
+    background-color: var(--color-bg-pattern);
+    color: var(--color-text-primary);
+  }
+
+  &[aria-selected="true"],
+  &[aria-current="page"] {
+    background-color: var(--color-bg-label);
+    border-color: var(--color-border-frame);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.ods-seg {
+  /* 確認案05の内側フォーカス。box-shadow はトークン1つでは書けないため、ここで組み立てる。 */
+  --ods-seg-focus-shadow: inset 0 0 0 var(--border-width-focus) var(--color-border-focus);
+  --ods-seg-focus-shadow-inverse: inset 0 0 0 var(--border-width-focus) var(--color-border-focus-inverse);
+
+  display: inline-flex;
+  overflow: hidden;
+  border-width: var(--border-width-bold);
+  border-style: solid;
+  border-color: var(--color-border-frame);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-default);
+}
+
+.ods-seg__item {
+  appearance: none;
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: var(--space-6) var(--space-20);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  cursor: pointer;
+
+  & + & {
+    border-inline-start: var(--border-width-bold) solid var(--color-border-frame);
+  }
+
+  &:focus-visible,
+  &.ods-seg__item--state-focus {
+    outline: none;
+    box-shadow: var(--ods-seg-focus-shadow);
+  }
+
+  &:hover:not([aria-pressed="true"], [aria-selected="true"]),
+  &.ods-seg__item--state-hover:not([aria-pressed="true"], [aria-selected="true"]) {
+    background-color: var(--color-bg-label);
+  }
+
+  &[aria-pressed="true"],
+  &[aria-selected="true"] {
+    background-color: var(--color-text-primary);
+    color: var(--color-text-inverse);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &:focus-visible[aria-pressed="true"],
+  &:focus-visible[aria-selected="true"],
+  &.ods-seg__item--state-focus[aria-pressed="true"],
+  &.ods-seg__item--state-focus[aria-selected="true"] {
+    box-shadow: var(--ods-seg-focus-shadow-inverse);
   }
 }
 

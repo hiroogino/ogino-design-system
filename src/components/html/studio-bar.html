@@ -1,0 +1,28 @@
+<!--
+  StudioBar の静的 HTML。
+  先に core.css → theme-portfolio.css → type-*.css → components.css を読み込み、
+  使う範囲の要素に data-product-type="tool" を付ける。
+  SP は右端のプルダウン。ハンバーガーメニューは使わない。
+-->
+
+<!-- デスクトップ -->
+<header class="ods-studio-bar">
+  <div class="ods-studio-bar__bar">
+    <p class="ods-studio-bar__brand">
+      <span class="ods-studio-bar__icon" aria-hidden="true">{}</span>
+      CSSデザインスタジオ
+    </p>
+    <div class="ods-studio-bar__nav ods-navtabs" role="tablist" aria-label="スタジオの画面">
+      <button class="ods-navtab" type="button" role="tab" aria-selected="true">デザイン</button>
+      <button class="ods-navtab" type="button" role="tab" aria-selected="false" tabindex="-1">コンポーネント</button>
+      <button class="ods-navtab" type="button" role="tab" aria-selected="false" tabindex="-1">書き出し</button>
+    </div>
+    <span class="ods-studio-bar__actions">
+      <button class="ods-button ods-button--secondary" type="button">リセット</button>
+      <button class="ods-button ods-button--primary" type="button">CSSを書き出す</button>
+    </span>
+    <button class="ods-studio-bar__trigger" type="button" aria-expanded="false" aria-label="デザイン、メニューを開く">
+      デザイン
+    </button>
+  </div>
+</header>
