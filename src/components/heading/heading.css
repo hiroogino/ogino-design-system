@@ -1,0 +1,93 @@
+/* Heading。入口タイトルと H1〜H4。文字は濃紺。Amber は文字に使わない。値はトークンの CSS 変数だけを使う。 */
+
+.ods-display {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--typography-display-service-line-height);
+  word-break: normal;
+}
+
+.ods-display--portfolio {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-48);
+  letter-spacing: var(--font-letter-spacing-tight);
+}
+
+.ods-display--service {
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-48);
+  letter-spacing: var(--font-letter-spacing-tight);
+}
+
+.ods-display__brace {
+  color: var(--color-accent-symbol);
+  font-family: var(--font-family-jp);
+  font-weight: var(--font-weight-bold);
+}
+
+.ods-display__brace:first-child {
+  margin-inline-end: var(--space-10);
+}
+
+.ods-display__brace:last-child {
+  margin-inline-start: var(--space-10);
+}
+
+.ods-heading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--type-font-heading);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: normal;
+}
+
+.ods-heading--1 {
+  font-size: var(--font-size-36);
+}
+
+.ods-heading--2 {
+  font-size: var(--font-size-28);
+}
+
+.ods-heading--3 {
+  font-size: var(--font-size-20);
+}
+
+.ods-heading--4 {
+  font-size: var(--font-size-16);
+}
+
+@media (width <= 768px) {
+  .ods-display--portfolio,
+  .ods-display--service {
+    font-size: var(--font-size-30);
+    letter-spacing: var(--font-letter-spacing-normal);
+  }
+
+  .ods-display--service,
+  .ods-heading {
+    text-wrap: balance;
+  }
+
+  .ods-display--portfolio {
+    text-wrap: wrap;
+  }
+
+  .ods-heading--1 {
+    font-size: var(--font-size-24);
+  }
+
+  .ods-heading--2 {
+    font-size: var(--font-size-20);
+  }
+
+  .ods-heading--3 {
+    font-size: var(--font-size-18);
+  }
+
+  .ods-heading--4 {
+    font-size: var(--font-size-15);
+  }
+}

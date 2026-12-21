@@ -26,3 +26,27 @@ export type {
   TabsProps,
   TabsVariant,
 } from "./tabs/Tabs";
+export { Footer } from "./footer/Footer";
+export type { FooterLink, FooterProps } from "./footer/Footer";
+export { Icon } from "./icon/Icon";
+export type { IconName, IconProps, IconSize } from "./icon/Icon";
+export { BarChart } from "./chart/BarChart";
+export type { BarChartItem, BarChartProps } from "./chart/BarChart";
+export { LineChart } from "./chart/LineChart";
+export type { LineChartPoint, LineChartProps } from "./chart/LineChart";
+export { DonutChart } from "./chart/DonutChart";
+export type { DonutChartProps } from "./chart/DonutChart";
+export { RadarChart } from "./chart/RadarChart";
+export type { RadarChartItem, RadarChartProps } from "./chart/RadarChart";
+export { DisplayTitle, Heading } from "./heading/Heading";
+export type { DisplayKind, DisplayTitleProps, HeadingLevel, HeadingProps } from "./heading/Heading";
+export { TextLink } from "./link/TextLink";
+export type { TextLinkProps } from "./link/TextLink";
+export { BulletList, DateList, DescriptionList } from "./list/List";
+export type {
+  BulletListProps,
+  DateListItem,
+  DateListProps,
+  DescriptionItem,
+  DescriptionListProps,
+} from "./list/List";

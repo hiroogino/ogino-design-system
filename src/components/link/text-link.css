@@ -1,0 +1,68 @@
+/* TextLink。通常は下線 1px。ホバーは Amber 2px。文字色は変えない。値はトークンの CSS 変数だけを使う。 */
+
+.ods-link {
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-default);
+  text-underline-offset: var(--space-2);
+  word-break: normal;
+
+  &:hover,
+  &.ods-link--state-hover {
+    color: var(--color-text-primary);
+    text-decoration-thickness: var(--border-width-bold);
+    text-decoration-color: var(--color-accent-line);
+  }
+
+  &:focus-visible,
+  &.ods-link--state-focus {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+
+  &:active,
+  &.ods-link--state-active {
+    background-color: var(--color-bg-nav-pressed);
+    color: var(--color-text-primary);
+  }
+
+  &[aria-disabled="true"],
+  &.ods-link--state-disabled {
+    color: var(--color-text-muted);
+    text-decoration-line: none;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+}
+
+.ods-link--inverse {
+  color: var(--color-text-inverse);
+
+  &:hover,
+  &.ods-link--state-hover {
+    color: var(--color-text-inverse);
+    text-decoration-thickness: var(--border-width-bold);
+    text-decoration-color: var(--color-accent-line);
+  }
+
+  &:focus-visible,
+  &.ods-link--state-focus {
+    outline-color: var(--color-border-focus-inverse);
+  }
+
+  &:active,
+  &.ods-link--state-active {
+    background-color: var(--color-bg-nav-pressed);
+    color: var(--color-text-primary);
+  }
+
+  &[aria-disabled="true"],
+  &.ods-link--state-disabled {
+    color: var(--color-text-inverse-muted);
+    text-decoration-line: none;
+  }
+}
