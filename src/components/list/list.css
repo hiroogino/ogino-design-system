@@ -1,0 +1,80 @@
+/* List。箇条書き、項目と説明、区切り線つき日付一覧。値はトークンの CSS 変数だけを使う。 */
+
+.ods-list {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+}
+
+.ods-list--bullet {
+  display: grid;
+  gap: var(--space-8);
+  padding-inline-start: var(--space-20);
+}
+
+.ods-list__item {
+  word-break: normal;
+}
+
+.ods-list--desc {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.ods-list__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 12em) minmax(0, 1fr);
+  gap: var(--space-8) var(--space-16);
+}
+
+.ods-list__term {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  word-break: normal;
+}
+
+.ods-list__detail {
+  margin: 0;
+  color: var(--color-text-secondary);
+  word-break: normal;
+}
+
+.ods-list--date {
+  display: grid;
+  list-style: none;
+}
+
+.ods-list__date-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+  border-bottom: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.ods-list__date {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-latin);
+  white-space: nowrap;
+}
+
+.ods-list__date-text {
+  color: var(--color-text-primary);
+  word-break: normal;
+}
+
+@media (width <= 768px) {
+  .ods-list__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ods-list__date-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}

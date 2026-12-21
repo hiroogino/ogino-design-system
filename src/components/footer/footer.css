@@ -1,0 +1,210 @@
+/* Footer。PC は名前と説明が左、リンクが右、著作権が下。SP はリンクを縦に並べる。値はトークンの CSS 変数だけを使う。 */
+
+.ods-footer {
+  container-type: inline-size;
+  container-name: ods-footer;
+  box-sizing: border-box;
+  inline-size: 100%;
+  background-color: var(--type-footer-background);
+  color: var(--color-text-primary);
+  border-top: var(--border-width-bold) solid var(--type-footer-border);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer {
+  color: var(--color-text-inverse);
+  border-top-color: var(--type-footer-border);
+}
+
+.ods-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand nav"
+    "copyright copyright";
+  gap: var(--space-24) var(--space-32);
+  box-sizing: border-box;
+  padding: var(--space-32) var(--size-gutter-desktop);
+}
+
+.ods-footer__brand {
+  grid-area: brand;
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.ods-footer__name {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-base);
+  word-break: normal;
+}
+
+.ods-footer__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-small-font-family);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+  word-break: normal;
+}
+
+.ods-footer__keep {
+  white-space: nowrap;
+}
+
+.ods-footer__nav {
+  grid-area: nav;
+  justify-self: end;
+}
+
+.ods-footer__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-16) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-product-type="portfolio"]) .ods-footer__name {
+  color: var(--color-text-inverse);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer__description {
+  color: var(--color-text-inverse-muted);
+}
+
+.ods-footer__link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-nav-link-font-family);
+  font-size: var(--typography-nav-link-font-size);
+  font-weight: var(--typography-nav-link-font-weight);
+  line-height: var(--font-line-height-base);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--color-text-primary);
+  }
+
+  &:active {
+    background-color: var(--color-bg-nav-pressed);
+    color: var(--color-text-primary);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+.ods-footer__copyright {
+  grid-area: copyright;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-small-font-family);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer__copyright {
+  color: var(--color-text-inverse-muted);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer .ods-footer__link {
+  color: var(--color-text-inverse);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer .ods-footer__link:hover,
+:where([data-product-type="portfolio"]) .ods-footer .ods-footer__link:active {
+  color: var(--color-text-inverse);
+}
+
+:where([data-product-type="portfolio"]) .ods-footer .ods-footer__link:focus-visible {
+  outline-color: var(--color-border-focus-inverse);
+}
+
+@media (width <= 768px) {
+  .ods-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "nav"
+      "copyright";
+    gap: var(--space-16);
+    padding: var(--space-24) var(--size-gutter-mobile);
+  }
+
+  .ods-footer__nav {
+    justify-self: stretch;
+  }
+
+  .ods-footer__list {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-4);
+  }
+
+  .ods-footer__link {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding-inline: var(--space-12);
+    white-space: normal;
+  }
+}
+
+@media (width <= 375px) {
+  .ods-footer__inner {
+    padding-inline: var(--space-16);
+  }
+}
+
+@container ods-footer (width <= 768px) {
+  .ods-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "nav"
+      "copyright";
+    gap: var(--space-16);
+    padding: var(--space-24) var(--size-gutter-mobile);
+  }
+
+  .ods-footer__nav {
+    justify-self: stretch;
+  }
+
+  .ods-footer__list {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-4);
+  }
+
+  .ods-footer__link {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding-inline: var(--space-12);
+    white-space: normal;
+  }
+}
+
+@container ods-footer (width <= 375px) {
+  .ods-footer__inner {
+    padding-inline: var(--space-16);
+  }
+}

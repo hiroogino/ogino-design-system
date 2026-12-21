@@ -79,7 +79,7 @@
 
 :where([data-product-type="portfolio"]) .ods-hero__title {
   font-family: var(--typography-display-hero-font-family);
-  font-size: var(--typography-display-hero-font-size);
+  font-size: var(--font-size-48);
   font-weight: var(--typography-display-hero-font-weight);
   line-height: var(--typography-display-hero-line-height);
   letter-spacing: var(--typography-display-hero-letter-spacing);
@@ -87,7 +87,7 @@
 
 @media (width >= 769px) {
   :where([data-product-type="portfolio"]) .ods-hero__title {
-    max-inline-size: calc(var(--font-size-84) * 11);
+    max-inline-size: calc(var(--font-size-48) * 11);
   }
 }
 
@@ -160,12 +160,14 @@
     font-size: var(--typography-display-service-mobile-font-size);
     line-height: var(--typography-display-service-mobile-line-height);
     letter-spacing: var(--font-letter-spacing-normal);
+    text-wrap: balance;
   }
 
   :where([data-product-type="portfolio"]) .ods-hero__title {
     font-size: var(--font-size-30);
     line-height: var(--font-line-height-hero-mobile);
     letter-spacing: var(--font-letter-spacing-tight);
+    text-wrap: wrap;
   }
 
   .ods-hero__actions {
@@ -198,12 +200,14 @@
     font-size: var(--typography-display-service-mobile-font-size);
     line-height: var(--typography-display-service-mobile-line-height);
     letter-spacing: var(--font-letter-spacing-normal);
+    text-wrap: balance;
   }
 
   :where([data-product-type="portfolio"]) .ods-hero__title {
     font-size: var(--font-size-30);
     line-height: var(--font-line-height-hero-mobile);
     letter-spacing: var(--font-letter-spacing-tight);
+    text-wrap: wrap;
   }
 
   .ods-hero__actions {
