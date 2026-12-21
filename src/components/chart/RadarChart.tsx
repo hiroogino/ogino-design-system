@@ -156,7 +156,7 @@ function RadarSvg({ spec, items }: { spec: RadarSpec; items: RadarChartItem[] })
 export function RadarChart({
   title = "仕事の適性",
   items = DEFAULT_ITEMS,
-  source = "出典：架空のサンプルデータ（表示確認用）。目盛りは1〜5です。",
+  source = "出典：架空のサンプルデータ（表示確認用）。",
 }: RadarChartProps) {
   return (
     <ChartFrame className="ods-chart--radar" title={title} note="架空のサンプルデータ" source={source}>
