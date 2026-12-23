@@ -615,3 +615,25 @@
 - Footer、グラフ（棒・折れ線・ドーナツ・レーダー）、機能アイコン、見出し、リンク、リストを Storybook に追加した。
 - ポートフォリオ入口のキャッチコピーは明朝・{ } なし、PC 48px、SP 30px にした。
 - DESIGN.md の章7の状態表記は変えていない。
+
+---
+
+## 2026-12-23 メディア向け本文タイポグラフィ（案A：バランス）
+
+### 人の判断（決定済み・2026-12-23）
+
+オーナーが比較案のうち **案A（バランス）** を承認した。対象は `media` プロダクトタイプだけ。`portfolio` と `tool` の本文タイポグラフィは変えない。
+
+| 項目 | 案A |
+|---|---|
+| 本文（`body-default`） | 文字サイズ `font.size.16`、行間 `font.lineHeight.body-practice` |
+| 補足（`body-small`） | 文字サイズ `font.size.14`、行間 `font.lineHeight.body-note` |
+| 1行の文字数上限（`--media-body-measure`） | `38ic`（全角38字相当）。利用例では ic 非対応向けに `38em` をフォールバックとして併記 |
+| 段落間余白（`--media-paragraph-gap`） | `space.20` |
+
+### AI が行ったこと
+- `tokens/types/media.json` に、theme の本文ロールを上書きする `typography.body-default` / `typography.body-small` と、`media.body.measure` / `media.paragraph.gap` を追加し、`build/css/type-media.css` と `build/ts/tokens.ts` を再生成した。
+- `tokens/themes/portfolio.json` は変更していない。portfolio / tool の本文の見た目（14px / 1.65、13px / 1.6）も変えていない。
+- Storybook の既定が `data-product-type="media"` で、入れ子の portfolio / tool がメディアの本文変数を継承しないよう、`tokens/types/portfolio.json` と `tokens/types/tool.json` に theme と同じ `typography.body-default` / `typography.body-small` を再宣言した。
+- Storybook に「トークン/メディア本文」を追加し、`data-product-type="media"` の適用例とポートフォリオ型との対比を載せた。本文の折り返しは `word-break: normal; overflow-wrap: anywhere;`。
+- `DESIGN.md`、`README.md`、Types / Typography の Docs を合わせた。

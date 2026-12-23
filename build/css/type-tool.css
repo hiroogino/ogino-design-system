@@ -4,6 +4,14 @@
  */
 
 [data-product-type="tool"] {
+  --typography-body-default-font-family: var(--font-family-jp); /** 作業ツールの本文。theme の body-default と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-default-font-weight: var(--font-weight-regular); /** 作業ツールの本文。theme の body-default と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-default-font-size: var(--font-size-14); /** 作業ツールの本文。theme の body-default と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-default-line-height: var(--font-line-height-body-list); /** 作業ツールの本文。theme の body-default と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-small-font-family: var(--font-family-jp); /** 作業ツールの補足。theme の body-small と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-small-font-weight: var(--font-weight-regular); /** 作業ツールの補足。theme の body-small と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-small-font-size: var(--font-size-13); /** 作業ツールの補足。theme の body-small と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
+  --typography-body-small-line-height: var(--font-line-height-body); /** 作業ツールの補足。theme の body-small と同じ値を [data-product-type="tool"] で再宣言し、入れ子でもメディアの上書きを継承しない */
   --type-border-frame: var(--border-width-bold); /** カード・ヘッダーなどの枠線の太さ */
   --type-border-control: var(--border-width-bold); /** ボタンの枠線の太さ */
   --type-border-pane: var(--border-width-hairline); /** 作業欄どうしの仕切りの太さ（作業ツール以外は枠と同じ） */

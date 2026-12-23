@@ -1,6 +1,6 @@
 // Docs ページ（MDX）で使う表示部品。トークンは build/ts/tokens.ts から読む。
 import type { CSSProperties, ReactNode } from "react";
-import { coreValues, coreVars, themeValues, themeVars } from "../../build/ts/tokens";
+import { coreValues, coreVars, themeValues, themeVars, typeNames, typeValues, typeVars } from "../../build/ts/tokens";
 import { contrast, flatten, varName, type TokenRow } from "./flatten";
 
 const portfolioValues = themeValues.portfolio;
@@ -242,6 +242,31 @@ function Preview({ kind, row }: { kind: "space" | "duration" | "radius"; row: To
         style={{ "--duration": row.cssVar, "--easing": coreVars.motion.easing.out } as CSSProperties}
       />
     </div>
+  );
+}
+
+/** 3タイプのトークンを横並びの表にする。メディアだけが持つ本文トークンも含める */
+export function TypeTable() {
+  const rows = Array.from(
+    new Map(
+      typeNames.flatMap((name) => flatten(typeValues[name], typeVars[name]).map((row) => [row.name, row] as const)),
+    ).values(),
+  );
+  return (
+    <Table head={["名前", "CSS 変数", ...typeNames]}>
+      {rows.map((row) => (
+        <tr key={row.name}>
+          <td>{row.name}</td>
+          <td>
+            <Code>{varName(row.cssVar)}</Code>
+          </td>
+          {typeNames.map((name) => {
+            const match = flatten(typeValues[name], typeVars[name]).find((item) => item.name === row.name);
+            return <td key={name}>{match ? String(match.value) : "—"}</td>;
+          })}
+        </tr>
+      ))}
+    </Table>
   );
 }
 

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | core | `tokens/core.json` | 全アプリ共通。余白、文字サイズ、行間、字間、ウェイト、角丸、影、線の太さ、モーション、サイズ | `build/css/core.css` |
 | theme | `tokens/themes/<名前>.json` | アプリごと。色（primitive と semantic）、書体、文字ロール（typography） | `build/css/theme-<名前>.css` |
-| type | `tokens/types/<名前>.json` | プロダクトの種類ごと（`media` / `portfolio` / `tool`）。枠線の太さ、硬い影、カードの角丸、見出しの書体、フッターの色 | `build/css/type-<名前>.css` |
+| type | `tokens/types/<名前>.json` | プロダクトの種類ごと（`media` / `portfolio` / `tool`）。枠線の太さ、硬い影、カードの角丸、見出しの書体、フッターの色。メディア型だけ本文の文字ロール上書きと `--media-body-measure` / `--media-paragraph-gap` も持つ | `build/css/type-<名前>.css` |
 
 TypeScript の定数は、core と全テーマ・全タイプをまとめて `build/ts/tokens.ts` に出る。
 

@@ -14,7 +14,7 @@ const config: StorybookConfig = {
       order: [
         "はじめに",
         "トークン",
-        ["Colors", "Typography", "Spacing・Radius・Motion", "Types"],
+        ["Colors", "Typography", "メディア本文", "Spacing・Radius・Motion", "Types"],
         "コンポーネント",
         ["Badge", "Button", "Card", "Chart", "CodeSnippet", "Footer", "Header", "Heading", "Hero", "Icon", "Link", "List", "SearchForm", "StudioBar", "Tabs"],
         "ガイド",

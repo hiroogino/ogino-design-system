@@ -96,5 +96,43 @@
         "$description": "フッター上端の線"
       }
     }
+  },
+  "typography": {
+    "body-default": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.16}",
+        "lineHeight": "{font.lineHeight.body-practice}"
+      },
+      "$description": "メディアの本文。theme の body-default を [data-product-type=\"media\"] で上書きする（2026-12-23 案A）"
+    },
+    "body-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.lineHeight.body-note}"
+      },
+      "$description": "メディアの補足。theme の body-small を [data-product-type=\"media\"] で上書きする（2026-12-23 案A）"
+    }
+  },
+  "media": {
+    "body": {
+      "measure": {
+        "$value": "38ic",
+        "$type": "other",
+        "$description": "メディア本文1行の上限。全角38字相当。DTCG の dimension に ic が無いため other。利用側は ic 非対応向けに 38em を先に書く"
+      }
+    },
+    "paragraph": {
+      "gap": {
+        "$value": "{space.20}",
+        "$type": "dimension",
+        "$description": "メディア本文の段落間余白"
+      }
+    }
   }
 }
