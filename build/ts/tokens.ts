@@ -791,6 +791,20 @@ export const themeVars = {
 // ---- type（プロダクトの3タイプ） --------------------------------------------
 export const typeValues = {
   media: {
+    typography: {
+      "body-default": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "16px",
+        lineHeight: 1.8,
+      },
+      "body-small": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "14px",
+        lineHeight: 1.75,
+      },
+    },
     type: {
       border: {
         frame: "2px",
@@ -820,8 +834,30 @@ export const typeValues = {
         border: "#1E293B",
       },
     },
+    media: {
+      body: {
+        measure: "38ic",
+      },
+      paragraph: {
+        gap: "20px",
+      },
+    },
   },
   portfolio: {
+    typography: {
+      "body-default": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "14px",
+        lineHeight: 1.65,
+      },
+      "body-small": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "13px",
+        lineHeight: 1.6,
+      },
+    },
     type: {
       border: {
         frame: "1.5px",
@@ -853,6 +889,20 @@ export const typeValues = {
     },
   },
   tool: {
+    typography: {
+      "body-default": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "14px",
+        lineHeight: 1.65,
+      },
+      "body-small": {
+        fontFamily: "'IBM Plex Sans JP'",
+        fontWeight: 400,
+        fontSize: "13px",
+        lineHeight: 1.6,
+      },
+    },
     type: {
       border: {
         frame: "2px",
@@ -887,6 +937,20 @@ export const typeValues = {
 
 export const typeVars = {
   media: {
+    typography: {
+      "body-default": {
+        fontFamily: "var(--typography-body-default-font-family)",
+        fontWeight: "var(--typography-body-default-font-weight)",
+        fontSize: "var(--typography-body-default-font-size)",
+        lineHeight: "var(--typography-body-default-line-height)",
+      },
+      "body-small": {
+        fontFamily: "var(--typography-body-small-font-family)",
+        fontWeight: "var(--typography-body-small-font-weight)",
+        fontSize: "var(--typography-body-small-font-size)",
+        lineHeight: "var(--typography-body-small-line-height)",
+      },
+    },
     type: {
       border: {
         frame: "var(--type-border-frame)",
@@ -916,8 +980,30 @@ export const typeVars = {
         border: "var(--type-footer-border)",
       },
     },
+    media: {
+      body: {
+        measure: "var(--media-body-measure)",
+      },
+      paragraph: {
+        gap: "var(--media-paragraph-gap)",
+      },
+    },
   },
   portfolio: {
+    typography: {
+      "body-default": {
+        fontFamily: "var(--typography-body-default-font-family)",
+        fontWeight: "var(--typography-body-default-font-weight)",
+        fontSize: "var(--typography-body-default-font-size)",
+        lineHeight: "var(--typography-body-default-line-height)",
+      },
+      "body-small": {
+        fontFamily: "var(--typography-body-small-font-family)",
+        fontWeight: "var(--typography-body-small-font-weight)",
+        fontSize: "var(--typography-body-small-font-size)",
+        lineHeight: "var(--typography-body-small-line-height)",
+      },
+    },
     type: {
       border: {
         frame: "var(--type-border-frame)",
@@ -949,6 +1035,20 @@ export const typeVars = {
     },
   },
   tool: {
+    typography: {
+      "body-default": {
+        fontFamily: "var(--typography-body-default-font-family)",
+        fontWeight: "var(--typography-body-default-font-weight)",
+        fontSize: "var(--typography-body-default-font-size)",
+        lineHeight: "var(--typography-body-default-line-height)",
+      },
+      "body-small": {
+        fontFamily: "var(--typography-body-small-font-family)",
+        fontWeight: "var(--typography-body-small-font-weight)",
+        fontSize: "var(--typography-body-small-font-size)",
+        lineHeight: "var(--typography-body-small-line-height)",
+      },
+    },
     type: {
       border: {
         frame: "var(--type-border-frame)",

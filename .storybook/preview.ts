@@ -73,6 +73,11 @@ const preview: Preview = {
           styles: { width: "820px", height: "1180px" },
           type: "tablet",
         },
+        pc1440: {
+          name: "PC 1440px",
+          styles: { width: "1440px", height: "900px" },
+          type: "desktop",
+        },
       },
     },
   },

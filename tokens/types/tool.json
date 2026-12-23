@@ -96,5 +96,27 @@
         "$description": "フッター上端の線"
       }
     }
+  },
+  "typography": {
+    "body-default": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.14}",
+        "lineHeight": "{font.lineHeight.body-list}"
+      },
+      "$description": "作業ツールの本文。theme の body-default と同じ値を [data-product-type=\"tool\"] で再宣言し、入れ子でもメディアの上書きを継承しない"
+    },
+    "body-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.jp}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.13}",
+        "lineHeight": "{font.lineHeight.body}"
+      },
+      "$description": "作業ツールの補足。theme の body-small と同じ値を [data-product-type=\"tool\"] で再宣言し、入れ子でもメディアの上書きを継承しない"
+    }
   }
 }

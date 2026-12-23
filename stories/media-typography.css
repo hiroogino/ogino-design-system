@@ -1,0 +1,139 @@
+/* メディア向け本文タイポグラフィの見本。値はトークンの CSS 変数だけを使う。 */
+
+.ods-media-typo {
+  display: grid;
+  gap: var(--space-24);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-jp);
+}
+
+.ods-media-typo-lead,
+.ods-media-typo-note,
+.ods-media-typo-usage {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ods-media-typo-compare {
+  display: grid;
+  gap: var(--space-24);
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.ods-media-typo-panel {
+  display: grid;
+  gap: var(--space-16);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--space-20);
+  border: var(--type-border-frame) solid var(--color-border-frame);
+  border-radius: var(--type-radius-card);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--type-shadow-raised);
+}
+
+.ods-media-typo-kicker {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--typography-label-mono-font-family);
+  font-size: var(--typography-label-mono-font-size);
+  font-weight: var(--typography-label-mono-font-weight);
+  line-height: var(--typography-label-mono-line-height);
+  letter-spacing: var(--typography-label-mono-letter-spacing);
+}
+
+.ods-media-typo-heading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--type-font-heading);
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-faq);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ods-media-typo-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+  line-height: var(--font-line-height-base);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ods-media-typo-body {
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ods-media-typo-body p,
+.ods-media-typo-small {
+  margin: 0;
+}
+
+.ods-media-typo-body p + p {
+  margin-block-start: var(--space-16);
+}
+
+.ods-media-typo-small {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-small-font-family);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ods-media-typo-panel[data-product-type="media"] .ods-media-typo-body {
+  max-inline-size: 38em;
+  max-inline-size: var(--media-body-measure);
+}
+
+.ods-media-typo-panel[data-product-type="media"] .ods-media-typo-body p + p {
+  margin-block-start: var(--media-paragraph-gap);
+}
+
+.ods-media-typo-code {
+  margin: 0;
+  padding: var(--space-12) var(--space-14);
+  overflow-x: auto;
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+  line-height: var(--font-line-height-body);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 1025px) {
+  .ods-media-typo-compare {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (width <= 744px) {
+  .ods-media-typo-panel {
+    padding: var(--space-16);
+  }
+}
