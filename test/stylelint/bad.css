@@ -42,3 +42,19 @@
 .j {
   border-radius: 12px;
 }
+
+.k {
+  transition: all;
+}
+
+.l {
+  transition-property: all;
+}
+
+.m {
+  transition: opacity var(--motion-duration-hover), all;
+}
+
+.n {
+  transition-property: transform, ALL;
+}
