@@ -140,6 +140,7 @@ npm run build:tokens   # tokens/ の JSON から build/ を生成
 npm run lint:css       # Stylelint で CSS を検査
 npm run typecheck      # tokens.ts、Storybook の設定、Docs 部品の型を検査（tsconfig.json）
 npm test               # 生成値の一致と、Stylelint のルールの検査
+npm run test:lint-rules  # Stylelint のルールが見本の違反を検出できるかの検査
 npm run check          # 上のすべてを順に実行
 npm run storybook      # Storybook を起動（http://localhost:6006）
 npm run build-storybook  # storybook-static/ に公開用のファイルを作る
@@ -204,6 +205,7 @@ export const Primary: Story = { args: { children: "ボタン" } };
 | メディアクエリーはレンジ構文 | `media-feature-range-notation: context`（`@media (width >= 768px)`） |
 | 生の色（hex、色名、`rgb(54 68 86)`）を書かず、`var(--color-…)` を使う | `color-no-hex`、`color-named`、`declaration-property-value-disallowed-list`、`scale-unlimited/declaration-strict-value` |
 | 生の数値（余白、文字、角丸、時間など）を書かず、`var(--…)` を使う | `scale-unlimited/declaration-strict-value`、`declaration-property-value-disallowed-list`（`transition` / `animation` の時間） |
+| `transition` / `transition-property` に `all` を指定しない | `declaration-property-value-disallowed-list` |
 
 機械で検査できない項目（ネスト記法を使う、`scroll()` / `view()` を使う、`<dialog>` を使うなど）は、人が `docs/ai-review-criteria.md` のチェックリストでレビューする。
 

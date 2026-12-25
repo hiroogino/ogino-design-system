@@ -73,7 +73,13 @@ export default {
     // rgb() / hsl() などの生の色の関数を禁止する。相対色（rgb(from var(--color-…) r g b / 50%)）は許可する
     "declaration-property-value-disallowed-list": {
       "/.*/": [String.raw`/\b(rgb|hsl|hwb|lab|lch|oklab|oklch)\((?!from\s)/`],
-      "/^(transition|animation)$/": [String.raw`/(^|\s)\.?\d+(\.\d+)?m?s(\s|$)/`],
+      // 省略形に直接書いた時間（0.31s）と、変化させるプロパティを指定しない all を禁止する
+      "/^transition$/": [
+        String.raw`/(^|\s)\.?\d+(\.\d+)?m?s(\s|$)/`,
+        String.raw`/(?:^|[\s,])all(?:$|[\s,])/i`,
+      ],
+      "/^animation$/": [String.raw`/(^|\s)\.?\d+(\.\d+)?m?s(\s|$)/`],
+      "transition-property": [String.raw`/(?:^|[\s,])all(?:$|[\s,])/i`],
     },
 
     // 部品クラスは ods- 接頭辞と BEM（ods-button--primary、ods-badge__dot）を許可する
