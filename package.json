@@ -13,8 +13,11 @@
     "build:components": "node scripts/build-components.mjs",
     "lint:css": "stylelint \"**/*.css\"",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node scripts/check-values.mjs && node scripts/check-lint-rules.mjs",
+    "test": "node scripts/check-values.mjs && node scripts/check-lint-rules.mjs && npm run test:review-coverage",
     "test:lint-rules": "node scripts/check-lint-rules.mjs",
+    "test:review-coverage": "node scripts/check-review-coverage.mjs && node scripts/run-code-review.mjs --verify",
+    "review:code": "node scripts/run-code-review.mjs",
+    "verify:review-coverage": "node scripts/verify-review-coverage.mjs",
     "check": "npm run build:tokens && npm run build:components && npm run lint:css && npm run typecheck && npm test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"

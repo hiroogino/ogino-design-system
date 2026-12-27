@@ -1,0 +1,20 @@
+[
+  {
+    "target": "alpha",
+    "checkId": "rule-a",
+    "status": "pass",
+    "evidence": ""
+  },
+  {
+    "target": "alpha",
+    "checkId": "rule-b",
+    "status": "na",
+    "reason": ""
+  },
+  {
+    "target": "beta",
+    "checkId": "rule-a",
+    "status": "fail",
+    "evidence": "   "
+  }
+]

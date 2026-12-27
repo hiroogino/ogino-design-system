@@ -1,0 +1,38 @@
+{
+  "targets": [
+    { "id": "DESIGN.md", "kind": "markdown", "path": "DESIGN.md" },
+    { "id": "src/components", "kind": "css-dir", "path": "src/components" },
+    { "id": "stories", "kind": "css-dir", "path": "stories" },
+    { "id": "examples", "kind": "css-dir", "path": "examples" },
+    { "id": ".storybook/docs.css", "kind": "css", "path": ".storybook/docs.css" },
+    { "id": "tokens", "kind": "tokens", "path": "tokens" }
+  ],
+  "checks": [
+    { "id": "no-raw-values", "title": "DESIGN.md に生の値（色の hex、px、rem、秒数など）を書いていない" },
+    { "id": "no-transition-all", "title": "transition / transition-property に all を指定していない" },
+    { "id": "no-body-auto-phrase", "title": "本文に word-break: auto-phrase を使っていない" },
+    { "id": "no-primitive-color", "title": "primitive の色を直接使っていない" },
+    { "id": "stylelint", "title": "Stylelint が通る" },
+    { "id": "token-css-match", "title": "生成した CSS の値が tokens の JSON と一致する" }
+  ],
+  "combinations": [
+    { "target": "DESIGN.md", "checkId": "no-raw-values" },
+    { "target": "src/components", "checkId": "no-transition-all" },
+    { "target": "src/components", "checkId": "no-body-auto-phrase" },
+    { "target": "src/components", "checkId": "no-primitive-color" },
+    { "target": "src/components", "checkId": "stylelint" },
+    { "target": "stories", "checkId": "no-transition-all" },
+    { "target": "stories", "checkId": "no-body-auto-phrase" },
+    { "target": "stories", "checkId": "no-primitive-color" },
+    { "target": "stories", "checkId": "stylelint" },
+    { "target": "examples", "checkId": "no-transition-all" },
+    { "target": "examples", "checkId": "no-body-auto-phrase" },
+    { "target": "examples", "checkId": "no-primitive-color" },
+    { "target": "examples", "checkId": "stylelint" },
+    { "target": ".storybook/docs.css", "checkId": "no-transition-all" },
+    { "target": ".storybook/docs.css", "checkId": "no-body-auto-phrase" },
+    { "target": ".storybook/docs.css", "checkId": "no-primitive-color" },
+    { "target": ".storybook/docs.css", "checkId": "stylelint" },
+    { "target": "tokens", "checkId": "token-css-match" }
+  ]
+}

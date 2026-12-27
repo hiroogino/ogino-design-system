@@ -692,5 +692,20 @@
 ### 今後の段階的検討項目
 
 - `#10` 評価シナリオの整備
-- `#12` 抜け確認スクリプトの実装（方針は `DESIGN.md` 8章に書いた。スクリプトはまだ作っていない）
 - 面の役割に合わせたトークン追加の要否（上の判断待ち2）
+
+## 2026-12-27 確認抜け検証とコード判定（週次候補 #12）
+
+### 人の判断（決定済み・2026-12-27）
+
+オーナーが週次候補 `#12` を承認した。OK / NG を数値・コードで決められる観点は、スクリーンショットではなくコードから判定する。確認すべき組み合わせ（対象 × 観点）と判定結果が1対1でそろったかをプログラムで確かめ、抜け・重複・対象外ID・根拠漏れを機械的に検出する。
+
+### AI が行ったこと
+
+- 確認マトリクス `docs/review-coverage-matrix.json` を追加した。対象は `DESIGN.md`、部品 CSS、Storybook の CSS、見本 CSS、Docs 用 CSS、トークン。観点は、`DESIGN.md` の生値禁止、`transition` / `transition-property` の `all` 禁止、本文の `word-break: auto-phrase` 禁止、primitive 色の直接参照禁止、Stylelint、トークンと生成 CSS の一致。
+- `scripts/run-code-review.mjs` が、上記の観点をリポジトリの実ファイルから判定し、`{ target, checkId, status, evidence, reason? }` の配列を出す。
+- `scripts/verify-review-coverage.mjs` が、マトリクスと判定結果を1対1照合する。抜け、重複、未定義、根拠漏れ、不合格があれば差分レポートを出して非ゼロ終了する。
+- `scripts/check-review-coverage.mjs` と `test/review-coverage/` で、正常系と、抜け・重複・未定義ID・根拠漏れ・`fail` 混入の異常系を検査する。違反見本 `test/stylelint/bad.css` をコード判定ランナーが検出することも確かめる。
+- npm スクリプト `review:code`、`verify:review-coverage`、`test:review-coverage` を追加し、`npm test` と `npm run check` から確認抜け検証まで通るようにした。
+- `DESIGN.md` 8章のコマンド欄と `README.md` に使い方を書いた。`DESIGN.md` には生の値を書いていない。
+- トークン値、部品の見た目、`build/` の生成物は変えていない。

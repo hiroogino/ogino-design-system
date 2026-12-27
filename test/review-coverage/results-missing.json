@@ -1,0 +1,14 @@
+[
+  {
+    "target": "alpha",
+    "checkId": "rule-a",
+    "status": "pass",
+    "evidence": "alpha の rule-a をコードで確認した"
+  },
+  {
+    "target": "alpha",
+    "checkId": "rule-b",
+    "status": "pass",
+    "evidence": "alpha の rule-b をコードで確認した"
+  }
+]

@@ -31,6 +31,9 @@ scripts/
   build-tokens.mjs           生成スクリプト（Style Dictionary の設定を含む）
   check-values.mjs           生成した CSS の値が JSON と一致するかの検査
   check-lint-rules.mjs       Stylelint のルールが違反を検出できるかの検査
+  run-code-review.mjs        コードで判定できるレビュー観点を実行し、判定結果 JSON を出す
+  verify-review-coverage.mjs 確認マトリクスと判定結果の1対1照合
+  check-review-coverage.mjs  確認抜け検証の正常系・異常系テスト
 build/                       生成物（コミットしてある。手で編集しない）
   css/core.css
   css/theme-portfolio.css
@@ -40,6 +43,7 @@ build/                       生成物（コミットしてある。手で編集
   ts/tokens.ts
 docs/ai-review-criteria.md   AI 出力レビュー基準
 docs/figma-mcp-workflow.md   Figma MCP の作業手順（相談のうえ併用するとき）
+docs/review-coverage-matrix.json  コード判定の確認マトリクス（対象 × 観点）
 docs/weekly-docs-2026-12-27.md  2026-12-27 週次候補の文書反映メモ
 .storybook/                  Storybook の設定（main.ts、preview.ts、書体の読み込み、Docs 用の CSS）
 stories/                     Docs ページ（MDX）と、Docs 用の表示部品（_blocks/）
@@ -47,6 +51,7 @@ stories/                     Docs ページ（MDX）と、Docs 用の表示部�
 DECISIONS.md                 判断の記録（AI が行ったことと、人の判断）
 examples/lint-sample.css     Stylelint を通る CSS の書き方の見本
 test/stylelint/bad.css       わざと違反している見本（ルールの検査用）
+test/review-coverage/        確認抜け検証の正常系・異常系フィクスチャ
 ```
 
 theme の semantic な色は、`color.bg.default`、`color.text.primary`、`color.accent.fill` のように、ブランドに依存しない名前にしている。別のテーマ（たとえば別ブランドのアプリ）は、同じ名前に別の値を当てる。
@@ -141,8 +146,12 @@ npm install
 npm run build:tokens   # tokens/ の JSON から build/ を生成
 npm run lint:css       # Stylelint で CSS を検査
 npm run typecheck      # tokens.ts、Storybook の設定、Docs 部品の型を検査（tsconfig.json）
-npm test               # 生成値の一致と、Stylelint のルールの検査
+npm test               # 生成値の一致、Stylelint のルールの検査、確認抜け検証
 npm run test:lint-rules  # Stylelint のルールが見本の違反を検出できるかの検査
+npm run review:code    # コードで判定できる観点を実行し、判定結果 JSON を出す
+npm run review:code -- --verify  # 判定したあと、確認マトリクスと1対1照合する
+npm run verify:review-coverage -- --results <判定結果.json>  # 抜け・重複・未定義・根拠漏れ・不合格を検出する
+npm run test:review-coverage  # 確認抜け検証の正常系・異常系と、コード判定の通し確認
 npm run check          # 上のすべてを順に実行
 npm run storybook      # Storybook を起動（http://localhost:6006）
 npm run build-storybook  # storybook-static/ に公開用のファイルを作る
@@ -210,6 +219,17 @@ export const Primary: Story = { args: { children: "ボタン" } };
 | `transition` / `transition-property` に `all` を指定しない | `declaration-property-value-disallowed-list` |
 
 機械で検査できない項目（ネスト記法を使う、`scroll()` / `view()` を使う、`<dialog>` を使うなど）は、人が `docs/ai-review-criteria.md` のチェックリストでレビューする。
+
+### コード判定と確認抜け検証
+
+OK / NG を数値・コードで決められる観点は、スクリーンショットではなくコードから判定する。AI の「全部確認した」には頼らず、確認マトリクス（`docs/review-coverage-matrix.json`）の対象 × 観点と、判定結果が1対1でそろったかをプログラムで確かめる。
+
+```
+npm run review:code -- --out review-results.json
+npm run verify:review-coverage -- --results review-results.json
+```
+
+判定結果の各要素は `{ target, checkId, status, evidence, reason? }`。`status` は `pass` / `fail` / `na`。`pass` と `fail` は `evidence`、`na` は `reason` が必要。抜け、重複、未定義の target / checkId、根拠漏れ、`fail` が1件でもあれば、差分レポートを出して失敗する。
 
 ## ライセンス
 
