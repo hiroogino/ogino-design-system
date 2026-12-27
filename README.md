@@ -39,6 +39,8 @@ build/                       生成物（コミットしてある。手で編集
   css/type-tool.css
   ts/tokens.ts
 docs/ai-review-criteria.md   AI 出力レビュー基準
+docs/figma-mcp-workflow.md   Figma MCP の作業手順（相談のうえ併用するとき）
+docs/weekly-docs-2026-12-27.md  2026-12-27 週次候補の文書反映メモ
 .storybook/                  Storybook の設定（main.ts、preview.ts、書体の読み込み、Docs 用の CSS）
 stories/                     Docs ページ（MDX）と、Docs 用の表示部品（_blocks/）
 .github/workflows/storybook.yml  検査と Storybook のビルド、GitHub Pages への公開
