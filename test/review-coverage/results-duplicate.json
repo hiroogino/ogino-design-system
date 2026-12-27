@@ -1,0 +1,26 @@
+[
+  {
+    "target": "alpha",
+    "checkId": "rule-a",
+    "status": "pass",
+    "evidence": "1回目"
+  },
+  {
+    "target": "alpha",
+    "checkId": "rule-a",
+    "status": "pass",
+    "evidence": "2回目"
+  },
+  {
+    "target": "alpha",
+    "checkId": "rule-b",
+    "status": "pass",
+    "evidence": "alpha の rule-b をコードで確認した"
+  },
+  {
+    "target": "beta",
+    "checkId": "rule-a",
+    "status": "pass",
+    "evidence": "beta の rule-a をコードで確認した"
+  }
+]

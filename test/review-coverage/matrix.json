@@ -1,0 +1,15 @@
+{
+  "targets": [
+    { "id": "alpha" },
+    { "id": "beta" }
+  ],
+  "checks": [
+    { "id": "rule-a", "title": "ルールA" },
+    { "id": "rule-b", "title": "ルールB" }
+  ],
+  "combinations": [
+    { "target": "alpha", "checkId": "rule-a" },
+    { "target": "alpha", "checkId": "rule-b" },
+    { "target": "beta", "checkId": "rule-a" }
+  ]
+}
